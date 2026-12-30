@@ -1,0 +1,21 @@
+# Caches and logs
+cache/
+logs/
+all_nse_symbols.txt
+
+# Secrets and environment files
+.env
+.env.*
+*.pem
+*.key
+
+# Python / build artifacts
+__pycache__/
+*.py[cod]
+.pytest_cache/
+build/
+dist/
+*.spec
+.venv/
+venv/
+reference/

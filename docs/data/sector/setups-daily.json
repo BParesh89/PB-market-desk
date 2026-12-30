@@ -1,0 +1,318 @@
+{
+  "asof": "2026-12-30",
+  "count": 22,
+  "groups": [
+    {
+      "sector": "Automobile And Auto Components",
+      "count": 3,
+      "in_top7": true,
+      "weekly_only": false,
+      "symbols": [
+        "SANSERA",
+        "CRAFTSMAN",
+        "SONACOMS"
+      ]
+    },
+    {
+      "sector": "Healthcare",
+      "count": 2,
+      "in_top7": true,
+      "weekly_only": false,
+      "symbols": [
+        "BIOCON",
+        "MEDANTA"
+      ]
+    },
+    {
+      "sector": "Pharma",
+      "count": 2,
+      "in_top7": true,
+      "weekly_only": false,
+      "symbols": [
+        "SUNPHARMA",
+        "AUROPHARMA"
+      ]
+    },
+    {
+      "sector": "Consumer Services",
+      "count": 3,
+      "in_top7": false,
+      "weekly_only": false,
+      "symbols": [
+        "NYKAA",
+        "ETERNAL",
+        "MEESHO"
+      ]
+    },
+    {
+      "sector": "Financial Services",
+      "count": 3,
+      "in_top7": false,
+      "weekly_only": false,
+      "symbols": [
+        "GROWW",
+        "MOTILALOFS",
+        "INDUSINDBK"
+      ]
+    },
+    {
+      "sector": "Auto Parts",
+      "count": 1,
+      "in_top7": false,
+      "weekly_only": false,
+      "symbols": [
+        "DHOOTTRANS"
+      ]
+    },
+    {
+      "sector": "Capital Goods",
+      "count": 1,
+      "in_top7": false,
+      "weekly_only": false,
+      "symbols": [
+        "CPPLUS"
+      ]
+    },
+    {
+      "sector": "Construction Materials",
+      "count": 1,
+      "in_top7": false,
+      "weekly_only": false,
+      "symbols": [
+        "GRASIM"
+      ]
+    },
+    {
+      "sector": "Consumer",
+      "count": 1,
+      "in_top7": false,
+      "weekly_only": false,
+      "symbols": [
+        "ORIENTHOT"
+      ]
+    },
+    {
+      "sector": "Fast Moving Consumer Goods",
+      "count": 1,
+      "in_top7": false,
+      "weekly_only": false,
+      "symbols": [
+        "HONASA"
+      ]
+    },
+    {
+      "sector": "IT",
+      "count": 1,
+      "in_top7": false,
+      "weekly_only": false,
+      "symbols": [
+        "CGVAK"
+      ]
+    },
+    {
+      "sector": "Industrial machinery",
+      "count": 1,
+      "in_top7": false,
+      "weekly_only": false,
+      "symbols": [
+        "JYOTICNC"
+      ]
+    },
+    {
+      "sector": "Information Technology",
+      "count": 1,
+      "in_top7": false,
+      "weekly_only": false,
+      "symbols": [
+        "COFORGE"
+      ]
+    },
+    {
+      "sector": "Services",
+      "count": 1,
+      "in_top7": false,
+      "weekly_only": false,
+      "symbols": [
+        "SHADOWFAX"
+      ]
+    }
+  ],
+  "by_symbol": {
+    "CPPLUS": {
+      "sector": "Capital Goods",
+      "in_top7": false,
+      "name": "Aditya Infotech Limited",
+      "status": "Breakout",
+      "setup": "horizontal",
+      "weekly_only": false
+    },
+    "SANSERA": {
+      "sector": "Automobile And Auto Components",
+      "in_top7": true,
+      "name": "Sansera Engineering Limited",
+      "status": "Breakout",
+      "setup": "horizontal",
+      "weekly_only": false
+    },
+    "CRAFTSMAN": {
+      "sector": "Automobile And Auto Components",
+      "in_top7": true,
+      "name": "Craftsman Automation Limited",
+      "status": "Breakout",
+      "setup": "horizontal",
+      "weekly_only": false
+    },
+    "SHADOWFAX": {
+      "sector": "Services",
+      "in_top7": false,
+      "name": "Shadowfax Technologies Limited",
+      "status": "Breakout",
+      "setup": "wedge",
+      "weekly_only": false
+    },
+    "BIOCON": {
+      "sector": "Healthcare",
+      "in_top7": true,
+      "name": "Biocon Limited",
+      "status": "Breakout",
+      "setup": "horizontal",
+      "weekly_only": false
+    },
+    "GROWW": {
+      "sector": "Financial Services",
+      "in_top7": false,
+      "name": "Billionbrains Garage Ventures Limited",
+      "status": "Breakout",
+      "setup": "horizontal",
+      "weekly_only": false
+    },
+    "SUNPHARMA": {
+      "sector": "Pharma",
+      "in_top7": true,
+      "name": "Sun Pharmaceutical Industries Limited",
+      "status": "Breakout",
+      "setup": "horizontal",
+      "weekly_only": false
+    },
+    "DHOOTTRANS": {
+      "sector": "Auto Parts",
+      "in_top7": false,
+      "name": "Dhoot Transmission Limited",
+      "status": "Breakout",
+      "setup": "wedge",
+      "weekly_only": false
+    },
+    "SONACOMS": {
+      "sector": "Automobile And Auto Components",
+      "in_top7": true,
+      "name": "Sona BLW Precision Forgings Limited",
+      "status": "Breakout",
+      "setup": "horizontal",
+      "weekly_only": false
+    },
+    "COFORGE": {
+      "sector": "Information Technology",
+      "in_top7": false,
+      "name": "Coforge Limited",
+      "status": "Breakout",
+      "setup": "wedge",
+      "weekly_only": false
+    },
+    "CGVAK": {
+      "sector": "IT",
+      "in_top7": false,
+      "name": "CG Vak Software & Exports Limited",
+      "status": "Breakout",
+      "setup": "horizontal",
+      "weekly_only": false
+    },
+    "GRASIM": {
+      "sector": "Construction Materials",
+      "in_top7": false,
+      "name": "Grasim Industries Limited",
+      "status": "Watchlist",
+      "setup": "horizontal",
+      "weekly_only": false
+    },
+    "MOTILALOFS": {
+      "sector": "Financial Services",
+      "in_top7": false,
+      "name": "Motilal Oswal Financial Services Limited",
+      "status": "Watchlist",
+      "setup": "horizontal",
+      "weekly_only": false
+    },
+    "NYKAA": {
+      "sector": "Consumer Services",
+      "in_top7": false,
+      "name": "FSN E-Commerce Ventures Limited",
+      "status": "Watchlist",
+      "setup": "horizontal",
+      "weekly_only": false
+    },
+    "INDUSINDBK": {
+      "sector": "Financial Services",
+      "in_top7": false,
+      "name": "IndusInd Bank Limited",
+      "status": "Watchlist",
+      "setup": "horizontal",
+      "weekly_only": false
+    },
+    "MEDANTA": {
+      "sector": "Healthcare",
+      "in_top7": true,
+      "name": "Global Health Limited",
+      "status": "Watchlist",
+      "setup": "horizontal",
+      "weekly_only": false
+    },
+    "ETERNAL": {
+      "sector": "Consumer Services",
+      "in_top7": false,
+      "name": "ETERNAL LIMITED",
+      "status": "Watchlist",
+      "setup": "horizontal",
+      "weekly_only": false
+    },
+    "MEESHO": {
+      "sector": "Consumer Services",
+      "in_top7": false,
+      "name": "Meesho Limited",
+      "status": "Watchlist",
+      "setup": "horizontal",
+      "weekly_only": false
+    },
+    "JYOTICNC": {
+      "sector": "Industrial machinery",
+      "in_top7": false,
+      "name": "Jyoti CNC Automation Limited",
+      "status": "Watchlist",
+      "setup": "horizontal",
+      "weekly_only": false
+    },
+    "AUROPHARMA": {
+      "sector": "Pharma",
+      "in_top7": true,
+      "name": "Aurobindo Pharma Limited",
+      "status": "Watchlist",
+      "setup": "horizontal",
+      "weekly_only": false
+    },
+    "HONASA": {
+      "sector": "Fast Moving Consumer Goods",
+      "in_top7": false,
+      "name": "Honasa Consumer Limited",
+      "status": "Watchlist",
+      "setup": "horizontal",
+      "weekly_only": false
+    },
+    "ORIENTHOT": {
+      "sector": "Consumer",
+      "in_top7": false,
+      "name": "Oriental Hotels Limited",
+      "status": "Watchlist",
+      "setup": "horizontal",
+      "weekly_only": false
+    }
+  }
+}

@@ -1,0 +1,121 @@
+{
+  "asof": "2026-12-30",
+  "count": 9,
+  "items": [
+    {
+      "sym": "CPPLUS",
+      "sector": "Capital Goods",
+      "in_top7": false
+    },
+    {
+      "sym": "LENSKART",
+      "sector": "Consumer Services",
+      "in_top7": false
+    },
+    {
+      "sym": "VADILALIND",
+      "sector": "FMCG",
+      "in_top7": false
+    },
+    {
+      "sym": "ZOTA",
+      "sector": "Pharma & Health",
+      "in_top7": false
+    },
+    {
+      "sym": "CHALET",
+      "sector": "Consumer Services",
+      "in_top7": false
+    },
+    {
+      "sym": "ENDURANCE",
+      "sector": "Automobile And Auto Components",
+      "in_top7": true
+    },
+    {
+      "sym": "SEDEMAC",
+      "sector": "Automobile And Auto Components",
+      "in_top7": true
+    },
+    {
+      "sym": "BIOCON",
+      "sector": "Healthcare",
+      "in_top7": true
+    },
+    {
+      "sym": "ORIENTHOT",
+      "sector": "Consumer",
+      "in_top7": false
+    }
+  ],
+  "weekly_only_sectors": [
+    "FMCG",
+    "Pharma & Health"
+  ],
+  "top7_weekly_only": [],
+  "by_symbol": {
+    "CPPLUS": {
+      "sector": "Capital Goods",
+      "in_top7": false,
+      "name": "Aditya Infotech Limited",
+      "status": "Breakout",
+      "setup": "horizontal"
+    },
+    "LENSKART": {
+      "sector": "Consumer Services",
+      "in_top7": false,
+      "name": "Lenskart Solutions Limited",
+      "status": "Breakout",
+      "setup": "wedge"
+    },
+    "VADILALIND": {
+      "sector": "FMCG",
+      "in_top7": false,
+      "name": "Vadilal Industries Limited",
+      "status": "Breakout",
+      "setup": "wedge"
+    },
+    "ZOTA": {
+      "sector": "Pharma & Health",
+      "in_top7": false,
+      "name": "Zota Health Care LImited",
+      "status": "Breakout",
+      "setup": "wedge"
+    },
+    "CHALET": {
+      "sector": "Consumer Services",
+      "in_top7": false,
+      "name": "Chalet Hotels Limited",
+      "status": "Breakout",
+      "setup": "horizontal"
+    },
+    "ENDURANCE": {
+      "sector": "Automobile And Auto Components",
+      "in_top7": true,
+      "name": "Endurance Technologies Limited",
+      "status": "Breakout",
+      "setup": "horizontal"
+    },
+    "SEDEMAC": {
+      "sector": "Automobile And Auto Components",
+      "in_top7": true,
+      "name": "SEDEMAC Mechatronics Limited",
+      "status": "Breakout",
+      "setup": "horizontal"
+    },
+    "BIOCON": {
+      "sector": "Healthcare",
+      "in_top7": true,
+      "name": "Biocon Limited",
+      "status": "Breakout",
+      "setup": "horizontal"
+    },
+    "ORIENTHOT": {
+      "sector": "Consumer",
+      "in_top7": false,
+      "name": "Oriental Hotels Limited",
+      "status": "Watchlist",
+      "setup": "horizontal"
+    }
+  }
+}

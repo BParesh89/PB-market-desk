@@ -1,0 +1,26 @@
+{
+  "asof": "2026-12-30",
+  "horizons": [
+    {
+      "period": "1M",
+      "highs": 70,
+      "lows": 740,
+      "net": -670,
+      "yday_net": -293
+    },
+    {
+      "period": "6M",
+      "highs": 28,
+      "lows": 278,
+      "net": -250,
+      "yday_net": -92
+    },
+    {
+      "period": "52W",
+      "highs": 25,
+      "lows": 153,
+      "net": -128,
+      "yday_net": -38
+    }
+  ]
+}

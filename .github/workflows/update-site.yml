@@ -1,0 +1,77 @@
+name: Update Market-Desk Screener Site
+
+on:
+  schedule:
+    # Mon-Fri once after market close: 12:30 UTC = 18:00 IST
+    - cron: "30 12 * * 1-5"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-tight-coil-site
+  cancel-in-progress: false
+
+jobs:
+  scan-and-publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: "pip"
+          cache-dependency-path: requirements-ci.txt
+
+      - name: Install CI dependencies
+        run: python -m pip install --upgrade pip && pip install -r requirements-ci.txt
+
+      - name: Run test suite
+        run: python -m pytest -q
+
+      - name: Restore OHLCV parquet cache
+        uses: actions/cache/restore@v4
+        with:
+          path: cache
+          key: tightcoil-ohlcv-v2-${{ github.run_id }}
+          restore-keys: |
+            tightcoil-ohlcv-v2-
+            tightcoil-ohlcv-v1-
+
+      - name: Run Market-Desk static site exporter
+        id: run_export
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python export_site.py --output-dir docs/data --include-all-nse
+
+      - name: Save OHLCV parquet cache (keeps incremental bars across runs)
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: cache
+          key: tightcoil-ohlcv-v2-${{ github.run_id }}
+
+      - name: Commit updated scanner data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data/summary.json docs/data/charts signals_log.csv liquid_mcap_300_symbols.txt
+          if git diff --cached --quiet; then
+            echo "No changes in scanner data or signals_log.csv to commit."
+          else
+            git commit -m "chore: update screener site data ($(TZ='Asia/Kolkata' date +'%Y-%m-%d %H:%M IST'))"
+            for attempt in 1 2 3; do
+              git pull --rebase --autostash origin main
+              if git push; then
+                exit 0
+              fi
+              sleep 3
+            done
+            exit 1
+          fi
