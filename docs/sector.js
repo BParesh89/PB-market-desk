@@ -348,7 +348,7 @@
           <div>
             <div class="eyebrow">INDUSTRY LEADERS</div>
             <h2 class="sec-title">Top 7 Industries &amp; Strongest Stocks</h2>
-            <p class="hint">As of ${esc(sectorsData.asof || "-")}. Score weighs 1M and 3M median return, stocks within 15% of their 52W high, and stocks above their 50-day average. Each card ranks a fine Industry and shows its broad parent Sector. Click an Industry name to filter the Market-Desk Scanner, or click any stock to inspect its chart.</p>
+            <p class="hint">As of ${esc(sectorsData.asof || "-")}. Industries with more leaders come first, then score: number and share of leaders (RS 80+, above the 50-day average, within 15% of the 52W high) and share of stocks up 5%+ in two weeks. Each card ranks a fine Industry and shows its broad parent Sector. Click an Industry name to filter the Market-Desk Scanner, or click any stock to inspect its chart.</p>
           </div>
         </div>
         ${displayTop.length ? `<div class="sd-sectors-grid">${topCardsHtml}</div>` : `<div class="empty-state-box"><strong>${esc(focus)} is outside the current Top 7</strong><div>See full NSE sector &amp; industry ranking in the table below.</div></div>`}
@@ -674,7 +674,7 @@
           <div>
             <div class="eyebrow">SECTOR DESK SWING ENGINE &middot; AS OF ${esc(dailyData.asof || "-")}</div>
             <h2 class="sec-title">Swing Setups</h2>
-            <p class="hint">Daily (${dailyData.count || 0}) &amp; Weekly (${weeklyData.count || 0}) setups from the scanner's breakouts and watchlist, grouped by industry. Click any symbol to open Market-Desk's Chart Inspector.</p>
+            <p class="hint">Daily (${dailyData.count || 0}) &amp; Weekly (${weeklyData.count || 0}) setups: stocks with RS 65+ holding a tight base near their highs, grouped by industry. Click any symbol to open Market-Desk's Chart Inspector.</p>
           </div>
           <div class="card-actions">
             <label class="toggle-pill"><input type="checkbox" id="sdSwingTop7Check" ${onlyTop7 ? "checked" : ""}/><span>Top 7 Sectors Only</span></label>

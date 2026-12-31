@@ -3067,27 +3067,6 @@ def test_breadth_payloads_extend_history_from_prices() -> None:
     assert [h["net"] for h in highs["horizons"]] == [1, 1, 1]
 
 
-def test_setups_come_from_scanner_results() -> None:
-    import sector_export
-
-    summary = {
-        "generated_at_ist": "2026-12-29 18:00 IST",
-        "results": {
-            "1d": {"breakouts": [{"symbol": "AAA", "setup": "wedge"}], "watchlist": [{"symbol": "BBB"}]},
-            "1w": {"breakouts": [{"symbol": "CCC"}], "watchlist": []},
-        },
-    }
-    smap = {"symbols": {"AAA": {"industry": "Pharma"}, "BBB": {"industry": "Apparel"}, "CCC": {"industry": "Textiles"}}}
-    daily, weekly = sector_export.compute_setups_payloads(
-        summary, {"top_sectors": [{"sector": "Textiles"}]}, smap, {}
-    )
-
-    assert daily["asof"] == "2026-12-29" and daily["count"] == 2
-    assert daily["by_symbol"]["AAA"]["status"] == "Breakout" and daily["by_symbol"]["BBB"]["status"] == "Watchlist"
-    assert weekly["weekly_only_sectors"] == ["Textiles"]
-    assert weekly["top7_weekly_only"] == [{"sector": "Textiles", "note": "weekly setups only"}]
-
-
 def test_data_branch_workflows_and_holiday_gate() -> None:
     import datetime as dt
 

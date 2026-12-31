@@ -27,6 +27,8 @@ from typing import Any, Dict, List, Optional, Tuple
 
 import requests
 
+import sector_ranking
+
 from providers import IST, RateLimiter, now_ist
 
 log = logging.getLogger("sector_export")
@@ -339,7 +341,6 @@ def refresh_sector_data(
                         stocks[sym] = row
                 rs_existing["asof"] = asof_ymd
                 rs_existing["stocks"] = stocks
-                # TODO(sector_export): recompute proprietary RS 1-99 percentile from full 1Y daily history cache
                 _atomic_write_json(rs_path, rs_existing)
                 summary["updated"].append("rs.json")
             else:
@@ -412,6 +413,18 @@ def refresh_sector_data(
         )
         if not close_df.empty:
             data_asof = str(close_df.index[-1])[:10]
+            # RS, Top 7 and setups use only symbols with current, plausible prices
+            liquid = set(_read_sym_txt(sector_dir.parent.parent.parent / "liquid_mcap_300_symbols.txt"))
+            ranked_close, dropped = sector_ranking.usable_closes(close_df)
+            rankable = len(dropped) <= close_df.shape[1] * sector_ranking.MAX_EXCLUDED
+            if dropped:
+                log.info("Left %d stale or unadjusted symbols out of the rankings", len(dropped))
+            if rankable:
+                rs_data = sector_ranking.build_rs_doc(ranked_close, liquid, sector_map, rs_data)
+                _atomic_write_json(sector_dir / "rs.json", rs_data, compact=True)
+                summary["updated"].append("rs.json")
+            else:
+                log.warning("Too many symbols without current prices (%d); keeping previous rankings", len(dropped))
             leaders_payload = compute_leaders_payload(
                 close_df=close_df,
                 sector_map=sector_map,
@@ -452,24 +465,18 @@ def refresh_sector_data(
                     _atomic_write_json(sector_dir / name, doc)
                     if name not in summary["updated"]:
                         summary["updated"].append(name)
-            if high_df is not None and not high_df.empty:
+            if rankable:
                 top_path = sector_dir / "sectors.json"
-                top_doc = compute_top_sectors_payload(close_df, high_df, sector_map, _read_existing_json(top_path))
+                top_doc = sector_ranking.build_top_sectors(
+                    ranked_close, liquid, sector_map, _read_existing_json(top_path)
+                )
                 if top_doc:
-                    setups = compute_setups_payloads(
-                        _read_existing_json(sector_dir.parent / "summary.json"),
-                        top_doc,
-                        sector_map,
-                        rs_data.get("stocks") or {},
+                    setups = sector_ranking.build_setups(
+                        ranked_close, liquid, sector_map, top_doc, rs_data.get("stocks") or {}
                     )
-                    if setups:
-                        for row in top_doc["top_sectors"]:
-                            row["in_setup_count"] = sum(
-                                m["sector"] == row["sector"] for m in setups[0]["by_symbol"].values()
-                            )
-                        for name, doc in zip(("setups-daily.json", "setups-weekly.json"), setups):
-                            _atomic_write_json(sector_dir / name, doc)
-                            summary["updated"].append(name)
+                    for name, doc in zip(("setups-daily.json", "setups-weekly.json"), setups):
+                        _atomic_write_json(sector_dir / name, doc)
+                        summary["updated"].append(name)
                     _atomic_write_json(top_path, top_doc, compact=True)
                     summary["updated"].append("sectors.json")
         else:
@@ -519,6 +526,19 @@ def _load_tracked_sector_symbols(
     return sorted(s for s in syms if s)
 
 
+HISTORY_SESSIONS = 300
+
+
+def _restated_symbols(cached: "pd.DataFrame", fresh: "pd.DataFrame", tolerance: float = 0.02) -> List[str]:
+    """Symbols whose already-closed sessions now download at a different price."""
+    days = cached.index.intersection(fresh.index).sort_values()[:-1]  # the newest day may still be settling
+    symbols = cached.columns.intersection(fresh.columns)
+    if not len(days) or not len(symbols):
+        return []
+    change = (fresh.loc[days, symbols] / cached.loc[days, symbols] - 1.0).abs()
+    return sorted(change.columns[(change > tolerance).any()])
+
+
 def fetch_sector_daily_closes(
     symbols: List[str],
     cache_dir: Path,
@@ -526,7 +546,7 @@ def fetch_sector_daily_closes(
     extremes: Optional[Dict[str, Any]] = None,
 ) -> "pd.DataFrame":
     """
-    Fetch/update a 270-session daily close matrix (DatetimeIndex/YYYY-MM-DD index x NSE symbols)
+    Fetch/update a daily close matrix (DatetimeIndex/YYYY-MM-DD index x NSE symbols)
     using a single compact parquet cache (``sector_1d_closes.parquet``) and chunked yfinance downloads.
     """
     import pandas as pd
@@ -556,14 +576,14 @@ def fetch_sector_daily_closes(
 
     today_ymd = now_ist().date().strftime("%Y-%m-%d")
     missing_syms = [s for s in symbols if s not in existing.columns]
-    need_full = existing.empty or len(existing) < 245
+    need_full = existing.empty or len(existing) < 260
     if extremes is not None and any(frame.empty for frame in hl.values()):
         need_full = True
 
     if not need_full and not missing_syms and len(existing.index) > 0 and str(existing.index[-1]) >= today_ymd:
         if extremes is not None:
             extremes.update(high=hl["High"], low=hl["Low"])
-        return existing[[s for s in symbols if s in existing.columns]].tail(270)
+        return existing[[s for s in symbols if s in existing.columns]].tail(HISTORY_SESSIONS)
 
     def _download_chunks(sym_list: List[str], period: str) -> pd.DataFrame:
         parts: List[pd.DataFrame] = []
@@ -628,20 +648,27 @@ def fetch_sector_daily_closes(
         return merged
 
     if need_full:
-        fresh = _download_chunks(symbols, period="1y")
+        fresh = _download_chunks(symbols, period="2y")
         combined = fresh if existing.empty else existing.combine_first(fresh)
     else:
         recent = _download_chunks(symbols, period="10d")
         combined = existing.copy() if recent.empty else recent.combine_first(existing)
+        # A split or bonus rewrites past closes; reload those symbols instead of mixing two price scales
+        adjusted = _restated_symbols(existing, recent)
+        if adjusted:
+            log.info("Reloading history for %d re-priced symbols: %s", len(adjusted), ", ".join(adjusted[:10]))
+            reload = _download_chunks(adjusted, period="2y")
+            for sym in reload.columns:
+                combined = combined.drop(columns=[sym], errors="ignore").join(reload[sym], how="outer")
         if missing_syms:
-            extra = _download_chunks(missing_syms, period="1y")
+            extra = _download_chunks(missing_syms, period="2y")
             if not extra.empty:
                 combined = extra.combine_first(combined)
 
     if combined.empty:
         return combined
 
-    combined = combined.sort_index().tail(270)
+    combined = combined.sort_index().tail(HISTORY_SESSIONS)
     try:
         combined.to_parquet(parquet_path)
     except Exception as exc:
@@ -650,7 +677,7 @@ def fetch_sector_daily_closes(
     for field, path in hl_paths.items():
         if hl[field].empty:
             continue
-        hl[field] = hl[field].sort_index().tail(270)
+        hl[field] = hl[field].sort_index().tail(HISTORY_SESSIONS)
         try:
             hl[field].to_parquet(path)
         except Exception as exc:
@@ -795,203 +822,6 @@ def compute_breadth_payloads(
         ],
     }
     return read_doc, sessions_doc, highs_doc
-
-
-# Top 7 industry ranking rules (our own definitions; change them here).
-TOP_MIN_STOCKS = 5          # smaller industries are not ranked
-NEAR_HIGH_PCT = 15.0        # "near 52W high" = within this % of the 52-week high
-LEADER_PERCENTILE = 0.80    # leader = 3M return in the market's top 20% and above 50-DMA
-SCORE_WEIGHTS = {"ret_1m": 0.35, "ret_3m": 0.25, "near": 0.20, "above50": 0.20}
-
-
-def _rank_industries(close: "pd.DataFrame", high: "pd.DataFrame", industry_of: Dict[str, str]):
-    """Rank industries as of the last row of ``close``. Returns (industry table, stock table)."""
-    import pandas as pd
-
-    last = close.iloc[-1]
-    stocks = pd.DataFrame({"industry": pd.Series(industry_of), "close": last}).dropna(subset=["close", "industry"])
-    for name, bars in (("ret_1d", 1), ("ret_1w", 5), ("ret_1m", 21), ("ret_3m", 63)):
-        stocks[name] = (last / close.shift(bars).iloc[-1] - 1.0) * 100.0
-    stocks["from_high"] = (last / high.tail(252).max() - 1.0) * 100.0
-    stocks["above50"] = last > close.tail(50).mean()
-    stocks["near"] = stocks["from_high"] >= -NEAR_HIGH_PCT
-    stocks["leader"] = stocks["above50"] & (stocks["ret_3m"].rank(pct=True) >= LEADER_PERCENTILE)
-
-    grouped = stocks.groupby("industry")
-    table = grouped[["ret_1d", "ret_1w", "ret_1m", "ret_3m"]].median()
-    table["total"] = grouped.size()
-    table["near_count"] = grouped["near"].sum()
-    table["leaders"] = grouped["leader"].sum()
-    table["near"] = grouped["near"].mean()
-    table["above50"] = grouped["above50"].mean()
-    table = table[table["total"] >= TOP_MIN_STOCKS].dropna(subset=["ret_1m", "ret_3m"])
-    score = sum(table[col].rank(pct=True) * weight for col, weight in SCORE_WEIGHTS.items())
-    table["score"] = (score * 100).round().astype(int)
-    table = table.sort_values(["score", "ret_1m"], ascending=False)
-    table["rank"] = range(1, len(table) + 1)
-    return table, stocks
-
-
-def compute_top_sectors_payload(
-    close_df: "pd.DataFrame",
-    high_df: "pd.DataFrame",
-    sector_map: Dict[str, Any],
-    existing: Dict[str, Any],
-) -> Optional[Dict[str, Any]]:
-    """Build sectors.json: Top 7 industries, their strongest stocks and a symbol -> rank lookup."""
-    close = close_df.sort_index()
-    close = close[close.notna().sum(axis=1) >= close.shape[1] * 0.5].ffill(limit=5)
-    high = high_df.reindex(index=close.index, columns=close.columns)
-    if len(close) < 75:
-        return None
-    parents = sector_map.get("industries") or {}
-    broad = set(parents.values())
-    industry_of = {}
-    for sym, meta in (sector_map.get("symbols") or {}).items():
-        industry = str((meta or {}).get("industry") or "").strip()
-        # Skip catch-all entries that are really a broad parent sector ("Consumer", "Materials", ...).
-        if industry and industry != "Other" and industry not in broad and sym in close.columns:
-            industry_of[sym] = industry
-    if not industry_of:
-        return None
-
-    table, stocks = _rank_industries(close, high, industry_of)
-    if len(table) < 7:
-        return None
-    # Same ranking one and two weeks ago, for rank change and Top 7 streak.
-    earlier = [_rank_industries(close.iloc[:-n], high.iloc[:-n], industry_of)[0] for n in (5, 10)]
-
-    def _round(val: Any) -> Optional[float]:
-        return None if val != val else round(float(val), 1)
-
-    top: List[Dict[str, Any]] = []
-    for name, row in table.head(7).iterrows():
-        was = int(earlier[0]["rank"][name]) if name in earlier[0].index else None
-        weeks = 1
-        for past in earlier:
-            if name not in past.head(7).index:
-                break
-            weeks += 1
-        share = float(row["above50"])
-        level = "strong" if share >= 0.7 else "some" if share >= 0.4 else "weak"
-        support = {
-            "strong": "strong, most of the group is in an uptrend",
-            "some": "some, part of the group is in an uptrend",
-            "weak": "weak, little of the group is in an uptrend",
-        }[level]
-        members = stocks[stocks["industry"] == name]
-        best = members[members["leader"]] if members["leader"].any() else members
-        top.append(
-            {
-                "rank": int(row["rank"]),
-                "rank_delta": 0 if was is None else was - int(row["rank"]),
-                "was_rank": was,
-                "sector": name,
-                "parent_sector": parents.get(name, "Other"),
-                "streak": {1: "New in the Top 7 this week", 2: "2nd week in the Top 7"}.get(weeks, "3+ weeks in the Top 7"),
-                "leaders_passed": int(row["leaders"]),
-                "leaders_total": int(row["total"]),
-                "near_52w_count": int(row["near_count"]),
-                "near_52w_total": int(row["total"]),
-                "in_setup_count": 0,
-                "ret_1d_pct": _round(row["ret_1d"]),
-                "ret_1w_pct": _round(row["ret_1w"]),
-                "ret_1m_pct": _round(row["ret_1m"]),
-                "support_level": level,
-                "support_text": support,
-                "score": int(row["score"]),
-                "stocks": [
-                    {
-                        "sym": sym,
-                        "ret_1d_pct": _round(s["ret_1d"]),
-                        "ret_1w_pct": _round(s["ret_1w"]),
-                        "from_high_pct": _round(s["from_high"]),
-                    }
-                    for sym, s in best.sort_values("ret_1m", ascending=False).head(3).iterrows()
-                ],
-            }
-        )
-
-    lookup = {}
-    for sym, industry in industry_of.items():
-        if industry in table.index:
-            rank = int(table["rank"][industry])
-            lookup[sym] = {
-                "sector": industry,
-                "parent_sector": parents.get(industry, "Other"),
-                "rank": rank,
-                "score": int(table["score"][industry]),
-                "in_top7": rank <= 7,
-            }
-    asof = close.index[-1]
-    return {
-        "asof": asof,
-        # Track Record only shows ranks for signals on or after the first computed ranking.
-        "rank_since": existing.get("rank_since") or asof,
-        "top_sectors": top,
-        "lookup_by_symbol": lookup,
-    }
-
-
-def compute_setups_payloads(
-    summary: Dict[str, Any],
-    sectors_doc: Dict[str, Any],
-    sector_map: Dict[str, Any],
-    rs_map: Dict[str, Any],
-) -> Optional[Tuple[Dict[str, Any], Dict[str, Any]]]:
-    """Swing Setups = the scanner's 1D / 1W breakouts and watchlist, grouped by industry."""
-    results = summary.get("results") or {}
-    asof = str(summary.get("generated_at_ist") or "")[:10]
-    if not asof or "1d" not in results:
-        return None
-    symbols = sector_map.get("symbols") or {}
-    top_names = [row["sector"] for row in sectors_doc.get("top_sectors") or []]
-
-    def _collect(tf: str) -> Dict[str, Dict[str, Any]]:
-        found: Dict[str, Dict[str, Any]] = {}
-        for list_key, status in (("breakouts", "Breakout"), ("watchlist", "Watchlist")):
-            for row in (results.get(tf) or {}).get(list_key) or []:
-                sym = str(row.get("symbol") or "").upper()
-                if not sym or sym in found:
-                    continue
-                industry = str((symbols.get(sym) or {}).get("industry") or "").strip()
-                if not industry or industry.lower() == "other":
-                    industry = row.get("sector") or "Other"
-                found[sym] = {
-                    "sector": industry,
-                    "in_top7": industry in top_names,
-                    "name": (rs_map.get(sym) or {}).get("name", ""),
-                    "status": status,
-                    "setup": row.get("setup") or "",
-                }
-        return found
-
-    daily, weekly = _collect("1d"), _collect("1w")
-    daily_sectors = {m["sector"] for m in daily.values()}
-    weekly_only = sorted({m["sector"] for m in weekly.values()} - daily_sectors)
-
-    groups: Dict[str, List[str]] = {}
-    for sym, meta in daily.items():
-        groups.setdefault(meta["sector"], []).append(sym)
-    ordered = sorted(groups.items(), key=lambda kv: (kv[0] not in top_names, -len(kv[1]), kv[0]))
-    daily_doc = {
-        "asof": asof,
-        "count": len(daily),
-        "groups": [
-            {"sector": name, "count": len(syms), "in_top7": name in top_names, "weekly_only": False, "symbols": syms}
-            for name, syms in ordered
-        ],
-        "by_symbol": {s: {**m, "weekly_only": False} for s, m in daily.items()},
-    }
-    weekly_doc = {
-        "asof": asof,
-        "count": len(weekly),
-        "items": [{"sym": s, "sector": m["sector"], "in_top7": m["in_top7"]} for s, m in weekly.items()],
-        "weekly_only_sectors": weekly_only,
-        "top7_weekly_only": [{"sector": n, "note": "weekly setups only"} for n in weekly_only if n in top_names],
-        "by_symbol": weekly,
-    }
-    return daily_doc, weekly_doc
 
 
 def _ret_pct(vals: List[float], offset: int) -> Optional[float]:
