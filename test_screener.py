@@ -1871,7 +1871,8 @@ def test_phase10_7d_forward_testing_trades(tmp_path):
 
     assert out["overall"]["target_hits"] == 1
     assert out["overall"]["sl_hits"] == 1
-    assert out["overall"]["win_rate_7d_pct"] == pytest.approx(66.7, abs=0.2)
+    # OPEN2D is still running, so only the two finished trades count
+    assert out["overall"]["win_rate_7d_pct"] == pytest.approx(50.0, abs=0.2)
 
 
 def test_phase11_weekly_timeframe(tmp_path, monkeypatch):
