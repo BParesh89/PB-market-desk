@@ -14,7 +14,25 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  holiday-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      skip: ${{ steps.check.outputs.skip }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Skip scheduled runs on NSE holidays (manual runs always proceed)
+        id: check
+        run: |
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            python3 tools/nse_holiday.py >> "$GITHUB_OUTPUT"
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
+
   scan-and-publish:
+    needs: holiday-check
+    if: needs.holiday-check.outputs.skip != 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 120
     steps:
@@ -33,6 +51,9 @@ jobs:
 
       - name: Run test suite
         run: python -m pytest -q
+
+      - name: Load current data from the data branch
+        run: bash tools/data_branch.sh hydrate
 
       - name: Restore OHLCV parquet cache
         uses: actions/cache/restore@v4
@@ -61,17 +82,4 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/data/summary.json docs/data/charts signals_log.csv liquid_mcap_300_symbols.txt
-          if git diff --cached --quiet; then
-            echo "No changes in scanner data or signals_log.csv to commit."
-          else
-            git commit -m "chore: update screener site data ($(TZ='Asia/Kolkata' date +'%Y-%m-%d %H:%M IST'))"
-            for attempt in 1 2 3; do
-              git pull --rebase --autostash origin main
-              if git push; then
-                exit 0
-              fi
-              sleep 3
-            done
-            exit 1
-          fi
+          bash tools/data_branch.sh publish "chore: update screener site data ($(TZ='Asia/Kolkata' date +'%Y-%m-%d %H:%M IST'))" docs/data/summary.json docs/data/charts signals_log.csv liquid_mcap_300_symbols.txt

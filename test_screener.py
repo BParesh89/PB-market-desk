@@ -2357,12 +2357,12 @@ def test_reliability_deep_links_migration_stamps_and_workflows():
     wf_sec = Path(".github/workflows/update-sector-data.yml").read_text(encoding="utf-8")
     assert "sector_export.py" not in wf_scan and "--sector-only" not in wf_scan
     assert "group: update-tight-coil-site" in wf_scan
-    assert "git pull --rebase" in wf_scan
+    assert "data_branch.sh hydrate" in wf_scan and "data_branch.sh publish" in wf_scan
     assert "group: update-tight-coil-sector-data" in wf_sec
     assert 'cron: "30 14 * * 1-5"' in wf_sec and "workflow_dispatch:" in wf_sec
     assert "python sector_export.py" in wf_sec
-    assert "git add docs/data/sector" in wf_sec
-    assert "git pull --rebase" in wf_sec
+    assert "data_branch.sh hydrate" in wf_sec and "data_branch.sh publish" in wf_sec
+    assert "git push" not in wf_scan and "git push" not in wf_sec
 
     # 15 & 17. Mobile sheet & skeletons in HTML
     index_html = Path("docs/index.html").read_text(encoding="utf-8")
@@ -3085,3 +3085,23 @@ def test_setups_come_from_scanner_results() -> None:
     assert daily["by_symbol"]["AAA"]["status"] == "Breakout" and daily["by_symbol"]["BBB"]["status"] == "Watchlist"
     assert weekly["weekly_only_sectors"] == ["Textiles"]
     assert weekly["top7_weekly_only"] == [{"sector": "Textiles", "note": "weekly setups only"}]
+
+
+def test_data_branch_workflows_and_holiday_gate() -> None:
+    import datetime as dt
+
+    from tools.nse_holiday import is_nse_holiday
+
+    assert is_nse_holiday(dt.date(2026, 12, 25))
+    assert is_nse_holiday(dt.date(2027, 1, 26))
+    assert not is_nse_holiday(dt.date(2026, 12, 31))
+
+    for name in ("update-site.yml", "update-sector-data.yml"):
+        workflow = Path(".github/workflows", name).read_text(encoding="utf-8")
+        assert "needs: holiday-check" in workflow and "tools/nse_holiday.py" in workflow
+    deploy = Path(".github/workflows/deploy-pages.yml").read_text(encoding="utf-8")
+    assert "data_branch.sh hydrate" in deploy and "actions/deploy-pages" in deploy
+    # The deploy job must name the two data workflows exactly, or it never fires after them.
+    for name in ("update-site.yml", "update-sector-data.yml"):
+        title = Path(".github/workflows", name).read_text(encoding="utf-8").splitlines()[0]
+        assert title.removeprefix("name: ") in deploy

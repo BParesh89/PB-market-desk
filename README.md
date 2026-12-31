@@ -173,10 +173,10 @@ You can publish a free, auto-updated web dashboard with interactive **TradingVie
    ```
    Then open `http://localhost:8765`.
 2. **Push to GitHub** (`main` branch), making sure `.github/workflows/update-site.yml`, `export_site.py`, `requirements-ci.txt`, and `docs/` are committed.
-3. **Enable GitHub Pages**: In your GitHub repo go to **Settings → Pages → Build and deployment**:
-   - **Source**: `Deploy from a branch`
-   - **Branch**: `main`, folder: `/docs` → click **Save**
+3. **Enable GitHub Pages**: In your GitHub repo go to **Settings → Pages → Build and deployment** and set **Source** to **GitHub Actions**. `deploy-pages.yml` combines `docs/` from `main` with the generated data from the `data` branch.
 4. **Enable Workflow Write Access**: Go to **Settings → Actions → General → Workflow permissions**, select **Read and write permissions**, and save.
+
+   Daily runs commit generated data (`docs/data/summary.json`, `docs/data/charts/`, `docs/data/sector/`, `signals_log.csv`) to the `data` branch, never to `main`. Scheduled runs are skipped on the holidays in `nse_holidays.json`; manual runs always proceed. To preview the latest data locally, run `bash tools/data_branch.sh hydrate` (discard afterwards with `git checkout -- docs/data signals_log.csv`).
 5. **Optional Telegram Breakout Alerts in GitHub Actions**:
    - Create a bot via `@BotFather` on Telegram and get your `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID`.
    - In your GitHub repo go to **Settings → Secrets and variables → Actions → New repository secret** and add:
