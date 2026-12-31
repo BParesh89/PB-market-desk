@@ -1546,7 +1546,7 @@
     const cards = [
       { label: "Tracked Trades", val: out.evaluated_signals ?? 0, tag: "7D", bg: "bg-cyan", cls: "", sub: `${ov.target_hits ?? 0} Target / ${ov.sl_hits ?? 0} SL` },
       { label: "7D Win Rate", val: ov.win_rate_7d_pct != null ? `${fmtNum(ov.win_rate_7d_pct, 1)}%` : "-", tag: "HIT", bg: "bg-mint", cls: "pos", sub: "Target hit or >0% at Day 7" },
-      { label: "Avg 7D % Gain", val: ov.avg_gain_7d_pct != null ? `${ov.avg_gain_7d_pct > 0 ? "+" : ""}${fmtNum(ov.avg_gain_7d_pct)}%` : "-", tag: "AVG", bg: "bg-yellow", cls: Number(ov.avg_gain_7d_pct) >= 0 ? "pos" : "neg", sub: "Close after up to 7 sessions" },
+      { label: "Avg 7D % Gain", val: ov.avg_gain_7d_pct != null ? `${ov.avg_gain_7d_pct > 0 ? "+" : ""}${fmtNum(ov.avg_gain_7d_pct)}%` : "-", tag: "AVG", bg: "bg-yellow", cls: Number(ov.avg_gain_7d_pct) >= 0 ? "pos" : "neg", sub: "Finished trades only" },
       { label: "Avg Peak 7D%", val: ov.avg_peak_7d_pct != null ? `${ov.avg_peak_7d_pct > 0 ? "+" : ""}${fmtNum(ov.avg_peak_7d_pct)}%` : "-", tag: "PEAK", bg: "bg-coral", cls: "pos", sub: `10b MaxDD: ${ov.avg_mdd_10b_pct != null ? `${fmtNum(ov.avg_mdd_10b_pct)}%` : "-"}` },
     ];
     bentoEl.innerHTML = cards

@@ -1741,9 +1741,17 @@ class KiteProvider(MarketDataProvider):
                 self.cache.save(symbol, timeframe, to_save, mtime=now)
         else:
             if timeframe == "1d":
-                need_daily_rest = cache_mtime is None or cache_mtime < last_session_close(end_dt)
+                closed = last_session_close(end_dt)
+                # A copied or restored cache file can look new while its candles are old
+                # Checked once per session, so a market holiday does not cause a download on every scan
+                gap_checked = self.__dict__.setdefault("_gap_checked", set())
+                gap_key = (symbol, closed.date())
+                has_gap = last_ts.date() < closed.date() and gap_key not in gap_checked
+                need_daily_rest = cache_mtime is None or cache_mtime < closed or has_gap
                 if need_daily_rest:
-                    fetch_from = dt.datetime.combine(end_dt.date() - dt.timedelta(days=7), dt.time(9, 15), tzinfo=IST)
+                    gap_checked.add(gap_key)
+                    from_date = min(end_dt.date() - dt.timedelta(days=7), last_ts.date())
+                    fetch_from = dt.datetime.combine(from_date, dt.time(9, 15), tzinfo=IST)
                     fetched = self._fetch_range(symbol, token, timeframe, fetch_from, end_dt)
                     df = merge_candles(df, fetched, timeframe)
                     to_save = _strip_in_progress_daily_bar(df, end_dt)
@@ -2450,9 +2458,17 @@ class AngelOneProvider(MarketDataProvider):
                 self.cache.save(symbol, timeframe, to_save, mtime=now)
         else:
             if timeframe == "1d":
-                need_daily_rest = cache_mtime is None or cache_mtime < last_session_close(end_dt)
+                closed = last_session_close(end_dt)
+                # A copied or restored cache file can look new while its candles are old
+                # Checked once per session, so a market holiday does not cause a download on every scan
+                gap_checked = self.__dict__.setdefault("_gap_checked", set())
+                gap_key = (symbol, closed.date())
+                has_gap = last_ts.date() < closed.date() and gap_key not in gap_checked
+                need_daily_rest = cache_mtime is None or cache_mtime < closed or has_gap
                 if need_daily_rest:
-                    fetch_from = dt.datetime.combine(end_dt.date() - dt.timedelta(days=7), dt.time(9, 15), tzinfo=IST)
+                    gap_checked.add(gap_key)
+                    from_date = min(end_dt.date() - dt.timedelta(days=7), last_ts.date())
+                    fetch_from = dt.datetime.combine(from_date, dt.time(9, 15), tzinfo=IST)
                     fetched = self._fetch_range(symbol, token, timeframe, fetch_from, end_dt)
                     df = merge_candles(df, fetched, timeframe)
                     to_save = _strip_in_progress_daily_bar(df, end_dt)
@@ -2790,9 +2806,6 @@ class YFinanceProvider(MarketDataProvider):
             period = f"{fetch_days}d"
             yf_interval = "1wk" if timeframe == "1w" else timeframe
             raw = self._download([ticker], period, yf_interval)
-            # If plain equity symbol had no NSE (.NS) listing, try BSE (.BO) fallback cleanly
-            if (raw is None or raw.empty) and "." not in symbol and not symbol.startswith("^") and not self._throttle_suspected:
-                raw = self._download([f"{symbol}.BO"], period, yf_interval)
             if raw is not None and not raw.empty:
                 norm = normalize_ohlcv_df(raw, timeframe)
                 df = merge_candles(df, norm, timeframe)
@@ -2807,7 +2820,11 @@ class YFinanceProvider(MarketDataProvider):
 
         if asof is not None and df is not None and not df.empty:
             if timeframe in ("1d", "1w"):
-                df = df[df.index <= pd.Timestamp(asof.date(), tz=IST)]
+                cutoff = pd.Timestamp(asof.date(), tz=IST)
+                if timeframe == "1w":
+                    # Weekly bars are stamped Monday but carry prices up to Friday
+                    cutoff -= pd.Timedelta(days=4)
+                df = df[df.index <= cutoff]
             else:
                 df = df[df.index <= pd.Timestamp(asof)]
         return df if df is not None else pd.DataFrame(columns=["open", "high", "low", "close", "volume"])

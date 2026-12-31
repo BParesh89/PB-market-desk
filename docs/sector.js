@@ -1779,6 +1779,8 @@
       return risk && Number.isFinite(tgt) && tgt > px ? (tgt - px) / risk : 2.0;
     }
     if (out === "SL HIT") return -1.0;
+    // Trades still running have no result yet
+    if (out === "PENDING" || out.startsWith("TRACKING")) return null;
     if (t.gain_7d_pct == null || t.gain_7d_pct === "") return null;
     const g = Number(t.gain_7d_pct);
     if (!Number.isFinite(g)) return null;
