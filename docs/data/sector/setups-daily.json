@@ -1,85 +1,74 @@
 {
   "asof": "2026-12-31",
-  "count": 22,
+  "count": 20,
   "groups": [
     {
       "sector": "Automobile And Auto Components",
-      "count": 3,
+      "count": 4,
       "in_top7": true,
       "weekly_only": false,
       "symbols": [
-        "SANSERA",
-        "CRAFTSMAN",
-        "SONACOMS"
+        "FORCEMOT",
+        "GABRIEL",
+        "EICHERMOT",
+        "SJS"
+      ]
+    },
+    {
+      "sector": "Apparel",
+      "count": 1,
+      "in_top7": true,
+      "weekly_only": false,
+      "symbols": [
+        "GOKEX"
       ]
     },
     {
       "sector": "Healthcare",
-      "count": 2,
+      "count": 1,
       "in_top7": true,
       "weekly_only": false,
       "symbols": [
-        "BIOCON",
-        "MEDANTA"
+        "APOLLOHOSP"
       ]
     },
     {
       "sector": "Pharma",
-      "count": 2,
+      "count": 1,
       "in_top7": true,
       "weekly_only": false,
       "symbols": [
-        "SUNPHARMA",
-        "AUROPHARMA"
+        "MANKIND"
       ]
     },
     {
       "sector": "Consumer Services",
-      "count": 3,
+      "count": 4,
       "in_top7": false,
       "weekly_only": false,
       "symbols": [
-        "NYKAA",
         "ETERNAL",
-        "MEESHO"
+        "MEESHO",
+        "NYKAA",
+        "INDHOTEL"
       ]
     },
     {
-      "sector": "Financial Services",
-      "count": 3,
-      "in_top7": false,
-      "weekly_only": false,
-      "symbols": [
-        "GROWW",
-        "MOTILALOFS",
-        "INDUSINDBK"
-      ]
-    },
-    {
-      "sector": "Auto Parts",
+      "sector": "Aluminum",
       "count": 1,
       "in_top7": false,
       "weekly_only": false,
       "symbols": [
-        "DHOOTTRANS"
+        "ARFIN"
       ]
     },
     {
-      "sector": "Capital Goods",
+      "sector": "Chemicals",
       "count": 1,
       "in_top7": false,
       "weekly_only": false,
       "symbols": [
-        "CPPLUS"
-      ]
-    },
-    {
-      "sector": "Construction Materials",
-      "count": 1,
-      "in_top7": false,
-      "weekly_only": false,
-      "symbols": [
-        "GRASIM"
+        "MBAPL"
       ]
     },
     {
@@ -88,7 +77,7 @@
       "in_top7": false,
       "weekly_only": false,
       "symbols": [
-        "ORIENTHOT"
+        "SHOPERSTOP"
       ]
     },
     {
@@ -101,12 +90,12 @@
       ]
     },
     {
-      "sector": "IT",
+      "sector": "Financials",
       "count": 1,
       "in_top7": false,
       "weekly_only": false,
       "symbols": [
-        "CGVAK"
+        "THACKER"
       ]
     },
     {
@@ -119,150 +108,71 @@
       ]
     },
     {
-      "sector": "Information Technology",
+      "sector": "Industrials",
       "count": 1,
       "in_top7": false,
       "weekly_only": false,
       "symbols": [
-        "COFORGE"
+        "NRL"
       ]
     },
     {
-      "sector": "Services",
+      "sector": "Materials",
       "count": 1,
       "in_top7": false,
       "weekly_only": false,
       "symbols": [
-        "SHADOWFAX"
+        "TINNARUBR"
+      ]
+    },
+    {
+      "sector": "Pharma & Health",
+      "count": 1,
+      "in_top7": false,
+      "weekly_only": false,
+      "symbols": [
+        "BPLPHARMA"
       ]
     }
   ],
   "by_symbol": {
-    "CPPLUS": {
-      "sector": "Capital Goods",
+    "MBAPL": {
+      "sector": "Chemicals",
       "in_top7": false,
-      "name": "Aditya Infotech Limited",
-      "status": "Breakout",
-      "setup": "horizontal",
-      "weekly_only": false
-    },
-    "SANSERA": {
-      "sector": "Automobile And Auto Components",
-      "in_top7": true,
-      "name": "Sansera Engineering Limited",
-      "status": "Breakout",
-      "setup": "horizontal",
-      "weekly_only": false
-    },
-    "CRAFTSMAN": {
-      "sector": "Automobile And Auto Components",
-      "in_top7": true,
-      "name": "Craftsman Automation Limited",
-      "status": "Breakout",
-      "setup": "horizontal",
-      "weekly_only": false
-    },
-    "SHADOWFAX": {
-      "sector": "Services",
-      "in_top7": false,
-      "name": "Shadowfax Technologies Limited",
+      "name": "Madhya Bharat Agro Products Limited",
       "status": "Breakout",
       "setup": "wedge",
       "weekly_only": false
     },
-    "BIOCON": {
-      "sector": "Healthcare",
-      "in_top7": true,
-      "name": "Biocon Limited",
-      "status": "Breakout",
-      "setup": "horizontal",
-      "weekly_only": false
-    },
-    "GROWW": {
-      "sector": "Financial Services",
+    "NRL": {
+      "sector": "Industrials",
       "in_top7": false,
-      "name": "Billionbrains Garage Ventures Limited",
-      "status": "Breakout",
-      "setup": "horizontal",
-      "weekly_only": false
-    },
-    "SUNPHARMA": {
-      "sector": "Pharma",
-      "in_top7": true,
-      "name": "Sun Pharmaceutical Industries Limited",
-      "status": "Breakout",
-      "setup": "horizontal",
-      "weekly_only": false
-    },
-    "DHOOTTRANS": {
-      "sector": "Auto Parts",
-      "in_top7": false,
-      "name": "Dhoot Transmission Limited",
+      "name": "Nupur Recyclers Limited",
       "status": "Breakout",
       "setup": "wedge",
       "weekly_only": false
     },
-    "SONACOMS": {
+    "GOKEX": {
+      "sector": "Apparel",
+      "in_top7": true,
+      "name": "Gokaldas Exports Limited",
+      "status": "Breakout",
+      "setup": "wedge",
+      "weekly_only": false
+    },
+    "FORCEMOT": {
       "sector": "Automobile And Auto Components",
       "in_top7": true,
-      "name": "Sona BLW Precision Forgings Limited",
+      "name": "FORCE MOTORS LTD",
       "status": "Breakout",
       "setup": "horizontal",
       "weekly_only": false
     },
-    "COFORGE": {
-      "sector": "Information Technology",
+    "JYOTICNC": {
+      "sector": "Industrial machinery",
       "in_top7": false,
-      "name": "Coforge Limited",
+      "name": "Jyoti CNC Automation Limited",
       "status": "Breakout",
-      "setup": "wedge",
-      "weekly_only": false
-    },
-    "CGVAK": {
-      "sector": "IT",
-      "in_top7": false,
-      "name": "CG Vak Software & Exports Limited",
-      "status": "Breakout",
-      "setup": "horizontal",
-      "weekly_only": false
-    },
-    "GRASIM": {
-      "sector": "Construction Materials",
-      "in_top7": false,
-      "name": "Grasim Industries Limited",
-      "status": "Watchlist",
-      "setup": "horizontal",
-      "weekly_only": false
-    },
-    "MOTILALOFS": {
-      "sector": "Financial Services",
-      "in_top7": false,
-      "name": "Motilal Oswal Financial Services Limited",
-      "status": "Watchlist",
-      "setup": "horizontal",
-      "weekly_only": false
-    },
-    "NYKAA": {
-      "sector": "Consumer Services",
-      "in_top7": false,
-      "name": "FSN E-Commerce Ventures Limited",
-      "status": "Watchlist",
-      "setup": "horizontal",
-      "weekly_only": false
-    },
-    "INDUSINDBK": {
-      "sector": "Financial Services",
-      "in_top7": false,
-      "name": "IndusInd Bank Limited",
-      "status": "Watchlist",
-      "setup": "horizontal",
-      "weekly_only": false
-    },
-    "MEDANTA": {
-      "sector": "Healthcare",
-      "in_top7": true,
-      "name": "Global Health Limited",
-      "status": "Watchlist",
       "setup": "horizontal",
       "weekly_only": false
     },
@@ -270,6 +180,54 @@
       "sector": "Consumer Services",
       "in_top7": false,
       "name": "ETERNAL LIMITED",
+      "status": "Breakout",
+      "setup": "horizontal",
+      "weekly_only": false
+    },
+    "BPLPHARMA": {
+      "sector": "Pharma & Health",
+      "in_top7": false,
+      "name": "Bharat Parenterals Limited",
+      "status": "Breakout",
+      "setup": "wedge",
+      "weekly_only": false
+    },
+    "ARFIN": {
+      "sector": "Aluminum",
+      "in_top7": false,
+      "name": "Arfin India Limited",
+      "status": "Breakout",
+      "setup": "wedge",
+      "weekly_only": false
+    },
+    "GABRIEL": {
+      "sector": "Automobile And Auto Components",
+      "in_top7": true,
+      "name": "Gabriel India Limited",
+      "status": "Breakout",
+      "setup": "wedge",
+      "weekly_only": false
+    },
+    "EICHERMOT": {
+      "sector": "Automobile And Auto Components",
+      "in_top7": true,
+      "name": "Eicher Motors Limited",
+      "status": "Watchlist",
+      "setup": "horizontal",
+      "weekly_only": false
+    },
+    "APOLLOHOSP": {
+      "sector": "Healthcare",
+      "in_top7": true,
+      "name": "Apollo Hospitals Enterprise Limited",
+      "status": "Watchlist",
+      "setup": "horizontal",
+      "weekly_only": false
+    },
+    "TINNARUBR": {
+      "sector": "Materials",
+      "in_top7": false,
+      "name": "Tinna Rubber and Infrastructure Limited",
       "status": "Watchlist",
       "setup": "horizontal",
       "weekly_only": false
@@ -282,22 +240,6 @@
       "setup": "horizontal",
       "weekly_only": false
     },
-    "JYOTICNC": {
-      "sector": "Industrial machinery",
-      "in_top7": false,
-      "name": "Jyoti CNC Automation Limited",
-      "status": "Watchlist",
-      "setup": "horizontal",
-      "weekly_only": false
-    },
-    "AUROPHARMA": {
-      "sector": "Pharma",
-      "in_top7": true,
-      "name": "Aurobindo Pharma Limited",
-      "status": "Watchlist",
-      "setup": "horizontal",
-      "weekly_only": false
-    },
     "HONASA": {
       "sector": "Fast Moving Consumer Goods",
       "in_top7": false,
@@ -306,10 +248,50 @@
       "setup": "horizontal",
       "weekly_only": false
     },
-    "ORIENTHOT": {
+    "MANKIND": {
+      "sector": "Pharma",
+      "in_top7": true,
+      "name": "Mankind Pharma Limited",
+      "status": "Watchlist",
+      "setup": "horizontal",
+      "weekly_only": false
+    },
+    "THACKER": {
+      "sector": "Financials",
+      "in_top7": false,
+      "name": "Thacker & Company Limited",
+      "status": "Watchlist",
+      "setup": "horizontal",
+      "weekly_only": false
+    },
+    "SHOPERSTOP": {
       "sector": "Consumer",
       "in_top7": false,
-      "name": "Oriental Hotels Limited",
+      "name": "Shoppers Stop Limited",
+      "status": "Watchlist",
+      "setup": "horizontal",
+      "weekly_only": false
+    },
+    "NYKAA": {
+      "sector": "Consumer Services",
+      "in_top7": false,
+      "name": "FSN E-Commerce Ventures Limited",
+      "status": "Watchlist",
+      "setup": "horizontal",
+      "weekly_only": false
+    },
+    "INDHOTEL": {
+      "sector": "Consumer Services",
+      "in_top7": false,
+      "name": "The Indian Hotels Company Limited",
+      "status": "Watchlist",
+      "setup": "horizontal",
+      "weekly_only": false
+    },
+    "SJS": {
+      "sector": "Automobile And Auto Components",
+      "in_top7": true,
+      "name": "S.J.S. Enterprises Limited",
       "status": "Watchlist",
       "setup": "horizontal",
       "weekly_only": false

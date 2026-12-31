@@ -1,26 +1,26 @@
 {
-  "asof": "2026-12-30",
+  "asof": "2026-12-31",
   "horizons": [
     {
       "period": "1M",
-      "highs": 70,
-      "lows": 740,
-      "net": -670,
-      "yday_net": -293
+      "highs": 42,
+      "lows": 477,
+      "net": -435,
+      "yday_net": -669
     },
     {
       "period": "6M",
-      "highs": 28,
-      "lows": 278,
-      "net": -250,
-      "yday_net": -92
+      "highs": 12,
+      "lows": 169,
+      "net": -157,
+      "yday_net": -249
     },
     {
       "period": "52W",
-      "highs": 25,
-      "lows": 153,
-      "net": -128,
-      "yday_net": -38
+      "highs": 12,
+      "lows": 93,
+      "net": -81,
+      "yday_net": -127
     }
   ]
 }

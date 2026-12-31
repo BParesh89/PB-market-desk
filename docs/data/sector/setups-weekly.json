@@ -1,25 +1,25 @@
 {
   "asof": "2026-12-31",
-  "count": 9,
+  "count": 11,
   "items": [
     {
-      "sym": "CPPLUS",
-      "sector": "Capital Goods",
+      "sym": "MBAPL",
+      "sector": "Chemicals",
       "in_top7": false
     },
     {
-      "sym": "LENSKART",
-      "sector": "Consumer Services",
+      "sym": "ALICON",
+      "sector": "Industrials",
       "in_top7": false
+    },
+    {
+      "sym": "GABRIEL",
+      "sector": "Automobile And Auto Components",
+      "in_top7": true
     },
     {
       "sym": "VADILALIND",
       "sector": "FMCG",
-      "in_top7": false
-    },
-    {
-      "sym": "ZOTA",
-      "sector": "Pharma & Health",
       "in_top7": false
     },
     {
@@ -28,43 +28,60 @@
       "in_top7": false
     },
     {
+      "sym": "ZOTA",
+      "sector": "Pharma & Health",
+      "in_top7": false
+    },
+    {
+      "sym": "BIRLAPREC",
+      "sector": "Industrials",
+      "in_top7": false
+    },
+    {
       "sym": "ENDURANCE",
       "sector": "Automobile And Auto Components",
       "in_top7": true
     },
     {
-      "sym": "SEDEMAC",
-      "sector": "Automobile And Auto Components",
-      "in_top7": true
-    },
-    {
-      "sym": "BIOCON",
-      "sector": "Healthcare",
-      "in_top7": true
+      "sym": "KRISHANA",
+      "sector": "Agricultural Inputs",
+      "in_top7": false
     },
     {
       "sym": "ORIENTHOT",
       "sector": "Consumer",
       "in_top7": false
+    },
+    {
+      "sym": "ALIVUS",
+      "sector": "Pharma",
+      "in_top7": true
     }
   ],
   "weekly_only_sectors": [
-    "FMCG",
-    "Pharma & Health"
+    "Agricultural Inputs",
+    "FMCG"
   ],
   "top7_weekly_only": [],
   "by_symbol": {
-    "CPPLUS": {
-      "sector": "Capital Goods",
+    "MBAPL": {
+      "sector": "Chemicals",
       "in_top7": false,
-      "name": "Aditya Infotech Limited",
+      "name": "Madhya Bharat Agro Products Limited",
       "status": "Breakout",
-      "setup": "horizontal"
+      "setup": "wedge"
     },
-    "LENSKART": {
-      "sector": "Consumer Services",
+    "ALICON": {
+      "sector": "Industrials",
       "in_top7": false,
-      "name": "Lenskart Solutions Limited",
+      "name": "Alicon Castalloy Limited",
+      "status": "Breakout",
+      "setup": "wedge"
+    },
+    "GABRIEL": {
+      "sector": "Automobile And Auto Components",
+      "in_top7": true,
+      "name": "Gabriel India Limited",
       "status": "Breakout",
       "setup": "wedge"
     },
@@ -75,6 +92,13 @@
       "status": "Breakout",
       "setup": "wedge"
     },
+    "CHALET": {
+      "sector": "Consumer Services",
+      "in_top7": false,
+      "name": "Chalet Hotels Limited",
+      "status": "Breakout",
+      "setup": "horizontal"
+    },
     "ZOTA": {
       "sector": "Pharma & Health",
       "in_top7": false,
@@ -82,12 +106,12 @@
       "status": "Breakout",
       "setup": "wedge"
     },
-    "CHALET": {
-      "sector": "Consumer Services",
+    "BIRLAPREC": {
+      "sector": "Industrials",
       "in_top7": false,
-      "name": "Chalet Hotels Limited",
+      "name": "Birla Precision Technologies Limited",
       "status": "Breakout",
-      "setup": "horizontal"
+      "setup": "wedge"
     },
     "ENDURANCE": {
       "sector": "Automobile And Auto Components",
@@ -96,24 +120,24 @@
       "status": "Breakout",
       "setup": "horizontal"
     },
-    "SEDEMAC": {
-      "sector": "Automobile And Auto Components",
-      "in_top7": true,
-      "name": "SEDEMAC Mechatronics Limited",
-      "status": "Breakout",
-      "setup": "horizontal"
-    },
-    "BIOCON": {
-      "sector": "Healthcare",
-      "in_top7": true,
-      "name": "Biocon Limited",
-      "status": "Breakout",
+    "KRISHANA": {
+      "sector": "Agricultural Inputs",
+      "in_top7": false,
+      "name": "Krishana Phoschem Limited",
+      "status": "Watchlist",
       "setup": "horizontal"
     },
     "ORIENTHOT": {
       "sector": "Consumer",
       "in_top7": false,
       "name": "Oriental Hotels Limited",
+      "status": "Watchlist",
+      "setup": "horizontal"
+    },
+    "ALIVUS": {
+      "sector": "Pharma",
+      "in_top7": true,
+      "name": "Alivus Life Sciences Limited",
       "status": "Watchlist",
       "setup": "horizontal"
     }
