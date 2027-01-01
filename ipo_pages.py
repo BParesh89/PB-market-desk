@@ -9,14 +9,13 @@ Covers NSE mainboard stocks listed in the last year, leaving out bulk admissions
 from __future__ import annotations
 
 import datetime as dt
-from collections import Counter
 from typing import Any, Dict, Iterable, List, Optional, Tuple
 
 import pandas as pd
 
+from providers import drop_bulk_admissions
+
 MAX_LISTING_DAYS = 365
-# This many companies admitted on one day is a transfer from another exchange, not a set of IPOs
-BULK_ADMISSION = 20
 
 # Lists
 READY_SESSIONS = 10
@@ -56,8 +55,7 @@ def young_listings(equity_rows: List[List[str]], today: dt.date) -> Dict[str, dt
             continue
         if 0 <= (today - day).days < MAX_LISTING_DAYS:
             listed[row[0].strip().upper()] = day
-    same_day = Counter(listed.values())
-    return {symbol: day for symbol, day in listed.items() if same_day[day] < BULK_ADMISSION}
+    return drop_bulk_admissions(listed)
 
 
 def daily_bars(frame: "pd.DataFrame", listed: dt.date) -> "pd.DataFrame":

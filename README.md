@@ -194,3 +194,23 @@ You can publish a free, auto-updated web dashboard with interactive **TradingVie
 ```bash
 python -m pytest -v
 ```
+
+## Starting the updates on time
+
+GitHub often runs timed workflows hours late. A free scheduler such as cron-job.org can start them instead; the GitHub timers stay as a backup and skip when the work is already done.
+
+1. In GitHub, open Settings > Developer settings > Fine-grained tokens and create a token for this repository only, with **Actions: Read and write**. Note its expiry date.
+2. Create two jobs in the scheduler, Monday to Friday, time zone Asia/Kolkata:
+
+| Job | Time | URL |
+|---|---|---|
+| Screener | 18:00 | `https://api.github.com/repos/BParesh89/PB-market-desk/actions/workflows/update-site.yml/dispatches` |
+| Sector data | 20:00 | `https://api.github.com/repos/BParesh89/PB-market-desk/actions/workflows/update-sector-data.yml/dispatches` |
+
+3. For each job set the method to `POST`, add the headers `Authorization: Bearer <token>` and `Accept: application/vnd.github+json`, and use this body:
+
+```json
+{"ref": "main", "inputs": {"scheduled": "true"}}
+```
+
+A response of `204 No Content` means the run was accepted. Keep the token out of this repository.

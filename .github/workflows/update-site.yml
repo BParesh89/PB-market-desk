@@ -5,6 +5,11 @@ on:
     # Mon-Fri once after market close: 12:30 UTC = 18:00 IST
     - cron: "30 12 * * 1-5"
   workflow_dispatch:
+    inputs:
+      scheduled:
+        description: "Started by a timer: skip on NSE holidays or if already done"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -21,11 +26,12 @@ jobs:
       skip: ${{ steps.check.outputs.skip }}
     steps:
       - uses: actions/checkout@v4
-      - name: Skip scheduled runs on NSE holidays (manual runs always proceed)
+      - name: Skip timed runs on NSE holidays or when already done (manual runs always proceed)
         id: check
         run: |
-          if [ "${{ github.event_name }}" = "schedule" ]; then
-            python3 tools/nse_holiday.py >> "$GITHUB_OUTPUT"
+          if [ "${{ github.event_name }}" = "schedule" ] || [ "${{ inputs.scheduled }}" = "true" ]; then
+            git fetch -q --depth=1 origin data && git show FETCH_HEAD:docs/data/status_scan.json > last-run.json || true
+            python3 tools/nse_holiday.py --last-run last-run.json >> "$GITHUB_OUTPUT"
           else
             echo "skip=false" >> "$GITHUB_OUTPUT"
           fi

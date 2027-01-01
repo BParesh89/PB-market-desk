@@ -4,6 +4,7 @@ from pathlib import Path
 import pandas as pd
 
 import ipo_pages as ip
+import providers
 
 LISTED = dt.date(2026, 10, 1)
 
@@ -52,7 +53,7 @@ def test_lists_and_listing_dates():
     rows = [["SYMBOL", "NAME", "SERIES", "DATE"], ["NEW", "n", "EQ", "01-OCT-2026"],
             ["OLD", "o", "EQ", "01-Jan-2020"], ["SME", "s", "SM", "01-Oct-2026"]]
     assert ip.young_listings(rows, dt.date(2027, 1, 2)) == {"NEW": LISTED}
-    moved = [[f"OLDCO{i}", "o", "EQ", "17-AUG-2026"] for i in range(ip.BULK_ADMISSION)]
+    moved = [[f"OLDCO{i}", "o", "EQ", "17-AUG-2026"] for i in range(providers.BULK_ADMISSION)]
     assert ip.young_listings(rows + moved, dt.date(2027, 1, 2)) == {"NEW": LISTED}
 
 

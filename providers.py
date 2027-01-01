@@ -716,6 +716,18 @@ def fetch_nse_liquid_mcap_symbols(
     return unique_syms
 
 
+# This many companies admitted on one day is a transfer from another exchange, not a set of IPOs
+BULK_ADMISSION = 20
+
+
+def drop_bulk_admissions(listed: Dict[str, dt.date]) -> Dict[str, dt.date]:
+    """Leave out companies that share their listing day with BULK_ADMISSION or more others."""
+    per_day: Dict[dt.date, int] = {}
+    for day in listed.values():
+        per_day[day] = per_day.get(day, 0) + 1
+    return {symbol: day for symbol, day in listed.items() if per_day[day] < BULK_ADMISSION}
+
+
 def fetch_nse_young_ipo_symbols(
     output_path: Optional[Path] = None,
     max_age_days: int = 365,
@@ -725,7 +737,7 @@ def fetch_nse_young_ipo_symbols(
     rows = _fetch_nse_equity_rows(timeout=timeout)
     today = now_ist().date()
     cutoff = today - dt.timedelta(days=max_age_days)
-    young: List[str] = []
+    young: Dict[str, dt.date] = {}
     for row in rows[1:]:
         if len(row) < 4:
             continue
@@ -739,8 +751,8 @@ def fetch_nse_young_ipo_symbols(
         except Exception:
             continue
         if listed_dt >= cutoff:
-            young.append(sym)
-    unique_syms = sorted(set(young))
+            young[sym] = listed_dt
+    unique_syms = sorted(drop_bulk_admissions(young))
     if not unique_syms:
         raise RuntimeError("Parsed zero Young IPO symbols from NSE EQUITY_L.csv")
     _write_symbols_if_changed(
