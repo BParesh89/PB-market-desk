@@ -1485,6 +1485,14 @@ def run_export(
         except Exception as exc:
             log.warning("Sector data refresh skipped (%s); kept existing seeded files", exc)
 
+    try:
+        _export_other_signals(
+            output_dir / "sector", provider, symbols, universe_tags,
+            int(lookback_map.get("1d", 365)), generated_at,
+        )
+    except Exception as exc:
+        log.warning("Other signals skipped (%s); kept the previous file", exc)
+
     log.info(
         "Exported summary.json + %d chart files to %s in %.2fs",
         exported_charts,
@@ -1492,6 +1500,39 @@ def run_export(
         elapsed_s,
     )
     return summary_payload
+
+
+def _export_other_signals(
+    sector_dir: Path,
+    provider: Any,
+    symbols: List[str],
+    universe_tags: Dict[str, str],
+    lookback_days: int,
+    generated_at: str,
+) -> None:
+    """Write other_signals.json from the daily bars the scan has already cached."""
+    import other_signals
+
+    rs_path = sector_dir / "rs.json"
+    rs_stocks = json.loads(rs_path.read_text(encoding="utf-8")).get("stocks", {}) if rs_path.exists() else {}
+    hits: List[Dict[str, Any]] = []
+    scanned = 0
+    for sym in symbols:
+        try:
+            bars = provider.fetch_ohlcv(sym, "1d", lookback_days=lookback_days, refresh_cache=False)
+        except Exception:
+            continue
+        if bars is None or bars.empty:
+            continue
+        scanned += 1
+        row = rs_stocks.get(sym) or {}
+        hits.extend(other_signals.evaluate(
+            sym, bars, rs=row.get("rs"), sector=str(row.get("sector") or ""),
+            universe=universe_tags.get(sym, "NSE"),
+        ))
+    sector_dir.mkdir(parents=True, exist_ok=True)
+    payload = other_signals.build_payload(hits, generated_at, scanned)
+    _safe_write_text(sector_dir / "other_signals.json", json.dumps(payload, separators=(",", ":")))
 
 
 _DROP_SUMMARY_KEYS = {

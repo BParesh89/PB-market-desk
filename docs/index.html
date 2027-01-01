@@ -30,10 +30,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="preload" href="style.css?v=20270101a" as="style" />
-  <link rel="preload" href="alerts.js?v=20270101a" as="script" />
-  <link rel="preload" href="app.js?v=20270101a" as="script" />
-  <link rel="stylesheet" href="style.css?v=20270101a" />
+  <link rel="preload" href="style.css?v=20270101b" as="style" />
+  <link rel="preload" href="alerts.js?v=20270101b" as="script" />
+  <link rel="preload" href="app.js?v=20270101b" as="script" />
+  <link rel="stylesheet" href="style.css?v=20270101b" />
   <script src="https://unpkg.com/lightweight-charts@4.2.1/dist/lightweight-charts.standalone.production.js"></script>
 </head>
 <body>
@@ -92,6 +92,14 @@
           <button type="button" class="nav-item" data-nav="outcomes">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" aria-hidden="true"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
             <span>Track Record</span>
+          </button>
+          <button type="button" class="nav-item" data-nav="other">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" aria-hidden="true"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+            <span>Other Signals</span>
+          </button>
+          <button type="button" class="nav-item" data-nav="news">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" aria-hidden="true"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+            <span>News</span>
           </button>
         </div>
 
@@ -345,6 +353,7 @@
             <button type="button" class="press view-tab active" data-view="scanner" role="tab" aria-selected="true">Scanner Tables <span class="tab-count mono-num" id="tabCountScanner">0</span></button>
             <button type="button" class="press view-tab" data-view="signals" role="tab" aria-selected="false">Triggered Signals Log <span class="tab-count mono-num" id="tabCountSignals">0</span></button>
             <button type="button" class="press view-tab" data-view="outcomes" role="tab" aria-selected="false">Track Record <span class="tab-count mono-num" id="tabCountOutcomes">0</span></button>
+            <button type="button" class="press view-tab" data-view="other" role="tab" aria-selected="false">Other Signals</button>
           </div>
 
           <div id="scannerView" class="sections-stack">
@@ -568,6 +577,8 @@
           <div id="swingView" class="sections-stack hidden"></div>
           <div id="journalView" class="sections-stack hidden"></div>
           <div id="toolsView" class="sections-stack hidden"></div>
+          <div id="otherView" class="sections-stack hidden"></div>
+          <div id="newsView" class="sections-stack hidden"></div>
 
           <!-- 04 CHART INSPECTOR -->
           <section class="sec-block inspector-pane" id="chartInspectorSection" aria-label="Chart inspector">
@@ -707,6 +718,8 @@
       <button type="button" class="press sd-more-item" data-more-nav="nearmisses">Near Misses</button>
       <button type="button" class="press sd-more-item" data-more-nav="signals">Signals Log</button>
       <button type="button" class="press sd-more-item" data-more-nav="outcomes">Track Record</button>
+      <button type="button" class="press sd-more-item" data-more-nav="other">Other Signals</button>
+      <button type="button" class="press sd-more-item" data-more-nav="news">News</button>
       <button type="button" class="press sd-more-item" data-more-nav="rotation">Rotation (RRG)</button>
       <button type="button" class="press sd-more-item" data-more-nav="journal">Journal</button>
       <button type="button" class="press sd-more-item" data-more-nav="tools">Tools &amp; Calc</button>
@@ -737,8 +750,9 @@
     <div id="drawerBody" class="drawer-body"></div>
   </aside>
 
-  <script src="config.js?v=20270101a"></script>
-  <script src="alerts.js?v=20270101a"></script>
-  <script src="app.js?v=20270101a"></script>
+  <script src="config.js?v=20270101b"></script>
+  <script src="alerts.js?v=20270101b"></script>
+  <script src="feeds.js?v=20270101b"></script>
+  <script src="app.js?v=20270101b"></script>
 </body>
 </html>

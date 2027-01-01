@@ -23,10 +23,11 @@ import io
 import json
 import logging
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, Dict, List, Optional, Set, Tuple
 
 import requests
 
+import news_filings
 import sector_ranking
 
 from providers import IST, RateLimiter, now_ist
@@ -297,6 +298,46 @@ def _create_nse_session(limiter: RateLimiter, timeout: int = 20) -> requests.Ses
     return sess
 
 
+def _young_ipo_symbols(timeout: int) -> Set[str]:
+    path = Path(__file__).resolve().parent / "young_ipo_symbols.txt"
+    if path.exists():
+        lines = path.read_text(encoding="utf-8").splitlines()
+        return {ln.strip().upper() for ln in lines if ln.strip() and not ln.startswith("#")}
+    from providers import fetch_nse_young_ipo_symbols
+
+    return {s.upper() for s in fetch_nse_young_ipo_symbols(timeout=timeout)}
+
+
+def export_news_filings(sector_dir: Path, sess: Any, now: dt.datetime, timeout: int = 20) -> None:
+    """Write news_filings.json. Raises on a failed fetch so the last good file stays."""
+    start = now.date() - dt.timedelta(days=news_filings.LOOKBACK_DAYS)
+    resp = sess.get(
+        f"{NSE_CORP_ANN_URL}&from_date={start:%d-%m-%Y}&to_date={now.date():%d-%m-%Y}",
+        timeout=timeout,
+    )
+    resp.raise_for_status()
+    rows = resp.json()
+    if not isinstance(rows, list) or not rows:
+        raise ValueError("no announcements returned")
+
+    def members(name: str) -> Set[str]:
+        return set((_read_existing_json(sector_dir / name).get("by_symbol") or {}).keys())
+
+    try:
+        ipos = _young_ipo_symbols(timeout)
+    except Exception as exc:
+        log.warning("IPO list unavailable for news (%s)", exc)
+        ipos = set()
+    payload = news_filings.build_payload(
+        rows,
+        {"daily": members("setups-daily.json"), "weekly": members("setups-weekly.json"), "ipos": ipos},
+        now,
+        rs=_read_existing_json(sector_dir / "rs.json").get("stocks") or {},
+        sector_map=_read_existing_json(sector_dir / "sector_map.json").get("symbols") or {},
+    )
+    _atomic_write_json(sector_dir / "news_filings.json", payload)
+
+
 def refresh_sector_data(
     sector_dir: Path,
     cache_dir: Optional[Path] = None,
@@ -494,6 +535,15 @@ def refresh_sector_data(
     for name in ("read.json", "sessions.json", "highs-lows.json", "sectors.json", "setups-daily.json", "setups-weekly.json"):
         if name not in summary["updated"] and (sector_dir / name).exists():
             summary["kept_seeded"].append(name)
+
+    # Runs last so the tabs use today's setup lists and RS ratings.
+    try:
+        limiter.acquire()
+        export_news_filings(sector_dir, sess, now, timeout=timeout)
+        summary["updated"].append("news_filings.json")
+    except Exception as exc:
+        log.warning("Filings export failed (%s); keeping the last news_filings.json", exc)
+        summary["kept_seeded"].append("news_filings.json")
 
     return summary
 

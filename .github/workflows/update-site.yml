@@ -83,7 +83,7 @@ jobs:
           python tools/run_status.py scan ok
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          bash tools/data_branch.sh publish "chore: update screener site data ($(TZ='Asia/Kolkata' date +'%Y-%m-%d %H:%M IST'))" docs/data/summary.json docs/data/charts docs/data/status_scan.json signals_log.csv liquid_mcap_300_symbols.txt
+          bash tools/data_branch.sh publish "chore: update screener site data ($(TZ='Asia/Kolkata' date +'%Y-%m-%d %H:%M IST'))" docs/data/summary.json docs/data/charts docs/data/status_scan.json docs/data/sector/other_signals.json signals_log.csv liquid_mcap_300_symbols.txt
 
       - name: Flag the failed run on the site
         if: failure()
