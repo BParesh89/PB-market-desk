@@ -10,7 +10,7 @@ from typing import Any, Dict, List, Optional, Set, Tuple
 
 import pandas as pd
 
-METHOD = "leaders-v1"  # changing the ranking rules should change this
+METHOD = "leaders-v2"  # changing the ranking rules should change this
 
 # Data guards
 SPLIT_DROP = -0.45       # a one-day fall this large is treated as an unadjusted split or bonus
@@ -23,12 +23,13 @@ RS_MIN_BARS = 60
 
 # Industry ranking
 MIN_GROUP = 5
+CATCH_ALL = {"Consumer", "Industrials"}   # too broad to be an industry, so never ranked
 LEADER_RS = 80
 NEAR_HIGH = -15.0        # % from the 52-week high
 SCORE_PARTS = (("leaders", 0.4), ("leader_share", 0.3), ("movers", 0.3))
 
 # Setups
-SETUP_RS = 65
+SETUP_RS = 80
 
 # Labels that mean the same industry are ranked together
 INDUSTRY_GROUPS = {
@@ -165,7 +166,7 @@ def rank_industries(
     ranked["leader_share"] = grouped["leader"].mean()
     ranked["movers"] = grouped["mover"].mean()
     ranked["above50"] = grouped["above50"].mean()
-    ranked = ranked[ranked["total"] >= MIN_GROUP].copy()
+    ranked = ranked[(ranked["total"] >= MIN_GROUP) & ~ranked.index.isin(CATCH_ALL)].copy()
     if ranked.empty:
         return ranked, members
 

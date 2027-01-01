@@ -1,3 +1,4 @@
+import datetime as dt
 import json
 import pathlib
 import re
@@ -6,7 +7,7 @@ import subprocess
 
 import pytest
 
-from tools import run_status
+from tools import nse_holiday, run_status
 
 ROOT = pathlib.Path(__file__).parent
 
@@ -16,6 +17,21 @@ def test_browser_holidays_match_the_workflow_list() -> None:
     source = (ROOT / "docs" / "alerts.js").read_text(encoding="utf-8")
     block = source[source.index("const NSE_HOLIDAYS"):source.index("]);", source.index("const NSE_HOLIDAYS"))]
     assert re.findall(r"\d{4}-\d{2}-\d{2}", block) == listed
+
+
+def test_timed_run_is_skipped_once_the_session_is_covered(tmp_path) -> None:
+    ist = nse_holiday.IST
+    last = tmp_path / "last.json"
+    last.write_text(json.dumps({"ok": True, "at": "2027-01-04T12:40:00Z"}))       # Monday 18:10 IST
+    # The delayed backup timer that night, and the next morning
+    assert nse_holiday.already_done(last, dt.datetime(2027, 1, 5, 1, 20, tzinfo=ist))
+    assert not nse_holiday.already_done(last, dt.datetime(2027, 1, 5, 18, 0, tzinfo=ist))
+    # A run before the close does not count for that day
+    last.write_text(json.dumps({"ok": True, "at": "2027-01-05T04:30:00Z"}))
+    assert not nse_holiday.already_done(last, dt.datetime(2027, 1, 5, 18, 0, tzinfo=ist))
+    last.write_text(json.dumps({"ok": False, "at": "2027-01-05T12:40:00Z"}))
+    assert not nse_holiday.already_done(last, dt.datetime(2027, 1, 5, 19, 0, tzinfo=ist))
+    assert not nse_holiday.already_done(tmp_path / "missing.json", dt.datetime(2027, 1, 5, 19, 0, tzinfo=ist))
 
 
 def test_run_status_file(tmp_path) -> None:

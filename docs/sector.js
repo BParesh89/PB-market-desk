@@ -674,7 +674,7 @@
           <div>
             <div class="eyebrow">SECTOR DESK SWING ENGINE &middot; AS OF ${esc(dailyData.asof || "-")}</div>
             <h2 class="sec-title">Swing Setups</h2>
-            <p class="hint">Daily (${dailyData.count || 0}) &amp; Weekly (${weeklyData.count || 0}) setups: stocks with RS 65+ holding a tight base near their highs, grouped by industry. Click any symbol to open Market-Desk's Chart Inspector.</p>
+            <p class="hint">Daily (${dailyData.count || 0}) &amp; Weekly (${weeklyData.count || 0}) setups: stocks with RS 80+ holding a tight base near their highs, grouped by industry. Click any symbol to open Market-Desk's Chart Inspector.</p>
           </div>
           <div class="card-actions">
             <label class="toggle-pill"><input type="checkbox" id="sdSwingTop7Check" ${onlyTop7 ? "checked" : ""}/><span>Top 7 Sectors Only</span></label>
