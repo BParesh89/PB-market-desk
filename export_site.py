@@ -1387,6 +1387,13 @@ def run_export(
                         swing_only_targets.add(sk)
             except Exception:
                 pass
+    try:
+        ipo_targets = _export_ipo_pages(
+            output_dir / "sector", provider, int(lookback_map.get("1d", 365)), generated_at
+        )
+        swing_only_targets.update(ipo_targets - chart_targets)
+    except Exception as exc:
+        log.warning("IPO and events pages skipped (%s); kept the previous files", exc)
     chart_targets.update(swing_only_targets)
 
     # Prune old chart JSONs so repo stays small over repeated daily CI commits
@@ -1533,6 +1540,74 @@ def _export_other_signals(
     sector_dir.mkdir(parents=True, exist_ok=True)
     payload = other_signals.build_payload(hits, generated_at, scanned)
     _safe_write_text(sector_dir / "other_signals.json", json.dumps(payload, separators=(",", ":")))
+
+
+def _export_ipo_pages(
+    sector_dir: Path,
+    provider: Any,
+    lookback_days: int,
+    generated_at: str,
+) -> Set[str]:
+    """
+    Write ipo.json and events.json. A failed download leaves the previous file in place.
+    Returns the symbols that need chart files: open IPO Base setups and the Ready list.
+    """
+    import ipo_pages
+    from providers import RateLimiter, _fetch_nse_equity_rows
+    from sector_export import _create_nse_session
+
+    def read(name: str) -> Dict[str, Any]:
+        path = sector_dir / name
+        return json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+
+    today = now_ist().date()
+    listed = ipo_pages.young_listings(_fetch_nse_equity_rows(), today)
+    rs_stocks = read("rs.json").get("stocks") or {}
+    industries = read("sectors.json").get("lookup_by_symbol") or {}
+    info: Dict[str, Dict[str, Any]] = {}
+    for sym in set(rs_stocks) | set(industries) | set(listed):
+        row, group = rs_stocks.get(sym) or {}, industries.get(sym) or {}
+        info[sym] = {
+            "rs": row.get("rs"),
+            "industry": group.get("sector") or row.get("sector"),
+            "in_top7": bool(group.get("in_top7")),
+        }
+
+    frames = {}
+    for sym in listed:
+        try:
+            bars = provider.fetch_ohlcv(sym, "1d", lookback_days=lookback_days, refresh_cache=False)
+        except Exception:
+            continue
+        if bars is not None and not bars.empty:
+            frames[sym] = bars
+    sector_dir.mkdir(parents=True, exist_ok=True)
+    charted: Set[str] = set()
+    if frames:
+        payload = ipo_pages.build_ipo_payload(frames, listed, info, today, generated_at)
+        _safe_write_text(sector_dir / "ipo.json", json.dumps(payload, separators=(",", ":")))
+        charted = {r["symbol"] for r in payload["setups"] if r["status"] in ("Triggered", "Ready")}
+        charted.update(r["symbol"] for r in payload["lists"]["ready"])
+
+    limiter = RateLimiter(min_interval_sec=0.45, max_per_second=2, max_per_minute=40)
+    session = _create_nse_session(limiter)
+    rows: List[Dict[str, Any]] = []
+    answered = False
+    for feed in ("event-calendar", "corporate-board-meetings?index=equities"):
+        try:
+            limiter.acquire()
+            response = session.get(f"https://www.nseindia.com/api/{feed}", timeout=20)
+            response.raise_for_status()
+            rows.extend(response.json())
+            answered = True
+        except Exception as exc:
+            log.warning("NSE %s unavailable (%s)", feed, exc)
+    if answered:
+        payload = ipo_pages.build_events_payload(
+            ipo_pages.results_dates(rows, today), listed, info, today, generated_at
+        )
+        _safe_write_text(sector_dir / "events.json", json.dumps(payload, separators=(",", ":")))
+    return charted
 
 
 _DROP_SUMMARY_KEYS = {

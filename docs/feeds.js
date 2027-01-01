@@ -3,7 +3,8 @@
 
   const NEWS_TABS = [["daily", "Daily setups"], ["weekly", "Weekly setups"], ["ipos", "IPOs"]];
   const TAGS = ["All", "Positive", "Negative", "Neutral"];
-  const ui = { signal: "all", tab: "daily", tag: "All", query: "", starred: false };
+  const ui = { signal: "all", tab: "daily", tag: "All", query: "", starred: false, list: "ready", status: "active", kind: "all" };
+  const calc = { capital: 100000, entry: 100, stop: 5, risk: 1 };
 
   const app = () => window.TightCoilApp;
   const esc = (v) => app().esc(v);
@@ -141,7 +142,73 @@
       + flowBlock("Money by industry", data.industry_flow, "Industry");
   }
 
-  const VIEWS = { other: ["other_signals", otherSignals], news: ["news_filings", news], context: ["market_context", context] };
+  const symbolCell = (r) => `<td><button type="button" class="press btn-sm" data-feed-sym="${esc(r.symbol)}">${esc(r.symbol)}</button></td>`;
+  const industry = (r) => `${esc(r.industry || "-")}${r.in_top7 ? ' <span class="tag tag-confirmed">Top 7</span>' : ""}`;
+
+  function calculator() {
+    const { capital, entry, stop, risk } = calc;
+    let result = "Enter positive numbers, with a stop of 6% or less.";
+    if (capital > 0 && entry > 0 && risk > 0 && stop > 0 && stop <= 6) {
+      const perShare = (entry * stop) / 100;
+      const qty = Math.max(0, Math.min(Math.floor((capital * risk) / 100 / perShare), Math.floor((capital * 0.2) / entry)));
+      result = `Buy <strong>${qty}</strong> shares (Rs ${num(qty * entry, 0)}). Stop at ${num(entry - perShare)}, planned loss Rs ${num(qty * perShare, 0)}, 2R target ${num(entry + 2 * perShare)}.`;
+    }
+    const field = (key, label) => `<label class="hint">${label} <input type="number" class="search-input sd-inp-sm" data-calc="${key}" value="${esc(calc[key])}" min="0" step="any"></label>`;
+    return block("Position size", "Keeps the loss at your risk limit, and no position above 20% of capital.",
+      `<div class="tc-controls-row">${field("capital", "Capital")}${field("entry", "Entry")}${field("stop", "Stop %")}${field("risk", "Risk %")}</div><p>${result}</p>`);
+  }
+
+  function ipo(data) {
+    const LISTS = [["ready", "Ready"], ["watch", "Watch"], ["avoid", "Avoid"]];
+    const STATUS = [["active", "Triggered and Ready"], ["Forming", "Forming"], ["Failed", "Failed"], ["all", "All"]];
+    const listRows = ((data.lists || {})[ui.list] || []).filter(matches).map((r) => `<tr>${symbolCell(r)}
+      <td>${esc(r.listed)}</td><td class="num">${num(r.close)}</td><td class="num">${pct(r.vs_listing_pct)}</td>
+      <td class="num">${pct(r.off_high_pct)}</td><td class="num">${num(r.range_pct, 1)}%</td>
+      <td class="num">${r.rs == null ? "-" : esc(r.rs)}</td><td>${industry(r)}</td><td>${esc(r.note)}</td></tr>`);
+    const setupRows = (data.setups || [])
+      .filter((r) => (ui.status === "all" || (ui.status === "active" ? r.status === "Triggered" || r.status === "Ready" : r.status === ui.status)) && matches(r))
+      .map((r) => {
+        const flags = [
+          r.status === "Triggered" && !r.volume_confirmed ? "volume not confirmed" : "",
+          r.chasing ? `${num(r.from_entry_pct, 1)}% past entry` : "",
+          r.low_liquidity ? "low liquidity" : "",
+          r.lockin_alert || "",
+        ].filter(Boolean).join(", ");
+        return `<tr>${symbolCell(r)}<td><span class="tag ${r.status === "Triggered" ? "tag-confirmed" : r.status === "Failed" ? "tag-forming" : "tag-wide"}">${esc(r.status)}</span></td>
+          <td class="num">${esc(r.day)}</td><td class="num">${num(r.close)}</td><td class="num">${num(r.entry)}</td>
+          <td class="num">${num(r.stop)}</td><td class="num">${num(r.target)}</td><td class="num">${num(r.base_drop_pct, 1)}%</td>
+          <td class="num">${num(r.turnover_cr, 1)}</td><td>${esc(flags)}</td><td>${esc(r.reason)}</td></tr>`;
+      });
+    const stats = Object.entries({ all: "All breakouts", volume_confirmed: "Volume confirmed", volume_not_confirmed: "Not confirmed" })
+      .map(([key, label]) => {
+        const s = (data.stats || {})[key] || {};
+        return `<tr><td>${label}</td><td class="num">${esc(s.finished)}</td><td class="num">${esc(s.open)}</td>
+          <td class="num">${esc(s.target)}</td><td class="num">${esc(s.stopped)}</td>
+          <td class="num">${s.win_rate_pct == null ? "-" : `${num(s.win_rate_pct, 1)}%`}</td><td class="num">${num(s.avg_r)}</td></tr>`;
+      });
+    const counts = LISTS.map(([k, label]) => [k, `${label} (${((data.lists || {})[k] || []).length})`]);
+    return section("IPO Base", `Daily candles of ${esc(data.listings)} listings under a year old. A quiet low-volume day sets the entry at its high, stop 5% below, target 2R. Updated ${esc(data.generated_at_ist)}.`,
+        buttons(STATUS, ui.status, "status"),
+        table(["Symbol", "Status", "Day", "Close", "Entry", "Stop", "Target", "Below high", "Rs Cr/day", "Watch out", "Why"], setupRows, "Nothing in this group."))
+      + block("IPO lists", "Measured against the listing-day close.",
+        `<div class="tc-controls-row">${buttons(counts, ui.list, "list")}</div>`
+        + table(["Symbol", "Listed", "Close", "Vs listing", "Off high", "10D range", "RS", "Industry", "Note"], listRows, "Nothing in this list."))
+      + block("Past breakouts", "Same rules applied to the history of today's young listings. Delisted or older stocks are missing and costs are ignored, so read it as optimistic.",
+        table(["Group", "Finished", "Open", "Target", "Stopped", "Win rate", "Average R"], stats, "No data."))
+      + calculator();
+  }
+
+  function events(data) {
+    const KINDS = [["all", "All"], ["Results", "Results"], ["lock", "Lock-in"]];
+    const rows = (data.events || [])
+      .filter((e) => (ui.kind === "all" || (ui.kind === "lock" ? e.type !== "Results" : e.type === ui.kind)) && matches(e))
+      .map((e) => `<tr><td>${esc(e.date)}</td>${symbolCell(e)}<td>${esc(e.type)}</td>
+        <td class="num">${e.rs == null ? "-" : esc(e.rs)}</td><td>${industry(e)}</td></tr>`);
+    return section("Events", `Next ${esc(data.window_days)} days. Results dates come from NSE. Lock-in dates are estimates counted from the listing date, so confirm them. Updated ${esc(data.generated_at_ist)}.`,
+      buttons(KINDS, ui.kind, "kind"), table(["Date", "Symbol", "Event", "RS", "Industry"], rows, "No events match."));
+  }
+
+  const VIEWS = { ipo: ["ipo", ipo], events: ["events", events], other: ["other_signals", otherSignals], news: ["news_filings", news], context: ["market_context", context] };
 
   async function render(view, host) {
     const [file, draw] = VIEWS[view];
@@ -155,7 +222,7 @@
     const paint = () => {
       host.innerHTML = draw(data);
       host.onclick = (ev) => {
-        const pick = ev.target.closest("[data-signal],[data-tab],[data-tag]");
+        const pick = ev.target.closest("[data-signal],[data-tab],[data-tag],[data-list],[data-status],[data-kind]");
         if (pick) {
           Object.assign(ui, pick.dataset);
           paint();
@@ -167,6 +234,7 @@
       host.onchange = (ev) => {
         if (ev.target.matches("[data-feed-star]")) ui.starred = ev.target.checked;
         else if (ev.target.matches("[data-feed-q]")) ui.query = ev.target.value.trim().toUpperCase();
+        else if (ev.target.matches("[data-calc]")) calc[ev.target.dataset.calc] = Number(ev.target.value);
         else return;
         paint();
       };
