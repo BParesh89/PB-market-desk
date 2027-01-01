@@ -165,7 +165,7 @@
   // ---- Shareable Deep-Link Parser & Builder (#16) ----
   const VALID_TFS = new Set(["1w", "1d"]);
   const VALID_UNIVS = new Set(["ALL", "F&O", "YoungIPO"]);
-  const DEFAULT_VIEWS = new Set(["scanner", "signals", "outcomes", "sectors", "rotation", "swing", "journal", "tools", "leaders", "clusters", "explorer", "context", "watchlist", "nearmisses", "other", "news"]);
+  const DEFAULT_VIEWS = new Set(["scanner", "signals", "outcomes", "sectors", "rotation", "swing", "journal", "tools", "leaders", "clusters", "explorer", "context", "ipo", "events", "watchlist", "nearmisses", "other", "news"]);
 
   function sanitizeTextParam(v, maxLen) {
     const s = String(v ?? "").trim();

@@ -30,10 +30,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="preload" href="style.css?v=20270101c" as="style" />
-  <link rel="preload" href="alerts.js?v=20270101c" as="script" />
-  <link rel="preload" href="app.js?v=20270101c" as="script" />
-  <link rel="stylesheet" href="style.css?v=20270101c" />
+  <link rel="preload" href="style.css?v=20270102a" as="style" />
+  <link rel="preload" href="alerts.js?v=20270102a" as="script" />
+  <link rel="preload" href="app.js?v=20270102a" as="script" />
+  <link rel="stylesheet" href="style.css?v=20270102a" />
   <script src="https://unpkg.com/lightweight-charts@4.2.1/dist/lightweight-charts.standalone.production.js"></script>
 </head>
 <body>
@@ -105,6 +105,14 @@
 
         <p class="side-section-label">Market &amp; Tools</p>
         <div class="nav-group" id="sidebarNavMarket">
+          <button type="button" class="nav-item" data-nav="ipo">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" aria-hidden="true"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+            <span>IPO Desk</span>
+          </button>
+          <button type="button" class="nav-item" data-nav="events">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" aria-hidden="true"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+            <span>Events</span>
+          </button>
           <button type="button" class="nav-item" data-nav="context">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" aria-hidden="true"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
             <span>Market Context</span>
@@ -584,6 +592,8 @@
           <div id="otherView" class="sections-stack hidden"></div>
           <div id="newsView" class="sections-stack hidden"></div>
           <div id="contextView" class="sections-stack hidden"></div>
+          <div id="ipoView" class="sections-stack hidden"></div>
+          <div id="eventsView" class="sections-stack hidden"></div>
 
           <!-- 04 CHART INSPECTOR -->
           <section class="sec-block inspector-pane" id="chartInspectorSection" aria-label="Chart inspector">
@@ -726,6 +736,8 @@
       <button type="button" class="press sd-more-item" data-more-nav="other">Other Signals</button>
       <button type="button" class="press sd-more-item" data-more-nav="news">News</button>
       <button type="button" class="press sd-more-item" data-more-nav="context">Market Context</button>
+      <button type="button" class="press sd-more-item" data-more-nav="ipo">IPO Desk</button>
+      <button type="button" class="press sd-more-item" data-more-nav="events">Events</button>
       <button type="button" class="press sd-more-item" data-more-nav="rotation">Rotation (RRG)</button>
       <button type="button" class="press sd-more-item" data-more-nav="journal">Journal</button>
       <button type="button" class="press sd-more-item" data-more-nav="tools">Tools &amp; Calc</button>
@@ -756,9 +768,9 @@
     <div id="drawerBody" class="drawer-body"></div>
   </aside>
 
-  <script src="config.js?v=20270101c"></script>
-  <script src="alerts.js?v=20270101c"></script>
-  <script src="feeds.js?v=20270101c"></script>
-  <script src="app.js?v=20270101c"></script>
+  <script src="config.js?v=20270102a"></script>
+  <script src="alerts.js?v=20270102a"></script>
+  <script src="feeds.js?v=20270102a"></script>
+  <script src="app.js?v=20270102a"></script>
 </body>
 </html>
