@@ -21,13 +21,7 @@
   const MORE_SHEET_NAVS = new Set(["leaders", "clusters", "explorer", "nearmisses", "signals", "outcomes", "rotation", "journal", "tools"]);
 
   const HEADER_TERMS = new Set(["CoilW%", "DryVol", "RVol", "Conf", "Dist%", "Ready", "Risk%", "RSI(14)", "RS Nifty", "2R Target", "Sector", "Industry", "Industry rank at signal", "52W High%"]);
-  const CI_SCAN_SLOTS_IST = (() => {
-    const slots = [];
-    for (let t = 9 * 60 + 15; t <= 16 * 60; t += 15) {
-      slots.push([Math.floor(t / 60), t % 60]);
-    }
-    return slots;
-  })();
+  const DAILY_SCAN_IST_MIN = 18 * 60; // matches the cron in update-site.yml
 
   const state = {
     summary: null,
@@ -58,6 +52,7 @@
     forwardTf: "ALL",
     notifyEnabled: false,
     lastFocusedEl: null,
+    runStatus: { scan: null, sector: null },
     sectorMeta: { read: null, sectors: null, sectorMap: null, indices: null, loaded: false, staleDays: 0 },
     sectorJsonCache: new Map(),
     sectorScriptPromise: null,
@@ -126,19 +121,14 @@
 
   function nextScanHint() {
     const clk = getIstClock();
-    if (!clk.isWeekday) return "Mon 09:15 IST";
-    for (const [h, m] of CI_SCAN_SLOTS_IST) {
-      if (h * 60 + m > clk.totalMin) {
-        return `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")} IST`;
-      }
-    }
-    return "tomorrow 09:15 IST";
+    const runsToday = clk.isWeekday && !clk.isHoliday && clk.totalMin < DAILY_SCAN_IST_MIN;
+    return runsToday ? "18:00 IST today" : "18:00 IST on the next trading day";
   }
 
   function getFreshnessInfo() {
     const clk = getIstClock();
     if (window.TightCoilAlerts && typeof window.TightCoilAlerts.getFreshnessStamps === "function") {
-      const st = window.TightCoilAlerts.getFreshnessStamps(state.summary, state.sectorMeta, clk);
+      const st = window.TightCoilAlerts.getFreshnessStamps(state.summary, state.sectorMeta, state.runStatus);
       return { cls: st.scanCls, text: st.scanText, tip: st.scanTip, stamps: st };
     }
     const s = state.summary;
@@ -3398,6 +3388,15 @@
     announce(`Downloaded ${state.selectedSymbol} share card PNG`);
   }
 
+  async function loadRunStatus() {
+    const fetchStatus = (name) => fetch(`data/status_${name}.json`, { cache: "no-store", credentials: "omit" })
+      .then((r) => (r.ok ? r.json() : null))
+      .catch(() => null);
+    const [scan, sector] = await Promise.all([fetchStatus("scan"), fetchStatus("sector")]);
+    state.runStatus = { scan, sector };
+    renderTopAndHero();
+  }
+
   async function loadSummary(isPoll) {
     const errEl = document.getElementById("loadErrorBanner");
     try {
@@ -3409,6 +3408,7 @@
       } catch (e) {}
       errEl?.classList.add("hidden");
       renderTopAndHero();
+      loadRunStatus();
       renderTables();
       if (state.selectedSymbol && !state.chartDataCache.has(state.selectedSymbol) && !state.chartFetchPromises.has(state.selectedSymbol)) {
         selectSymbol(state.selectedSymbol, state.chartTf, false);

@@ -75,6 +75,15 @@ jobs:
 
       - name: Commit updated sector data
         run: |
+          python tools/run_status.py sector ok
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          bash tools/data_branch.sh publish "chore: update sector desk data ($(TZ='Asia/Kolkata' date +'%Y-%m-%d %H:%M IST'))" docs/data/sector
+          bash tools/data_branch.sh publish "chore: update sector desk data ($(TZ='Asia/Kolkata' date +'%Y-%m-%d %H:%M IST'))" docs/data/sector docs/data/status_sector.json
+
+      - name: Flag the failed run on the site
+        if: failure()
+        run: |
+          python3 tools/run_status.py sector failed
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          bash tools/data_branch.sh publish "chore: mark sector run as failed" docs/data/status_sector.json
