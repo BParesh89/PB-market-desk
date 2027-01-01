@@ -77,7 +77,71 @@
       table(["Filed", "Symbol", "Tag", "RS", "Filing", "Link"], rows, "No filings match."));
   }
 
-  const VIEWS = { other: ["other_signals", otherSignals], news: ["news_filings", news] };
+  const pct = (v) => (v == null ? "-" : app().fmtPct(v));
+
+  function block(title, note, body) {
+    return `<section class="sec-block">
+      <div class="sd-sub-head"><div><h2>${title}</h2><p class="hint">${note}</p></div></div>
+      ${body}
+    </section>`;
+  }
+
+  function momentumBlock(m) {
+    if (!m) return "";
+    const top = Math.max(...m.history.map((h) => h.up_pct), 1);
+    const bars = m.history.map((h, i) => {
+      const height = (h.up_pct / top) * 90;
+      return `<rect x="${i * 20 + 2}" y="${90 - height}" width="16" height="${height}" fill="currentColor" opacity="${i === m.history.length - 1 ? 1 : 0.45}"><title>${esc(h.date)}: ${num(h.up_pct)}% (${esc(h.zone)})</title></rect>`;
+    }).join("");
+    const rows = m.history.slice(-7).reverse().map((h) => `<tr><td>${esc(h.date)}</td><td>${esc(h.zone)}</td>
+      <td class="num">${num(h.up_pct)}%</td><td class="num">${num(h.down_pct)}%</td>
+      <td class="num">${esc(h.up)}</td><td class="num">${esc(h.down)}</td>
+      <td class="num">${num(h.above_20ema, 1)}%</td><td class="num">${num(h.above_50dma, 1)}%</td></tr>`);
+    const zones = m.zones.map((z) => `${esc(z.name)} ${z.min ? `from ${num(z.min)}%` : "below that"}`).join(", ");
+    return block(`Market Momentum: ${esc(m.zone)}`,
+      `${num(m.up_pct)}% of stocks rose 4.5% or more on an average day over the last 10 sessions. Suggested stance: ${esc(m.action)}. Zones: ${zones}.`,
+      `<svg viewBox="0 0 ${m.history.length * 20} 90" preserveAspectRatio="none" style="width:100%;height:90px" role="img" aria-label="Momentum over the last ${m.history.length} sessions">${bars}</svg>
+      ${table(["Date", "Zone", "Up 4.5%+ (10D avg)", "Down 4.5%+ (10D avg)", "Up today", "Down today", "Above 20 EMA", "Above 50 DMA"], rows, "No history.")}`);
+  }
+
+  function ipoBlock(d) {
+    if (!d) return "";
+    const rows = d.tests.map((t) => `<tr><td>${esc(t.label)}</td><td class="num">${num(t.ipo)}%</td>
+      <td class="num">${num(t.main)}%</td><td>${esc(t.winner)}</td></tr>`);
+    const strip = d.history.map((h) => `<span class="tag ${h.verdict === "IPOs leading" ? "tag-confirmed" : h.verdict === "Even" ? "tag-wide" : "tag-forming"}" title="${esc(h.verdict)}, score ${num(h.score)}">${esc(h.date.slice(5))}</span>`).join(" ");
+    return block(`IPOs vs Main Board: ${esc(d.verdict)}`,
+      `${esc(d.ipo_count)} listings under a year old against ${esc(d.main_count)} older stocks. Stocks trading under Rs 1 crore a day are left out.`,
+      `${table(["Test", "Recent IPOs", "Main board", "Ahead"], rows, "No comparison.")}
+      <p class="hint">Last ${d.history.length} sessions (green: IPOs ahead, red: main board ahead): ${strip}</p>`);
+  }
+
+  function flowBlock(title, f, label) {
+    if (!f) return "";
+    const rows = f.segments.map((s) => `<tr><td><strong>${esc(s.name)}</strong></td><td class="num">${esc(s.count)}</td>
+      <td class="num">${num(s.share_pct, 1)}%</td><td class="num">${s.share_change_pts > 0 ? "+" : ""}${num(s.share_change_pts, 1)}</td>
+      <td class="num">${num(s.vs_usual)}x</td><td class="num">${pct(s.ret_1w_pct)}</td><td class="num">${pct(s.ret_1m_pct)}</td>
+      <td class="num">${num(s.above_20dma_pct, 1)}%</td></tr>`);
+    return block(title,
+      `Share of traded value over 5 sessions. This shows activity, not money coming in or going out. Strongest now: ${esc(f.leader)}.`,
+      table([label, "Stocks", "Share", "Change (points, 1M)", "Vs usual", "1W (median)", "1M (median)", "Above 20 DMA"], rows, "No data."));
+  }
+
+  function weeklyShares(f) {
+    if (!f || !f.weekly_shares.length) return "";
+    const names = f.segments.map((s) => s.name);
+    const rows = f.weekly_shares.slice().reverse().map((w) =>
+      `<tr><td>${esc(w.end)}</td>${names.map((n) => `<td class="num">${num(w.shares[n], 1)}%</td>`).join("")}</tr>`);
+    return block("Weekly share by market cap", "Each row is five sessions ending on the date shown.",
+      table(["Week ending"].concat(names.map(esc)), rows, "No data."));
+  }
+
+  function context(data) {
+    return momentumBlock(data.momentum) + ipoBlock(data.ipo_vs_main)
+      + flowBlock("Money by market cap", data.cap_flow, "Segment") + weeklyShares(data.cap_flow)
+      + flowBlock("Money by industry", data.industry_flow, "Industry");
+  }
+
+  const VIEWS = { other: ["other_signals", otherSignals], news: ["news_filings", news], context: ["market_context", context] };
 
   async function render(view, host) {
     const [file, draw] = VIEWS[view];
