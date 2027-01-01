@@ -15,10 +15,11 @@
   const VISITOR_ID_KEY = "tightcoil-vid";
   const SECTOR_ASSET_VER = "20261211i";
 
-  const ALL_VIEWS = new Set(["scanner", "signals", "outcomes", "sectors", "rotation", "swing", "journal", "tools", "leaders", "clusters", "explorer"]);
+  const ALL_VIEWS = new Set(["scanner", "signals", "outcomes", "sectors", "rotation", "swing", "journal", "tools", "leaders", "clusters", "explorer", "other", "news"]);
   const SECTOR_VIEWS = new Set(["sectors", "rotation", "swing", "journal", "tools"]);
   const ANALYTICS_TOOL_VIEWS = new Set(["leaders", "clusters", "explorer"]);
-  const MORE_SHEET_NAVS = new Set(["leaders", "clusters", "explorer", "nearmisses", "signals", "outcomes", "rotation", "journal", "tools"]);
+  const FEED_VIEWS = new Set(["other", "news"]);
+  const MORE_SHEET_NAVS = new Set(["other", "news", "leaders", "clusters", "explorer", "nearmisses", "signals", "outcomes", "rotation", "journal", "tools"]);
 
   const HEADER_TERMS = new Set(["CoilW%", "DryVol", "RVol", "Conf", "Dist%", "Ready", "Risk%", "RSI(14)", "RS Nifty", "2R Target", "Sector", "Industry", "Industry rank at signal", "52W High%"]);
   const DAILY_SCAN_IST_MIN = 18 * 60; // matches the cron in update-site.yml
@@ -2742,6 +2743,8 @@
       swing: "swingView",
       journal: "journalView",
       tools: "toolsView",
+      other: "otherView",
+      news: "newsView",
     };
     Object.entries(viewIds).forEach(([k, id]) => {
       document.getElementById(id)?.classList.toggle("hidden", k !== view);
@@ -2763,12 +2766,18 @@
         swing: "Swing Setups",
         journal: "Trade Journal",
         tools: "Tools & Finder",
+        other: "Other Signals",
+        news: "News",
       };
       crumbSection.textContent = labelMap[scrollTargetId || view] || "Scanner";
     }
 
     if (view === "outcomes" && !window.TightCoilSector) {
       ensureSectorModules(false).then(() => renderOutcomesView()).catch(() => {});
+    }
+
+    if (FEED_VIEWS.has(view)) {
+      window.MarketDeskFeeds?.render(view, document.getElementById(viewIds[view]));
     }
 
     if (ANALYTICS_TOOL_VIEWS.has(view)) {
@@ -2849,12 +2858,12 @@
     const navOpts = { pushHistory: true, ...(opts || {}) };
     if (nav === "signals") switchView("signals", "signals", navOpts);
     else if (nav === "outcomes") switchView("outcomes", null, navOpts);
-    else if (SECTOR_VIEWS.has(nav) || ANALYTICS_TOOL_VIEWS.has(nav)) switchView(nav, null, navOpts);
+    else if (SECTOR_VIEWS.has(nav) || ANALYTICS_TOOL_VIEWS.has(nav) || FEED_VIEWS.has(nav)) switchView(nav, null, navOpts);
     else switchView("scanner", nav === "scanner" ? null : nav, navOpts);
   }
 
   function enhanceTabs() {
-    const panels = { scanner: "scannerView", signals: "signalsView", outcomes: "outcomesView" };
+    const panels = { scanner: "scannerView", signals: "signalsView", outcomes: "outcomesView", other: "otherView" };
     document.querySelectorAll("#viewTabs .view-tab").forEach((b) => {
       const v = b.getAttribute("data-view");
       const panel = document.getElementById(panels[v]);
