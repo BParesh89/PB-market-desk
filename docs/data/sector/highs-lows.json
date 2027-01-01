@@ -3,24 +3,24 @@
   "horizons": [
     {
       "period": "1M",
-      "highs": 61,
-      "lows": 149,
-      "net": -88,
-      "yday_net": -436
+      "highs": 62,
+      "lows": 148,
+      "net": -86,
+      "yday_net": -434
     },
     {
       "period": "6M",
-      "highs": 27,
-      "lows": 45,
-      "net": -18,
-      "yday_net": -158
+      "highs": 28,
+      "lows": 44,
+      "net": -16,
+      "yday_net": -157
     },
     {
       "period": "52W",
-      "highs": 23,
-      "lows": 22,
-      "net": 1,
-      "yday_net": -82
+      "highs": 24,
+      "lows": 21,
+      "net": 3,
+      "yday_net": -81
     }
   ]
 }

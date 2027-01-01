@@ -16,8 +16,8 @@
         "RKFORGE",
         "NRBBEARING",
         "DHOOTTRANS",
-        "ASAHIINDIA",
         "MINDACORP",
+        "ASAHIINDIA",
         "SHARDAMOTR",
         "EICHERMOT",
         "UNOMINDA",
@@ -28,10 +28,36 @@
       ]
     },
     {
+      "sector": "Consumer",
+      "count": 2,
+      "in_top7": true,
+      "rank": 2,
+      "weekly_only": false,
+      "symbols": [
+        "ORIENTHOT",
+        "SANATHAN"
+      ]
+    },
+    {
+      "sector": "Chemicals",
+      "count": 6,
+      "in_top7": true,
+      "rank": 3,
+      "weekly_only": false,
+      "symbols": [
+        "CHEMPLASTS",
+        "FLUOROCHEM",
+        "SHAILY",
+        "SOLARINDS",
+        "PRIVISCL",
+        "SUDARSCHEM"
+      ]
+    },
+    {
       "sector": "Pharma & Healthcare",
       "count": 36,
       "in_top7": true,
-      "rank": 2,
+      "rank": 4,
       "weekly_only": false,
       "symbols": [
         "RUBICON",
@@ -52,50 +78,24 @@
         "VIJAYA",
         "AARTIDRUGS",
         "AUROPHARMA",
-        "KOVAI",
         "METROPOLIS",
+        "KOVAI",
         "MOLBIO",
         "MEDANTA",
-        "ZYDUSLIFE",
         "AGARWALEYE",
+        "ZYDUSLIFE",
         "ASTERDM",
         "MANKIND",
         "APOLLOHOSP",
         "SUNPHARMA",
-        "JUBLPHARMA",
         "NEPHROPLUS",
+        "JUBLPHARMA",
         "TORNTPHARM",
         "MANIPALHOS",
         "GLAXO",
         "BIOCON",
         "KIMS",
         "MAXHEALTH"
-      ]
-    },
-    {
-      "sector": "Consumer",
-      "count": 2,
-      "in_top7": true,
-      "rank": 3,
-      "weekly_only": false,
-      "symbols": [
-        "ORIENTHOT",
-        "SANATHAN"
-      ]
-    },
-    {
-      "sector": "Chemicals",
-      "count": 6,
-      "in_top7": true,
-      "rank": 4,
-      "weekly_only": false,
-      "symbols": [
-        "CHEMPLASTS",
-        "FLUOROCHEM",
-        "SHAILY",
-        "SOLARINDS",
-        "PRIVISCL",
-        "SUDARSCHEM"
       ]
     },
     {
@@ -695,15 +695,6 @@
       "setup": "Tight 4.5% 10-day base",
       "r1m": 15.9
     },
-    "GROWW": {
-      "sector": "Financial Services",
-      "in_top7": false,
-      "weekly_only": false,
-      "name": "Billionbrains Garage Ventures Limited",
-      "status": "Active",
-      "setup": "Tight 7.4% 10-day base",
-      "r1m": 10.1
-    },
     "IGIL": {
       "sector": "Services",
       "in_top7": false,
@@ -721,6 +712,15 @@
       "status": "Active",
       "setup": "Tight 5.8% 10-day base",
       "r1m": 6.2
+    },
+    "GROWW": {
+      "sector": "Financial Services",
+      "in_top7": false,
+      "weekly_only": false,
+      "name": "Billionbrains Garage Ventures Limited",
+      "status": "Active",
+      "setup": "Tight 7.4% 10-day base",
+      "r1m": 10.1
     },
     "DYNAMATECH": {
       "sector": "Industrial Machinery",
@@ -767,6 +767,15 @@
       "setup": "Tight 4.9% 10-day base",
       "r1m": 8.29
     },
+    "DHOOTTRANS": {
+      "sector": "Auto & Auto Parts",
+      "in_top7": true,
+      "weekly_only": false,
+      "name": "Dhoot Transmission Limited",
+      "status": "Active",
+      "setup": "Tight 4.3% 10-day base",
+      "r1m": 11.85
+    },
     "INDGN": {
       "sector": "Pharma & Healthcare",
       "in_top7": true,
@@ -785,23 +794,14 @@
       "setup": "Tight 3.7% 10-day base",
       "r1m": 7.73
     },
-    "LENSKART": {
-      "sector": "Consumer Services",
-      "in_top7": false,
-      "weekly_only": false,
-      "name": "Lenskart Solutions Limited",
-      "status": "Active",
-      "setup": "Tight 4.5% 10-day base",
-      "r1m": 1.35
-    },
-    "DHOOTTRANS": {
-      "sector": "Auto & Auto Parts",
+    "ACE": {
+      "sector": "Industrial Machinery",
       "in_top7": true,
       "weekly_only": false,
-      "name": "Dhoot Transmission Limited",
+      "name": "Action Construction Equipment Limited",
       "status": "Active",
-      "setup": "Tight 4.3% 10-day base",
-      "r1m": 11.85
+      "setup": "Tight 4.7% 10-day base",
+      "r1m": 0.01
     },
     "VIJAYA": {
       "sector": "Pharma & Healthcare",
@@ -812,14 +812,14 @@
       "setup": "Tight 4.7% 10-day base",
       "r1m": 0.92
     },
-    "ACE": {
-      "sector": "Industrial Machinery",
-      "in_top7": true,
+    "LENSKART": {
+      "sector": "Consumer Services",
+      "in_top7": false,
       "weekly_only": false,
-      "name": "Action Construction Equipment Limited",
+      "name": "Lenskart Solutions Limited",
       "status": "Active",
-      "setup": "Tight 4.7% 10-day base",
-      "r1m": 0.01
+      "setup": "Tight 4.5% 10-day base",
+      "r1m": 1.35
     },
     "JYOTICNC": {
       "sector": "Industrial Machinery",
@@ -884,14 +884,14 @@
       "setup": "Tight 4.7% 10-day base",
       "r1m": 0.49
     },
-    "KOVAI": {
-      "sector": "Pharma & Healthcare",
+    "MINDACORP": {
+      "sector": "Auto & Auto Parts",
       "in_top7": true,
       "weekly_only": false,
-      "name": "Kovai Medical Center & Hospital Limited",
+      "name": "Minda Corporation Limited",
       "status": "Active",
-      "setup": "Tight 3.9% 10-day base",
-      "r1m": 11.17
+      "setup": "Tight 3.2% 10-day base",
+      "r1m": 10.05
     },
     "METROPOLIS": {
       "sector": "Pharma & Healthcare",
@@ -929,14 +929,14 @@
       "setup": "Tight 3.0% 10-day base",
       "r1m": -0.05
     },
-    "MINDACORP": {
-      "sector": "Auto & Auto Parts",
+    "KOVAI": {
+      "sector": "Pharma & Healthcare",
       "in_top7": true,
       "weekly_only": false,
-      "name": "Minda Corporation Limited",
+      "name": "Kovai Medical Center & Hospital Limited",
       "status": "Active",
-      "setup": "Tight 3.2% 10-day base",
-      "r1m": 10.05
+      "setup": "Tight 3.9% 10-day base",
+      "r1m": 11.17
     },
     "LODHA": {
       "sector": "Realty",
@@ -965,14 +965,14 @@
       "setup": "Tight 3.3% 10-day base",
       "r1m": 9.62
     },
-    "ZYDUSLIFE": {
-      "sector": "Pharma & Healthcare",
-      "in_top7": true,
+    "ARVIND": {
+      "sector": "Textiles & Apparel",
+      "in_top7": false,
       "weekly_only": false,
-      "name": "Zydus Lifesciences Limited",
+      "name": "Arvind Limited",
       "status": "Active",
-      "setup": "Tight 3.3% 10-day base",
-      "r1m": 8.67
+      "setup": "Tight 7.2% 10-day base",
+      "r1m": 7.75
     },
     "SHARDAMOTR": {
       "sector": "Auto & Auto Parts",
@@ -982,15 +982,6 @@
       "status": "Active",
       "setup": "Tight 5.8% 10-day base",
       "r1m": 1.08
-    },
-    "ARVIND": {
-      "sector": "Textiles & Apparel",
-      "in_top7": false,
-      "weekly_only": false,
-      "name": "Arvind Limited",
-      "status": "Active",
-      "setup": "Tight 7.2% 10-day base",
-      "r1m": 7.75
     },
     "AGARWALEYE": {
       "sector": "Pharma & Healthcare",
@@ -1018,6 +1009,15 @@
       "status": "Active",
       "setup": "Tight 5.0% 10-day base",
       "r1m": 5.94
+    },
+    "ZYDUSLIFE": {
+      "sector": "Pharma & Healthcare",
+      "in_top7": true,
+      "weekly_only": false,
+      "name": "Zydus Lifesciences Limited",
+      "status": "Active",
+      "setup": "Tight 3.3% 10-day base",
+      "r1m": 8.67
     },
     "EICHERMOT": {
       "sector": "Auto & Auto Parts",
@@ -1154,14 +1154,14 @@
       "setup": "Tight 2.6% 10-day base",
       "r1m": 5.71
     },
-    "SUNPHARMA": {
-      "sector": "Pharma & Healthcare",
+    "TVSMOTOR": {
+      "sector": "Auto & Auto Parts",
       "in_top7": true,
       "weekly_only": false,
-      "name": "Sun Pharmaceutical Industries Limited",
+      "name": "TVS Motor Company Limited",
       "status": "Active",
-      "setup": "Tight 3.5% 10-day base",
-      "r1m": 12.85
+      "setup": "Tight 3.6% 10-day base",
+      "r1m": -0.72
     },
     "NUVAMA": {
       "sector": "Financial Services",
@@ -1172,6 +1172,15 @@
       "setup": "Tight 2.6% 10-day base",
       "r1m": -3.17
     },
+    "SUNPHARMA": {
+      "sector": "Pharma & Healthcare",
+      "in_top7": true,
+      "weekly_only": false,
+      "name": "Sun Pharmaceutical Industries Limited",
+      "status": "Active",
+      "setup": "Tight 3.5% 10-day base",
+      "r1m": 12.85
+    },
     "RBLBANK": {
       "sector": "Financial Services",
       "in_top7": false,
@@ -1180,15 +1189,6 @@
       "status": "Active",
       "setup": "Tight 3.2% 10-day base",
       "r1m": 3.87
-    },
-    "TVSMOTOR": {
-      "sector": "Auto & Auto Parts",
-      "in_top7": true,
-      "weekly_only": false,
-      "name": "TVS Motor Company Limited",
-      "status": "Active",
-      "setup": "Tight 3.6% 10-day base",
-      "r1m": -0.72
     },
     "SUDARSCHEM": {
       "sector": "Chemicals",
@@ -1199,14 +1199,14 @@
       "setup": "Tight 4.8% 10-day base",
       "r1m": 2.31
     },
-    "JUBLPHARMA": {
-      "sector": "Pharma & Healthcare",
+    "SJS": {
+      "sector": "Auto & Auto Parts",
       "in_top7": true,
       "weekly_only": false,
-      "name": "Jubilant Pharmova Limited",
+      "name": "S.J.S. Enterprises Limited",
       "status": "Active",
-      "setup": "Tight 4.2% 10-day base",
-      "r1m": 21.8
+      "setup": "Tight 6.8% 10-day base",
+      "r1m": 11.56
     },
     "NEPHROPLUS": {
       "sector": "Pharma & Healthcare",
@@ -1217,6 +1217,15 @@
       "setup": "Tight 3.6% 10-day base",
       "r1m": 0.88
     },
+    "JUBLPHARMA": {
+      "sector": "Pharma & Healthcare",
+      "in_top7": true,
+      "weekly_only": false,
+      "name": "Jubilant Pharmova Limited",
+      "status": "Active",
+      "setup": "Tight 4.2% 10-day base",
+      "r1m": 21.8
+    },
     "TORNTPHARM": {
       "sector": "Pharma & Healthcare",
       "in_top7": true,
@@ -1225,15 +1234,6 @@
       "status": "Active",
       "setup": "Tight 3.1% 10-day base",
       "r1m": 1.08
-    },
-    "SJS": {
-      "sector": "Auto & Auto Parts",
-      "in_top7": true,
-      "weekly_only": false,
-      "name": "S.J.S. Enterprises Limited",
-      "status": "Active",
-      "setup": "Tight 6.8% 10-day base",
-      "r1m": 11.56
     },
     "ISGEC": {
       "sector": "Industrials",
