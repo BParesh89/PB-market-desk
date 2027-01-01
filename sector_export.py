@@ -28,6 +28,7 @@ from typing import Any, Dict, List, Optional, Set, Tuple
 import requests
 
 import news_filings
+import market_context
 import sector_ranking
 
 from providers import IST, RateLimiter, now_ist
@@ -338,6 +339,43 @@ def export_news_filings(sector_dir: Path, sess: Any, now: dt.datetime, timeout: 
     _atomic_write_json(sector_dir / "news_filings.json", payload)
 
 
+def _fetch_cap_groups(timeout: int) -> Dict[str, List[str]]:
+    """Large, mid, small and micro cap members from the Nifty index lists."""
+    groups: Dict[str, List[str]] = {}
+    for name, filename in market_context.CAP_SEGMENTS:
+        try:
+            resp = requests.get(
+                market_context.CAP_LIST_URL + filename, headers={"User-Agent": "Mozilla/5.0"}, timeout=timeout
+            )
+            resp.raise_for_status()
+            rows = csv.DictReader(io.StringIO(resp.text))
+            symbols = [str(r.get("Symbol") or "").strip().upper() for r in rows]
+            groups[name] = [s for s in symbols if s]
+        except Exception as exc:
+            log.warning("%s list unavailable (%s)", name, exc)
+    return groups
+
+
+def export_market_context(
+    sector_dir: Path,
+    close: "pd.DataFrame",
+    volume: "pd.DataFrame",
+    sector_map: Dict[str, Any],
+    timeout: int = 20,
+) -> None:
+    """Write market_context.json from the closes and volumes already downloaded."""
+    turnover = close * volume.reindex_like(close)
+    industries: Dict[str, List[str]] = {}
+    for symbol, (group, _parent) in sector_ranking.industry_map(sector_map).items():
+        industries.setdefault(group, []).append(symbol)
+    path = sector_dir / "market_context.json"
+    doc = market_context.build(
+        close, turnover, _fetch_cap_groups(timeout), industries,
+        _young_ipo_symbols(timeout), _read_existing_json(path),
+    )
+    _atomic_write_json(path, doc, compact=True)
+
+
 def refresh_sector_data(
     sector_dir: Path,
     cache_dir: Optional[Path] = None,
@@ -520,6 +558,17 @@ def refresh_sector_data(
                         summary["updated"].append(name)
                     _atomic_write_json(top_path, top_doc, compact=True)
                     summary["updated"].append("sectors.json")
+            volume_df = extremes.get("volume")
+            if rankable and volume_df is not None and not volume_df.empty:
+                try:
+                    # Unfilled closes, so a day without trading is not read as a flat day
+                    export_market_context(
+                        sector_dir, close_df.loc[ranked_close.index, ranked_close.columns],
+                        volume_df, sector_map, timeout=timeout,
+                    )
+                    summary["updated"].append("market_context.json")
+                except Exception as exc:
+                    log.warning("Market context failed (%s); keeping the last market_context.json", exc)
         else:
             log.warning("Sector close matrix empty; keeping existing leaders/clusters/closes if present")
             for fn in ("leaders.json", "clusters.json", "closes.json", "rrg.json"):
@@ -613,8 +662,12 @@ def fetch_sector_daily_closes(
             log.warning("Could not read sector close cache (%s); rebuilding", exc)
             existing = pd.DataFrame()
 
-    # Intraday highs/lows are cached beside the closes (needed for fresh high/low counts).
-    hl_paths = {"High": cache_dir / "sector_1d_highs.parquet", "Low": cache_dir / "sector_1d_lows.parquet"}
+    # Highs and lows (fresh high/low counts) and volume (traded value) are cached beside the closes.
+    hl_paths = {
+        "High": cache_dir / "sector_1d_highs.parquet",
+        "Low": cache_dir / "sector_1d_lows.parquet",
+        "Volume": cache_dir / "sector_1d_volumes.parquet",
+    }
     hl: Dict[str, pd.DataFrame] = {}
     for field, path in hl_paths.items():
         hl[field] = pd.DataFrame()
@@ -632,7 +685,7 @@ def fetch_sector_daily_closes(
 
     if not need_full and not missing_syms and len(existing.index) > 0 and str(existing.index[-1]) >= today_ymd:
         if extremes is not None:
-            extremes.update(high=hl["High"], low=hl["Low"])
+            extremes.update(high=hl["High"], low=hl["Low"], volume=hl["Volume"])
         return existing[[s for s in symbols if s in existing.columns]].tail(HISTORY_SESSIONS)
 
     def _download_chunks(sym_list: List[str], period: str) -> pd.DataFrame:
@@ -656,7 +709,7 @@ def fetch_sector_daily_closes(
             if raw is None or raw.empty:
                 continue
             closes_dict: Dict[str, pd.Series] = {}
-            hl_dict: Dict[str, Dict[str, pd.Series]] = {"High": {}, "Low": {}}
+            hl_dict: Dict[str, Dict[str, pd.Series]] = {field: {} for field in hl_paths}
             if isinstance(raw.columns, pd.MultiIndex):
                 lvl0 = set(raw.columns.get_level_values(0))
                 lvl1 = set(raw.columns.get_level_values(1))
@@ -733,7 +786,7 @@ def fetch_sector_daily_closes(
         except Exception as exc:
             log.warning("Could not write sector %s cache (%s)", field, exc)
     if extremes is not None:
-        extremes.update(high=hl["High"], low=hl["Low"])
+        extremes.update(high=hl["High"], low=hl["Low"], volume=hl["Volume"])
 
     keep_cols = [s for s in symbols if s in combined.columns]
     return combined[keep_cols]

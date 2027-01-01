@@ -15,11 +15,11 @@
   const VISITOR_ID_KEY = "tightcoil-vid";
   const SECTOR_ASSET_VER = "20261211i";
 
-  const ALL_VIEWS = new Set(["scanner", "signals", "outcomes", "sectors", "rotation", "swing", "journal", "tools", "leaders", "clusters", "explorer", "other", "news"]);
+  const ALL_VIEWS = new Set(["scanner", "signals", "outcomes", "sectors", "rotation", "swing", "journal", "tools", "leaders", "clusters", "explorer", "other", "news", "context"]);
   const SECTOR_VIEWS = new Set(["sectors", "rotation", "swing", "journal", "tools"]);
   const ANALYTICS_TOOL_VIEWS = new Set(["leaders", "clusters", "explorer"]);
-  const FEED_VIEWS = new Set(["other", "news"]);
-  const MORE_SHEET_NAVS = new Set(["other", "news", "leaders", "clusters", "explorer", "nearmisses", "signals", "outcomes", "rotation", "journal", "tools"]);
+  const FEED_VIEWS = new Set(["other", "news", "context"]);
+  const MORE_SHEET_NAVS = new Set(["other", "news", "context", "leaders", "clusters", "explorer", "nearmisses", "signals", "outcomes", "rotation", "journal", "tools"]);
 
   const HEADER_TERMS = new Set(["CoilW%", "DryVol", "RVol", "Conf", "Dist%", "Ready", "Risk%", "RSI(14)", "RS Nifty", "2R Target", "Sector", "Industry", "Industry rank at signal", "52W High%"]);
   const DAILY_SCAN_IST_MIN = 18 * 60; // matches the cron in update-site.yml
@@ -2745,6 +2745,7 @@
       tools: "toolsView",
       other: "otherView",
       news: "newsView",
+      context: "contextView",
     };
     Object.entries(viewIds).forEach(([k, id]) => {
       document.getElementById(id)?.classList.toggle("hidden", k !== view);
@@ -2768,6 +2769,7 @@
         tools: "Tools & Finder",
         other: "Other Signals",
         news: "News",
+        context: "Market Context",
       };
       crumbSection.textContent = labelMap[scrollTargetId || view] || "Scanner";
     }
