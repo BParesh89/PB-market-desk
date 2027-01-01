@@ -167,8 +167,8 @@
         "AXISBANK",
         "BAJFINANCE",
         "BAJAJHLDNG",
-        "KFINTECH",
         "HDFCAMC",
+        "KFINTECH",
         "IDFCFIRSTB"
       ]
     },
@@ -1352,14 +1352,14 @@
       "setup": "Tight 6.9% 10-day base",
       "r1m": 17.03
     },
-    "KFINTECH": {
-      "sector": "Financial Services",
-      "in_top7": false,
+    "SIEMENS": {
+      "sector": "Industrial Machinery",
+      "in_top7": true,
       "weekly_only": false,
-      "name": "Kfin Technologies Limited",
+      "name": "Siemens Limited",
       "status": "Active",
-      "setup": "Tight 5.1% 10-day base",
-      "r1m": 4.5
+      "setup": "Tight 2.5% 10-day base",
+      "r1m": -0.26
     },
     "HDFCAMC": {
       "sector": "Financial Services",
@@ -1370,14 +1370,14 @@
       "setup": "Tight 4.1% 10-day base",
       "r1m": 2.72
     },
-    "SIEMENS": {
-      "sector": "Industrial Machinery",
-      "in_top7": true,
+    "KFINTECH": {
+      "sector": "Financial Services",
+      "in_top7": false,
       "weekly_only": false,
-      "name": "Siemens Limited",
+      "name": "Kfin Technologies Limited",
       "status": "Active",
-      "setup": "Tight 2.5% 10-day base",
-      "r1m": -0.26
+      "setup": "Tight 5.1% 10-day base",
+      "r1m": 4.5
     },
     "TITAN": {
       "sector": "Consumer Durables",

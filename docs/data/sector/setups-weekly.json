@@ -358,11 +358,6 @@
       "in_top7": true
     },
     {
-      "sym": "MILKYMIST",
-      "sector": "FMCG",
-      "in_top7": true
-    },
-    {
       "sym": "M&M",
       "sector": "Auto & Auto Parts",
       "in_top7": true
@@ -375,6 +370,11 @@
     {
       "sym": "SIEMENS",
       "sector": "Industrial Machinery",
+      "in_top7": true
+    },
+    {
+      "sym": "MILKYMIST",
+      "sector": "FMCG",
       "in_top7": true
     },
     {
@@ -633,12 +633,12 @@
       "in_top7": false
     },
     {
-      "sym": "HDFCAMC",
+      "sym": "KFINTECH",
       "sector": "Financial Services",
       "in_top7": false
     },
     {
-      "sym": "KFINTECH",
+      "sym": "HDFCAMC",
       "sector": "Financial Services",
       "in_top7": false
     },
@@ -943,10 +943,6 @@
       "sector": "Pharma & Healthcare",
       "in_top7": true
     },
-    "MILKYMIST": {
-      "sector": "FMCG",
-      "in_top7": true
-    },
     "M&M": {
       "sector": "Auto & Auto Parts",
       "in_top7": true
@@ -957,6 +953,10 @@
     },
     "SIEMENS": {
       "sector": "Industrial Machinery",
+      "in_top7": true
+    },
+    "MILKYMIST": {
+      "sector": "FMCG",
       "in_top7": true
     },
     "ENRIN": {
@@ -1163,11 +1163,11 @@
       "sector": "Consumer Services",
       "in_top7": false
     },
-    "HDFCAMC": {
+    "KFINTECH": {
       "sector": "Financial Services",
       "in_top7": false
     },
-    "KFINTECH": {
+    "HDFCAMC": {
       "sector": "Financial Services",
       "in_top7": false
     },

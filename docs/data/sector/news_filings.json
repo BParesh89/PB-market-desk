@@ -1,6 +1,6 @@
 {
-  "asof": "2027-01-01",
-  "updated_at_ist": "2027-01-01 22:47 IST",
+  "asof": "2027-01-02",
+  "updated_at_ist": "2027-01-02 00:29 IST",
   "lookback_days": 10,
   "tabs": {
     "daily": [
@@ -168,17 +168,6 @@
         "matched": "acquisition",
         "industry": "Industrial machinery",
         "rs": 95
-      },
-      {
-        "symbol": "M&M",
-        "filed_at": "2026-12-22 12:33",
-        "subject": "Acquisition",
-        "details": "Mahindra & Mahindra Limited has informed the Exchange about Acquisition",
-        "url": "https://nsearchives.nseindia.in/corporate/AmitDodani_22122026123137_SEIntimationMBODLIncorporation.pdf",
-        "tag": "Positive",
-        "matched": "acquisition",
-        "industry": "Automobile And Auto Components",
-        "rs": 70
       },
       {
         "symbol": "TORNTPHARM",
@@ -1653,6 +1642,17 @@
         "matched": "",
         "industry": "Financial Services",
         "rs": 83
+      },
+      {
+        "symbol": "NYKAA",
+        "filed_at": "2026-12-28 19:36",
+        "subject": "Agreements",
+        "details": "The Company has informed the Stock Exchange regarding the Execution of an Agreement with Mr. Suyash Saraf and Ms. Anisha Saraf ( the Founders ) of Dot & Key Wellness Limited.",
+        "url": "https://nsearchives.nseindia.in/corporate/NYKAA_28122026193548_DotKey.pdf",
+        "tag": "Neutral",
+        "matched": "",
+        "industry": "Consumer Services",
+        "rs": 86
       }
     ],
     "weekly": [
@@ -1798,28 +1798,6 @@
         "matched": "show cause notice",
         "industry": "Specialty chemicals",
         "rs": 95
-      },
-      {
-        "symbol": "ABDL",
-        "filed_at": "2026-12-22 18:32",
-        "subject": "Acquisition",
-        "details": "Investment in Wholly Owned Subsidiary Company",
-        "url": "https://nsearchives.nseindia.in/corporate/ABDINDIA_22122026183129_INTIMATION_SD.pdf",
-        "tag": "Positive",
-        "matched": "acquisition",
-        "industry": "Fast Moving Consumer Goods",
-        "rs": 88
-      },
-      {
-        "symbol": "M&M",
-        "filed_at": "2026-12-22 12:33",
-        "subject": "Acquisition",
-        "details": "Mahindra & Mahindra Limited has informed the Exchange about Acquisition",
-        "url": "https://nsearchives.nseindia.in/corporate/AmitDodani_22122026123137_SEIntimationMBODLIncorporation.pdf",
-        "tag": "Positive",
-        "matched": "acquisition",
-        "industry": "Automobile And Auto Components",
-        "rs": 70
       },
       {
         "symbol": "TORNTPHARM",
@@ -3117,7 +3095,7 @@
         "tag": "Neutral",
         "matched": "",
         "industry": "Packaged Foods",
-        "rs": 70
+        "rs": 69
       },
       {
         "symbol": "SUDARSCHEM",
@@ -3305,6 +3283,28 @@
         "matched": "",
         "industry": "Healthcare",
         "rs": 87
+      },
+      {
+        "symbol": "AARTIDRUGS",
+        "filed_at": "2026-12-28 19:23",
+        "subject": "Trading Window",
+        "details": "Aarti Drugs Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015",
+        "url": "https://nsearchives.nseindia.in/corporate/AARTIDRUGS_28122026192227_ADL.pdf",
+        "tag": "Neutral",
+        "matched": "",
+        "industry": "Pharma",
+        "rs": 85
+      },
+      {
+        "symbol": "ABCAPITAL",
+        "filed_at": "2026-12-28 19:19",
+        "subject": "Allotment of Securities",
+        "details": "Aditya Birla Capital Limited has informed the Exchange regarding allotment of Non -Convertible Securities",
+        "url": "https://nsearchives.nseindia.in/corporate/palavjain_28122026191857_ABCL_NCD_allotment_December_28_2026_Reg_30.pdf",
+        "tag": "Neutral",
+        "matched": "",
+        "industry": "Financial Services",
+        "rs": 73
       }
     ],
     "ipos": [
@@ -3493,7 +3493,7 @@
         "tag": "Positive",
         "matched": "acquisition",
         "industry": "Real Estate - Development",
-        "rs": 39
+        "rs": 40
       },
       {
         "symbol": "INCRDFIN",
@@ -3603,7 +3603,7 @@
         "tag": "Positive",
         "matched": "acquisition",
         "industry": "Real Estate - Development",
-        "rs": 39
+        "rs": 40
       },
       {
         "symbol": "HEXAGON",
@@ -3679,50 +3679,6 @@
         "url": "https://nsearchives.nseindia.in/corporate/OYO_23122026085557_PRISM_Covering_Letter_with_Reg_31_Disclosure_enclosed.pdf",
         "tag": "Positive",
         "matched": "acquisition",
-        "industry": "",
-        "rs": null
-      },
-      {
-        "symbol": "TONBO",
-        "filed_at": "2026-12-22 23:14",
-        "subject": "Resignation of Director/KMP/SMP",
-        "details": "Tonbo Imaging India Limited has informed the Exchange about Resignation of Director/KMP/SMP",
-        "url": "https://nsearchives.nseindia.in/corporate/TONBO_ROID_106240_KMP_Doc.zip",
-        "tag": "Negative",
-        "matched": "resignation of director",
-        "industry": "Aerospace & Defense",
-        "rs": null
-      },
-      {
-        "symbol": "HORIZONIND",
-        "filed_at": "2026-12-22 18:49",
-        "subject": "Acquisition",
-        "details": "Horizon Industrial Parks Limited has informed the Exchange about Acquisition",
-        "url": "https://nsearchives.nseindia.in/corporate/HORIZON_22122026184740_HIPLAcquisition.pdf",
-        "tag": "Positive",
-        "matched": "acquisition",
-        "industry": "Real Estate - Development",
-        "rs": 39
-      },
-      {
-        "symbol": "ELEVATE",
-        "filed_at": "2026-12-22 18:19",
-        "subject": "Acquisition",
-        "details": "Disclosure under Regulation 30 of the SEBI (LODR), 2015 - Proposed acquisition to be made by wholly owned subsidiaries",
-        "url": "https://nsearchives.nseindia.in/corporate/ELEVATE_22122026181907_BM.pdf",
-        "tag": "Positive",
-        "matched": "acquisition",
-        "industry": "Lodging",
-        "rs": null
-      },
-      {
-        "symbol": "INNOVISION",
-        "filed_at": "2026-12-22 17:13",
-        "subject": "Bagging/Receiving of orders/contracts",
-        "details": "Innovision Limited has informed the Exchange about Bagging/Receiving of orders/contracts",
-        "url": "https://nsearchives.nseindia.in/corporate/INNOVISION2007_22122026171230_Workorder_MujheraUP_221226_signed.pdf",
-        "tag": "Positive",
-        "matched": "bagging/receiving of orders",
         "industry": "",
         "rs": null
       },
@@ -3900,7 +3856,7 @@
         "tag": "Neutral",
         "matched": "",
         "industry": "Real Estate - Development",
-        "rs": 39
+        "rs": 40
       },
       {
         "symbol": "INTEGRIS",
@@ -4010,7 +3966,7 @@
         "tag": "Neutral",
         "matched": "",
         "industry": "Real Estate - Development",
-        "rs": 39
+        "rs": 40
       },
       {
         "symbol": "TMCINDIA",
@@ -4505,7 +4461,7 @@
         "tag": "Neutral",
         "matched": "",
         "industry": "Real Estate - Development",
-        "rs": 39
+        "rs": 40
       },
       {
         "symbol": "MERCURYEV",
@@ -4648,7 +4604,7 @@
         "tag": "Neutral",
         "matched": "",
         "industry": "",
-        "rs": 37
+        "rs": 38
       },
       {
         "symbol": "MPIMANIPAL",
@@ -4957,6 +4913,50 @@
         "matched": "",
         "industry": "",
         "rs": null
+      },
+      {
+        "symbol": "BHARATCOAL",
+        "filed_at": "2026-12-29 22:45",
+        "subject": "Change in Director(s)",
+        "details": "Bharat Coking Coal Limited has informed the Exchange regarding Change in Director(s) of the company.",
+        "url": "https://nsearchives.nseindia.in/corporate/BCCL_29122026224440_Change_in_Management-_Joining_of_Shri_Rajarshi_Dhar_SIGNED.pdf",
+        "tag": "Neutral",
+        "matched": "",
+        "industry": "Oil Gas & Consumable Fuels",
+        "rs": 40
+      },
+      {
+        "symbol": "FUSIONCX",
+        "filed_at": "2026-12-29 22:43",
+        "subject": "Updates",
+        "details": "Fusion CX Limited has informed the Exchange regarding 'Disclosure under Regulation 7(2)(b) read with Regulation 6(2) of the Securities and Exchange Board of India (Prohibition of Insider Trading) Regulations, 2015 ( SEB\u2026",
+        "url": "https://nsearchives.nseindia.in/corporate/FUSIONCX_29122026224247_StockExchangeIntimationReg7_2_withFormCRanabeerPaulintimationsigned.pdf",
+        "tag": "Neutral",
+        "matched": "",
+        "industry": "",
+        "rs": null
+      },
+      {
+        "symbol": "FUSIONCX",
+        "filed_at": "2026-12-29 22:40",
+        "subject": "Updates",
+        "details": "Fusion CX Limited has informed the Exchange regarding 'Disclosure under Regulation 7(2)(b) read with Regulation 6(2) of the Securities and Exchange Board of India (Prohibition of Insider Trading) Regulations, 2015 ( SEB\u2026",
+        "url": "https://nsearchives.nseindia.in/corporate/FUSIONCX_29122026224022_StockExchangeIntimationReg7_2_withFormCAtulKhemka3rdintimationsigned.pdf",
+        "tag": "Neutral",
+        "matched": "",
+        "industry": "",
+        "rs": null
+      },
+      {
+        "symbol": "JNPR",
+        "filed_at": "2026-12-29 22:12",
+        "subject": "Commencement of commercial production/operations",
+        "details": "Juniper Green Energy Limited has informed the Exchange about commissioning of additional capacity",
+        "url": "https://nsearchives.nseindia.in/corporate/JGEL2025_29122026221200_2026_12_29_Reg_30_Comm_Stellar.pdf",
+        "tag": "Neutral",
+        "matched": "",
+        "industry": "",
+        "rs": 53
       }
     ]
   }
