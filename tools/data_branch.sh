@@ -8,7 +8,7 @@
 set -euo pipefail
 
 BRANCH="${DATA_BRANCH:-data}"
-GENERATED=(docs/data/summary.json docs/data/charts docs/data/sector signals_log.csv liquid_mcap_300_symbols.txt)
+GENERATED=(docs/data/summary.json docs/data/charts docs/data/sector docs/data/status_scan.json docs/data/status_sector.json signals_log.csv liquid_mcap_300_symbols.txt)
 FROM_MAIN=(docs/data/sector/sector_map.json docs/data/sector/README.md)
 
 fetch() {

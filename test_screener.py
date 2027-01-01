@@ -2435,8 +2435,8 @@ def test_reliability_deep_links_migration_stamps_and_workflows():
     const stamps = A.getFreshnessStamps(
       {{ generated_at_ist: '2026-12-10 10:00 IST', generated_at_utc: '2026-12-10T04:30:00Z' }},
       {{ sectors: {{ asof: '2026-12-01' }} }},
-      {{ marketOpen: true }},
-      Date.parse('2026-12-10T05:10:00Z') // 40m old scan (>20m cycle) + >3 trading days old sectors
+      null,
+      Date.parse('2026-12-14T05:10:00Z') // Monday: scan covers 12-09, sectors far older
     );
     if (!stamps.scanStale || !stamps.sectorsStale || !stamps.scanText.startsWith('Scan:') || !stamps.sectorsText.startsWith('Sectors:')) {{
       throw new Error('Bad freshness stamps: ' + JSON.stringify(stamps));

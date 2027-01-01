@@ -1,12 +1,15 @@
 (function (root) {
   "use strict";
 
-  // NSE 2026 Market Holidays (from NSE circular / repo Sector Desk holiday list)
+  // NSE market holidays. Keep in step with nse_holidays.json (a test checks this).
   const NSE_HOLIDAYS = new Set([
     "2026-01-15", "2026-01-26", "2026-02-15", "2026-03-03", "2026-03-21",
     "2026-03-26", "2026-03-31", "2026-04-03", "2026-04-14", "2026-05-01",
     "2026-05-28", "2026-06-26", "2026-08-15", "2026-09-14", "2026-10-02",
     "2026-10-20", "2026-11-08", "2026-11-10", "2026-11-24", "2026-12-25",
+    "2027-01-26", "2027-03-10", "2027-03-22", "2027-03-26", "2027-04-14",
+    "2027-04-15", "2027-05-01", "2027-08-15", "2027-10-02", "2027-10-29",
+    "2027-11-15", "2027-12-25",
   ]);
 
   const ALERTS_STORAGE_KEY = "tightcoil-stock-alerts";
@@ -17,7 +20,11 @@
   const BACKUP_SD_STARS_KEY = "tightcoil-backup-sd-stars";
   const BACKUP_SD_HOLD_KEY = "tightcoil-backup-sd-hold";
 
-  const EXPECTED_SCAN_CYCLE_MIN = 20;
+  // Data is refreshed once after each close. Scheduled runs can be hours late, so a
+  // session only counts as missing from 09:00 IST the following morning.
+  const DUE_HOUR_NEXT_DAY_IST = 9;
+  const IST_OFFSET_MS = 330 * 60 * 1000;
+  const DAY_MS = 86400000;
   const EXPORT_DISCLAIMER = "Educational only. Not financial advice. Not SEBI-registered.";
 
   function getStorage(opt) {
@@ -66,62 +73,92 @@
     return count;
   }
 
-  function getFreshnessStamps(summary, sectorMeta, clk, nowMsOpt) {
-    const nowMs = nowMsOpt != null ? nowMsOpt : Date.now();
-    const s = summary || null;
-    const rawIso = s && (s.generated_at_utc || s.generated_iso);
-    let ageMin = null;
-    if (rawIso) {
-      const parsed = Date.parse(rawIso);
-      if (Number.isFinite(parsed)) {
-        ageMin = Math.max(0, Math.round((nowMs - parsed) / 60000));
-      }
-    }
-    const marketOpen = Boolean(clk && clk.marketOpen);
-    let scanCls = "pill-muted";
-    let scanTip = s && s.generated_at_ist
-      ? `Scanner updated at ${s.generated_at_ist}`
-      : "Scanner timestamp";
-    if (!s) {
-      scanTip = "Waiting for summary.json scan data";
-    } else if (ageMin != null && marketOpen) {
-      if (ageMin > 120) {
-        scanCls = "pill-stale-danger";
-        scanTip = `Warning: Scan is ${Math.floor(ageMin / 60)}h ${ageMin % 60}m old during NSE market hours.`;
-      } else if (ageMin > EXPECTED_SCAN_CYCLE_MIN) {
-        scanCls = "pill-stale-warn";
-        scanTip = `Warning: Scan is ${ageMin}m old during NSE market hours — older than the expected update cycle.`;
-      } else {
-        scanTip = `Up to date (${ageMin}m ago during NSE market hours).`;
-      }
-    } else if (ageMin != null && !marketOpen) {
-      scanTip = `Market closed (${s.is_holiday ? "NSE Holiday" : "outside 09:15–15:30 IST"}). Showing latest scan: ${s.generated_at_ist || "-"}.`;
-    }
-    const scanText = `Scan: ${(s && s.generated_at_ist) || "-"}`;
+  function isTradingDayMs(utcMidnightMs) {
+    const day = new Date(utcMidnightMs);
+    const dow = day.getUTCDay();
+    return dow !== 0 && dow !== 6 && !NSE_HOLIDAYS.has(day.toISOString().slice(0, 10));
+  }
 
-    const secAsof = (sectorMeta && sectorMeta.sectors && sectorMeta.sectors.asof)
-      || (sectorMeta && sectorMeta.read && sectorMeta.read.asof)
-      || "";
-    const tradingDays = secAsof ? countTradingDaysSince(secAsof, new Date(nowMs)) : 0;
-    const secStale = tradingDays > 3;
-    const sectorsCls = secStale ? "pill-stale-warn" : "pill-muted";
-    const sectorsText = secAsof ? `Sectors: ${secAsof}${secStale ? " (!)" : ""}` : "";
-    const sectorsTip = secAsof
-      ? (secStale
-        ? `Warning: Sector Desk data (${secAsof}) is ${tradingDays} NSE trading days old (>3 trading days, excluding weekends & NSE holidays).`
-        : `Daily Sector Desk rotation & breadth dataset as of ${secAsof} (${tradingDays} trading day(s) ago).`)
-      : "";
+  function previousTradingDayMs(utcMidnightMs) {
+    let t = utcMidnightMs - DAY_MS;
+    while (!isTradingDayMs(t)) t -= DAY_MS;
+    return t;
+  }
+
+  // Latest session whose closing data should be on the site by now.
+  function latestDueSession(nowMs) {
+    const shifted = nowMs + IST_OFFSET_MS - DUE_HOUR_NEXT_DAY_IST * 3600000;
+    const today = Math.floor(shifted / DAY_MS) * DAY_MS;
+    return new Date(previousTradingDayMs(today)).toISOString().slice(0, 10);
+  }
+
+  // Latest session that had closed when a scan ran at the given moment.
+  function sessionClosedBy(ms) {
+    const ist = ms + IST_OFFSET_MS;
+    const day = Math.floor(ist / DAY_MS) * DAY_MS;
+    const closed = isTradingDayMs(day) && ist - day >= (15 * 60 + 30) * 60000;
+    return new Date(closed ? day : previousTradingDayMs(day)).toISOString().slice(0, 10);
+  }
+
+  function countMissedSessions(coveredYmd, nowMs) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(coveredYmd || "")) return 0;
+    const due = Date.parse(latestDueSession(nowMs));
+    let missed = 0;
+    for (let t = Date.parse(coveredYmd) + DAY_MS; t <= due; t += DAY_MS) {
+      if (isTradingDayMs(t)) missed += 1;
+    }
+    return missed;
+  }
+
+  function describeFreshness(label, shown, coveredYmd, run, nowMs) {
+    const missed = countMissedSessions(coveredYmd, nowMs);
+    const failed = Boolean(run && run.ok === false);
+    let cls = "pill-muted";
+    if (missed >= 2) cls = "pill-stale-danger";
+    else if (missed === 1 || failed) cls = "pill-stale-warn";
+    const notes = [];
+    if (missed) notes.push(`${missed} trading session${missed > 1 ? "s" : ""} behind.`);
+    if (failed) notes.push("The last update run failed; showing the last good data.");
+    if (!notes.length) notes.push("Up to date. Refreshed once after each market close.");
+    return {
+      text: `${label}: ${shown}${failed ? " · update failed" : missed ? " (!)" : ""}`,
+      cls,
+      tip: `${label} data as of ${shown}. ${notes.join(" ")}`,
+      stale: cls !== "pill-muted",
+      missed,
+    };
+  }
+
+  function getFreshnessStamps(summary, sectorMeta, runStatus, nowMsOpt) {
+    const nowMs = nowMsOpt != null ? nowMsOpt : Date.now();
+    const status = runStatus || {};
+    const generated = summary ? Date.parse(summary.generated_at_utc || summary.generated_iso || "") : NaN;
+    const scan = summary
+      ? describeFreshness(
+        "Scan",
+        summary.generated_at_ist || "-",
+        Number.isFinite(generated) ? sessionClosedBy(generated) : "",
+        status.scan,
+        nowMs
+      )
+      : { text: "Scan: -", cls: "pill-muted", tip: "Waiting for scan data", stale: false, missed: 0 };
+
+    const meta = sectorMeta || {};
+    const asof = (meta.sectors && meta.sectors.asof) || (meta.read && meta.read.asof) || "";
+    const sectors = asof
+      ? describeFreshness("Sectors", asof, asof, status.sector, nowMs)
+      : { text: "", cls: "pill-muted", tip: "", stale: false, missed: 0 };
 
     return {
-      scanText,
-      scanCls,
-      scanTip,
-      scanStale: scanCls !== "pill-muted",
-      sectorsText,
-      sectorsCls,
-      sectorsTip,
-      sectorsStale: secStale,
-      staleTradingDays: tradingDays,
+      scanText: scan.text,
+      scanCls: scan.cls,
+      scanTip: scan.tip,
+      scanStale: scan.stale,
+      sectorsText: sectors.text,
+      sectorsCls: sectors.cls,
+      sectorsTip: sectors.tip,
+      sectorsStale: sectors.stale,
+      staleTradingDays: sectors.missed,
     };
   }
 
@@ -499,6 +536,7 @@
     formatIstYmd,
     isNseHolidayYmd,
     countTradingDaysSince,
+    latestDueSession,
     getFreshnessStamps,
     parseDeepLinkParams,
     buildDeepLinkSearch,
