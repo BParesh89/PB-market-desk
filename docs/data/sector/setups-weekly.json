@@ -1,15 +1,10 @@
 {
   "asof": "2027-01-01",
-  "count": 130,
+  "count": 86,
   "items": [
     {
-      "sym": "NRL",
-      "sector": "Industrials",
-      "in_top7": true
-    },
-    {
-      "sym": "SANSERA",
-      "sector": "Auto & Auto Parts",
+      "sym": "NINSYS",
+      "sector": "IT & Software",
       "in_top7": true
     },
     {
@@ -18,7 +13,22 @@
       "in_top7": true
     },
     {
+      "sym": "SANSERA",
+      "sector": "Auto & Auto Parts",
+      "in_top7": true
+    },
+    {
       "sym": "SUDEEPPHRM",
+      "sector": "Pharma & Healthcare",
+      "in_top7": true
+    },
+    {
+      "sym": "CPPLUS",
+      "sector": "Industrial Machinery",
+      "in_top7": true
+    },
+    {
+      "sym": "DIVISLAB",
       "sector": "Pharma & Healthcare",
       "in_top7": true
     },
@@ -33,13 +43,13 @@
       "in_top7": true
     },
     {
-      "sym": "CPPLUS",
-      "sector": "Industrial Machinery",
+      "sym": "SEDEMAC",
+      "sector": "Auto & Auto Parts",
       "in_top7": true
     },
     {
-      "sym": "DIVISLAB",
-      "sector": "Pharma & Healthcare",
+      "sym": "THELEELA",
+      "sector": "Consumer Services",
       "in_top7": true
     },
     {
@@ -58,8 +68,13 @@
       "in_top7": true
     },
     {
-      "sym": "SEDEMAC",
-      "sector": "Auto & Auto Parts",
+      "sym": "BBOX",
+      "sector": "IT & Software",
+      "in_top7": true
+    },
+    {
+      "sym": "CHEMPLASTS",
+      "sector": "Chemicals",
       "in_top7": true
     },
     {
@@ -73,18 +88,18 @@
       "in_top7": true
     },
     {
-      "sym": "CHEMPLASTS",
-      "sector": "Chemicals",
-      "in_top7": true
-    },
-    {
       "sym": "GLAND",
       "sector": "Pharma & Healthcare",
       "in_top7": true
     },
     {
-      "sym": "ORIENTHOT",
-      "sector": "Consumer",
+      "sym": "AARTIPHARM",
+      "sector": "Pharma & Healthcare",
+      "in_top7": true
+    },
+    {
+      "sym": "MEESHO",
+      "sector": "Consumer Services",
       "in_top7": true
     },
     {
@@ -98,18 +113,18 @@
       "in_top7": true
     },
     {
-      "sym": "AARTIPHARM",
-      "sector": "Pharma & Healthcare",
+      "sym": "COFORGE",
+      "sector": "IT & Software",
       "in_top7": true
     },
     {
-      "sym": "MMFL",
-      "sector": "Industrials",
+      "sym": "KWIL",
+      "sector": "FMCG",
       "in_top7": true
     },
     {
-      "sym": "FAZE3Q",
-      "sector": "Consumer",
+      "sym": "CYIENT",
+      "sector": "IT & Software",
       "in_top7": true
     },
     {
@@ -118,8 +133,8 @@
       "in_top7": true
     },
     {
-      "sym": "KWIL",
-      "sector": "FMCG",
+      "sym": "ETERNAL",
+      "sector": "Consumer Services",
       "in_top7": true
     },
     {
@@ -133,8 +148,8 @@
       "in_top7": true
     },
     {
-      "sym": "SANATHAN",
-      "sector": "Consumer",
+      "sym": "ABDL",
+      "sector": "FMCG",
       "in_top7": true
     },
     {
@@ -143,12 +158,12 @@
       "in_top7": true
     },
     {
-      "sym": "ABDL",
-      "sector": "FMCG",
+      "sym": "GABRIEL",
+      "sector": "Auto & Auto Parts",
       "in_top7": true
     },
     {
-      "sym": "COHANCE",
+      "sym": "ANTHEM",
       "sector": "Pharma & Healthcare",
       "in_top7": true
     },
@@ -163,18 +178,13 @@
       "in_top7": true
     },
     {
-      "sym": "ANTHEM",
+      "sym": "COHANCE",
       "sector": "Pharma & Healthcare",
       "in_top7": true
     },
     {
       "sym": "DYNAMATECH",
       "sector": "Industrial Machinery",
-      "in_top7": true
-    },
-    {
-      "sym": "GABRIEL",
-      "sector": "Auto & Auto Parts",
       "in_top7": true
     },
     {
@@ -188,8 +198,8 @@
       "in_top7": true
     },
     {
-      "sym": "AARTIDRUGS",
-      "sector": "Pharma & Healthcare",
+      "sym": "NYKAA",
+      "sector": "Consumer Services",
       "in_top7": true
     },
     {
@@ -203,8 +213,28 @@
       "in_top7": true
     },
     {
+      "sym": "AARTIDRUGS",
+      "sector": "Pharma & Healthcare",
+      "in_top7": true
+    },
+    {
+      "sym": "LENSKART",
+      "sector": "Consumer Services",
+      "in_top7": true
+    },
+    {
       "sym": "JYOTICNC",
       "sector": "Industrial Machinery",
+      "in_top7": true
+    },
+    {
+      "sym": "INDHOTEL",
+      "sector": "Consumer Services",
+      "in_top7": true
+    },
+    {
+      "sym": "AUROPHARMA",
+      "sector": "Pharma & Healthcare",
       "in_top7": true
     },
     {
@@ -213,7 +243,7 @@
       "in_top7": true
     },
     {
-      "sym": "AUROPHARMA",
+      "sym": "METROPOLIS",
       "sector": "Pharma & Healthcare",
       "in_top7": true
     },
@@ -228,7 +258,7 @@
       "in_top7": true
     },
     {
-      "sym": "METROPOLIS",
+      "sym": "MEDANTA",
       "sector": "Pharma & Healthcare",
       "in_top7": true
     },
@@ -238,7 +268,7 @@
       "in_top7": true
     },
     {
-      "sym": "MEDANTA",
+      "sym": "AGARWALEYE",
       "sector": "Pharma & Healthcare",
       "in_top7": true
     },
@@ -248,8 +278,8 @@
       "in_top7": true
     },
     {
-      "sym": "AGARWALEYE",
-      "sector": "Pharma & Healthcare",
+      "sym": "BALRAMCHIN",
+      "sector": "FMCG",
       "in_top7": true
     },
     {
@@ -258,13 +288,8 @@
       "in_top7": true
     },
     {
-      "sym": "BALRAMCHIN",
-      "sector": "FMCG",
-      "in_top7": true
-    },
-    {
-      "sym": "UDS",
-      "sector": "Industrials",
+      "sym": "PWL",
+      "sector": "Consumer Services",
       "in_top7": true
     },
     {
@@ -273,133 +298,8 @@
       "in_top7": true
     },
     {
-      "sym": "UNOMINDA",
-      "sector": "Auto & Auto Parts",
-      "in_top7": true
-    },
-    {
-      "sym": "CARRARO",
-      "sector": "Consumer",
-      "in_top7": true
-    },
-    {
-      "sym": "ABB",
-      "sector": "Industrial Machinery",
-      "in_top7": true
-    },
-    {
-      "sym": "SHRIPISTON",
-      "sector": "Auto & Auto Parts",
-      "in_top7": true
-    },
-    {
-      "sym": "MARICO",
-      "sector": "FMCG",
-      "in_top7": true
-    },
-    {
-      "sym": "MANKIND",
-      "sector": "Pharma & Healthcare",
-      "in_top7": true
-    },
-    {
-      "sym": "TIMETECHNO",
-      "sector": "Industrial Machinery",
-      "in_top7": true
-    },
-    {
-      "sym": "PRIVISCL",
-      "sector": "Chemicals",
-      "in_top7": true
-    },
-    {
-      "sym": "APOLLOHOSP",
-      "sector": "Pharma & Healthcare",
-      "in_top7": true
-    },
-    {
-      "sym": "SUDARSCHEM",
-      "sector": "Chemicals",
-      "in_top7": true
-    },
-    {
-      "sym": "SJS",
-      "sector": "Auto & Auto Parts",
-      "in_top7": true
-    },
-    {
-      "sym": "NEPHROPLUS",
-      "sector": "Pharma & Healthcare",
-      "in_top7": true
-    },
-    {
-      "sym": "JUBLPHARMA",
-      "sector": "Pharma & Healthcare",
-      "in_top7": true
-    },
-    {
-      "sym": "ISGEC",
+      "sym": "NRL",
       "sector": "Industrials",
-      "in_top7": true
-    },
-    {
-      "sym": "TORNTPHARM",
-      "sector": "Pharma & Healthcare",
-      "in_top7": true
-    },
-    {
-      "sym": "MANIPALHOS",
-      "sector": "Pharma & Healthcare",
-      "in_top7": true
-    },
-    {
-      "sym": "GLAXO",
-      "sector": "Pharma & Healthcare",
-      "in_top7": true
-    },
-    {
-      "sym": "M&M",
-      "sector": "Auto & Auto Parts",
-      "in_top7": true
-    },
-    {
-      "sym": "BIOCON",
-      "sector": "Pharma & Healthcare",
-      "in_top7": true
-    },
-    {
-      "sym": "SIEMENS",
-      "sector": "Industrial Machinery",
-      "in_top7": true
-    },
-    {
-      "sym": "MILKYMIST",
-      "sector": "FMCG",
-      "in_top7": true
-    },
-    {
-      "sym": "ENRIN",
-      "sector": "Industrial Machinery",
-      "in_top7": true
-    },
-    {
-      "sym": "KIMS",
-      "sector": "Pharma & Healthcare",
-      "in_top7": true
-    },
-    {
-      "sym": "MAXHEALTH",
-      "sector": "Pharma & Healthcare",
-      "in_top7": true
-    },
-    {
-      "sym": "NINSYS",
-      "sector": "IT & Software",
-      "in_top7": false
-    },
-    {
-      "sym": "KRISHANA",
-      "sector": "Agricultural Inputs",
       "in_top7": false
     },
     {
@@ -408,13 +308,13 @@
       "in_top7": false
     },
     {
-      "sym": "UNIMECH",
-      "sector": "Defence & Aerospace",
+      "sym": "KRISHANA",
+      "sector": "Agricultural Inputs",
       "in_top7": false
     },
     {
-      "sym": "THELEELA",
-      "sector": "Consumer Services",
+      "sym": "UNIMECH",
+      "sector": "Defence & Aerospace",
       "in_top7": false
     },
     {
@@ -433,28 +333,23 @@
       "in_top7": false
     },
     {
-      "sym": "BBOX",
-      "sector": "IT & Software",
-      "in_top7": false
-    },
-    {
       "sym": "KDDL",
       "sector": "Luxury Goods",
       "in_top7": false
     },
     {
-      "sym": "MEESHO",
-      "sector": "Consumer Services",
+      "sym": "ORIENTHOT",
+      "sector": "Consumer",
       "in_top7": false
     },
     {
-      "sym": "COFORGE",
-      "sector": "IT & Software",
+      "sym": "MMFL",
+      "sector": "Industrials",
       "in_top7": false
     },
     {
-      "sym": "CYIENT",
-      "sector": "IT & Software",
+      "sym": "FAZE3Q",
+      "sector": "Consumer",
       "in_top7": false
     },
     {
@@ -463,18 +358,18 @@
       "in_top7": false
     },
     {
+      "sym": "MCX",
+      "sector": "Financial Services",
+      "in_top7": false
+    },
+    {
       "sym": "ANGELONE",
       "sector": "Financial Services",
       "in_top7": false
     },
     {
-      "sym": "ETERNAL",
-      "sector": "Consumer Services",
-      "in_top7": false
-    },
-    {
-      "sym": "MCX",
-      "sector": "Financial Services",
+      "sym": "SANATHAN",
+      "sector": "Consumer",
       "in_top7": false
     },
     {
@@ -498,23 +393,8 @@
       "in_top7": false
     },
     {
-      "sym": "NYKAA",
-      "sector": "Consumer Services",
-      "in_top7": false
-    },
-    {
-      "sym": "LENSKART",
-      "sector": "Consumer Services",
-      "in_top7": false
-    },
-    {
       "sym": "GOKEX",
       "sector": "Textiles & Apparel",
-      "in_top7": false
-    },
-    {
-      "sym": "PHOENIXLTD",
-      "sector": "Realty",
       "in_top7": false
     },
     {
@@ -523,8 +403,8 @@
       "in_top7": false
     },
     {
-      "sym": "INDHOTEL",
-      "sector": "Consumer Services",
+      "sym": "PHOENIXLTD",
+      "sector": "Realty",
       "in_top7": false
     },
     {
@@ -548,130 +428,37 @@
       "in_top7": false
     },
     {
-      "sym": "PWL",
-      "sector": "Consumer Services",
-      "in_top7": false
-    },
-    {
-      "sym": "360ONE",
-      "sector": "Financial Services",
-      "in_top7": false
-    },
-    {
-      "sym": "KPRMILL",
-      "sector": "Textiles & Apparel",
-      "in_top7": false
-    },
-    {
-      "sym": "CLEANMAX",
-      "sector": "Power",
-      "in_top7": false
-    },
-    {
-      "sym": "ITCHOTELS",
-      "sector": "Consumer Services",
-      "in_top7": false
-    },
-    {
-      "sym": "PERSISTENT",
-      "sector": "IT & Software",
-      "in_top7": false
-    },
-    {
-      "sym": "POONAWALLA",
-      "sector": "Financial Services",
-      "in_top7": false
-    },
-    {
-      "sym": "RBLBANK",
-      "sector": "Financial Services",
-      "in_top7": false
-    },
-    {
-      "sym": "STYLAMIND",
-      "sector": "Consumer Durables",
-      "in_top7": false
-    },
-    {
-      "sym": "INDUSINDBK",
-      "sector": "Financial Services",
-      "in_top7": false
-    },
-    {
-      "sym": "CHALET",
-      "sector": "Consumer Services",
-      "in_top7": false
-    },
-    {
-      "sym": "AXISBANK",
-      "sector": "Financial Services",
-      "in_top7": false
-    },
-    {
-      "sym": "ABCAPITAL",
-      "sector": "Financial Services",
-      "in_top7": false
-    },
-    {
-      "sym": "BAJFINANCE",
-      "sector": "Financial Services",
-      "in_top7": false
-    },
-    {
-      "sym": "BAJAJHLDNG",
-      "sector": "Financial Services",
-      "in_top7": false
-    },
-    {
-      "sym": "VMART",
-      "sector": "Consumer Services",
-      "in_top7": false
-    },
-    {
-      "sym": "EIHOTEL",
-      "sector": "Consumer Services",
-      "in_top7": false
-    },
-    {
-      "sym": "KFINTECH",
-      "sector": "Financial Services",
-      "in_top7": false
-    },
-    {
-      "sym": "HDFCAMC",
-      "sector": "Financial Services",
-      "in_top7": false
-    },
-    {
-      "sym": "TITAN",
-      "sector": "Consumer Durables",
-      "in_top7": false
-    },
-    {
-      "sym": "IDFCFIRSTB",
-      "sector": "Financial Services",
+      "sym": "UDS",
+      "sector": "Industrials",
       "in_top7": false
     }
   ],
   "weekly_only_sectors": [
-    "Aluminum",
-    "Power"
+    "Aluminum"
   ],
   "top7_weekly_only": [],
   "by_symbol": {
-    "NRL": {
-      "sector": "Industrials",
-      "in_top7": true
-    },
-    "SANSERA": {
-      "sector": "Auto & Auto Parts",
+    "NINSYS": {
+      "sector": "IT & Software",
       "in_top7": true
     },
     "ATHERENERG": {
       "sector": "Auto & Auto Parts",
       "in_top7": true
     },
+    "SANSERA": {
+      "sector": "Auto & Auto Parts",
+      "in_top7": true
+    },
     "SUDEEPPHRM": {
+      "sector": "Pharma & Healthcare",
+      "in_top7": true
+    },
+    "CPPLUS": {
+      "sector": "Industrial Machinery",
+      "in_top7": true
+    },
+    "DIVISLAB": {
       "sector": "Pharma & Healthcare",
       "in_top7": true
     },
@@ -683,12 +470,12 @@
       "sector": "Industrial Machinery",
       "in_top7": true
     },
-    "CPPLUS": {
-      "sector": "Industrial Machinery",
+    "SEDEMAC": {
+      "sector": "Auto & Auto Parts",
       "in_top7": true
     },
-    "DIVISLAB": {
-      "sector": "Pharma & Healthcare",
+    "THELEELA": {
+      "sector": "Consumer Services",
       "in_top7": true
     },
     "SONACOMS": {
@@ -703,8 +490,12 @@
       "sector": "Chemicals",
       "in_top7": true
     },
-    "SEDEMAC": {
-      "sector": "Auto & Auto Parts",
+    "BBOX": {
+      "sector": "IT & Software",
+      "in_top7": true
+    },
+    "CHEMPLASTS": {
+      "sector": "Chemicals",
       "in_top7": true
     },
     "CRAFTSMAN": {
@@ -715,16 +506,16 @@
       "sector": "Pharma & Healthcare",
       "in_top7": true
     },
-    "CHEMPLASTS": {
-      "sector": "Chemicals",
-      "in_top7": true
-    },
     "GLAND": {
       "sector": "Pharma & Healthcare",
       "in_top7": true
     },
-    "ORIENTHOT": {
-      "sector": "Consumer",
+    "AARTIPHARM": {
+      "sector": "Pharma & Healthcare",
+      "in_top7": true
+    },
+    "MEESHO": {
+      "sector": "Consumer Services",
       "in_top7": true
     },
     "NRBBEARING": {
@@ -735,24 +526,24 @@
       "sector": "Pharma & Healthcare",
       "in_top7": true
     },
-    "AARTIPHARM": {
-      "sector": "Pharma & Healthcare",
+    "COFORGE": {
+      "sector": "IT & Software",
       "in_top7": true
     },
-    "MMFL": {
-      "sector": "Industrials",
+    "KWIL": {
+      "sector": "FMCG",
       "in_top7": true
     },
-    "FAZE3Q": {
-      "sector": "Consumer",
+    "CYIENT": {
+      "sector": "IT & Software",
       "in_top7": true
     },
     "BOSCHLTD": {
       "sector": "Auto & Auto Parts",
       "in_top7": true
     },
-    "KWIL": {
-      "sector": "FMCG",
+    "ETERNAL": {
+      "sector": "Consumer Services",
       "in_top7": true
     },
     "FLUOROCHEM": {
@@ -763,19 +554,19 @@
       "sector": "Industrial Machinery",
       "in_top7": true
     },
-    "SANATHAN": {
-      "sector": "Consumer",
+    "ABDL": {
+      "sector": "FMCG",
       "in_top7": true
     },
     "BEML": {
       "sector": "Industrial Machinery",
       "in_top7": true
     },
-    "ABDL": {
-      "sector": "FMCG",
+    "GABRIEL": {
+      "sector": "Auto & Auto Parts",
       "in_top7": true
     },
-    "COHANCE": {
+    "ANTHEM": {
       "sector": "Pharma & Healthcare",
       "in_top7": true
     },
@@ -787,16 +578,12 @@
       "sector": "Pharma & Healthcare",
       "in_top7": true
     },
-    "ANTHEM": {
+    "COHANCE": {
       "sector": "Pharma & Healthcare",
       "in_top7": true
     },
     "DYNAMATECH": {
       "sector": "Industrial Machinery",
-      "in_top7": true
-    },
-    "GABRIEL": {
-      "sector": "Auto & Auto Parts",
       "in_top7": true
     },
     "INDGN": {
@@ -807,8 +594,8 @@
       "sector": "Pharma & Healthcare",
       "in_top7": true
     },
-    "AARTIDRUGS": {
-      "sector": "Pharma & Healthcare",
+    "NYKAA": {
+      "sector": "Consumer Services",
       "in_top7": true
     },
     "VIJAYA": {
@@ -819,15 +606,31 @@
       "sector": "Industrial Machinery",
       "in_top7": true
     },
+    "AARTIDRUGS": {
+      "sector": "Pharma & Healthcare",
+      "in_top7": true
+    },
+    "LENSKART": {
+      "sector": "Consumer Services",
+      "in_top7": true
+    },
     "JYOTICNC": {
       "sector": "Industrial Machinery",
+      "in_top7": true
+    },
+    "INDHOTEL": {
+      "sector": "Consumer Services",
+      "in_top7": true
+    },
+    "AUROPHARMA": {
+      "sector": "Pharma & Healthcare",
       "in_top7": true
     },
     "SOLARINDS": {
       "sector": "Chemicals",
       "in_top7": true
     },
-    "AUROPHARMA": {
+    "METROPOLIS": {
       "sector": "Pharma & Healthcare",
       "in_top7": true
     },
@@ -839,7 +642,7 @@
       "sector": "Pharma & Healthcare",
       "in_top7": true
     },
-    "METROPOLIS": {
+    "MEDANTA": {
       "sector": "Pharma & Healthcare",
       "in_top7": true
     },
@@ -847,7 +650,7 @@
       "sector": "Pharma & Healthcare",
       "in_top7": true
     },
-    "MEDANTA": {
+    "AGARWALEYE": {
       "sector": "Pharma & Healthcare",
       "in_top7": true
     },
@@ -855,140 +658,36 @@
       "sector": "Auto & Auto Parts",
       "in_top7": true
     },
-    "AGARWALEYE": {
-      "sector": "Pharma & Healthcare",
+    "BALRAMCHIN": {
+      "sector": "FMCG",
       "in_top7": true
     },
     "EICHERMOT": {
       "sector": "Auto & Auto Parts",
       "in_top7": true
     },
-    "BALRAMCHIN": {
-      "sector": "FMCG",
-      "in_top7": true
-    },
-    "UDS": {
-      "sector": "Industrials",
+    "PWL": {
+      "sector": "Consumer Services",
       "in_top7": true
     },
     "ZYDUSLIFE": {
       "sector": "Pharma & Healthcare",
       "in_top7": true
     },
-    "UNOMINDA": {
-      "sector": "Auto & Auto Parts",
-      "in_top7": true
-    },
-    "CARRARO": {
-      "sector": "Consumer",
-      "in_top7": true
-    },
-    "ABB": {
-      "sector": "Industrial Machinery",
-      "in_top7": true
-    },
-    "SHRIPISTON": {
-      "sector": "Auto & Auto Parts",
-      "in_top7": true
-    },
-    "MARICO": {
-      "sector": "FMCG",
-      "in_top7": true
-    },
-    "MANKIND": {
-      "sector": "Pharma & Healthcare",
-      "in_top7": true
-    },
-    "TIMETECHNO": {
-      "sector": "Industrial Machinery",
-      "in_top7": true
-    },
-    "PRIVISCL": {
-      "sector": "Chemicals",
-      "in_top7": true
-    },
-    "APOLLOHOSP": {
-      "sector": "Pharma & Healthcare",
-      "in_top7": true
-    },
-    "SUDARSCHEM": {
-      "sector": "Chemicals",
-      "in_top7": true
-    },
-    "SJS": {
-      "sector": "Auto & Auto Parts",
-      "in_top7": true
-    },
-    "NEPHROPLUS": {
-      "sector": "Pharma & Healthcare",
-      "in_top7": true
-    },
-    "JUBLPHARMA": {
-      "sector": "Pharma & Healthcare",
-      "in_top7": true
-    },
-    "ISGEC": {
+    "NRL": {
       "sector": "Industrials",
-      "in_top7": true
-    },
-    "TORNTPHARM": {
-      "sector": "Pharma & Healthcare",
-      "in_top7": true
-    },
-    "MANIPALHOS": {
-      "sector": "Pharma & Healthcare",
-      "in_top7": true
-    },
-    "GLAXO": {
-      "sector": "Pharma & Healthcare",
-      "in_top7": true
-    },
-    "M&M": {
-      "sector": "Auto & Auto Parts",
-      "in_top7": true
-    },
-    "BIOCON": {
-      "sector": "Pharma & Healthcare",
-      "in_top7": true
-    },
-    "SIEMENS": {
-      "sector": "Industrial Machinery",
-      "in_top7": true
-    },
-    "MILKYMIST": {
-      "sector": "FMCG",
-      "in_top7": true
-    },
-    "ENRIN": {
-      "sector": "Industrial Machinery",
-      "in_top7": true
-    },
-    "KIMS": {
-      "sector": "Pharma & Healthcare",
-      "in_top7": true
-    },
-    "MAXHEALTH": {
-      "sector": "Pharma & Healthcare",
-      "in_top7": true
-    },
-    "NINSYS": {
-      "sector": "IT & Software",
-      "in_top7": false
-    },
-    "KRISHANA": {
-      "sector": "Agricultural Inputs",
       "in_top7": false
     },
     "ICIL": {
       "sector": "Textiles & Apparel",
       "in_top7": false
     },
-    "UNIMECH": {
-      "sector": "Defence & Aerospace",
+    "KRISHANA": {
+      "sector": "Agricultural Inputs",
       "in_top7": false
     },
-    "THELEELA": {
-      "sector": "Consumer Services",
+    "UNIMECH": {
+      "sector": "Defence & Aerospace",
       "in_top7": false
     },
     "SPORTKING": {
@@ -1003,40 +702,36 @@
       "sector": "Financial Services",
       "in_top7": false
     },
-    "BBOX": {
-      "sector": "IT & Software",
-      "in_top7": false
-    },
     "KDDL": {
       "sector": "Luxury Goods",
       "in_top7": false
     },
-    "MEESHO": {
-      "sector": "Consumer Services",
+    "ORIENTHOT": {
+      "sector": "Consumer",
       "in_top7": false
     },
-    "COFORGE": {
-      "sector": "IT & Software",
+    "MMFL": {
+      "sector": "Industrials",
       "in_top7": false
     },
-    "CYIENT": {
-      "sector": "IT & Software",
+    "FAZE3Q": {
+      "sector": "Consumer",
       "in_top7": false
     },
     "ARFIN": {
       "sector": "Aluminum",
       "in_top7": false
     },
+    "MCX": {
+      "sector": "Financial Services",
+      "in_top7": false
+    },
     "ANGELONE": {
       "sector": "Financial Services",
       "in_top7": false
     },
-    "ETERNAL": {
-      "sector": "Consumer Services",
-      "in_top7": false
-    },
-    "MCX": {
-      "sector": "Financial Services",
+    "SANATHAN": {
+      "sector": "Consumer",
       "in_top7": false
     },
     "IGIL": {
@@ -1055,28 +750,16 @@
       "sector": "Financial Services",
       "in_top7": false
     },
-    "NYKAA": {
-      "sector": "Consumer Services",
-      "in_top7": false
-    },
-    "LENSKART": {
-      "sector": "Consumer Services",
-      "in_top7": false
-    },
     "GOKEX": {
       "sector": "Textiles & Apparel",
-      "in_top7": false
-    },
-    "PHOENIXLTD": {
-      "sector": "Realty",
       "in_top7": false
     },
     "AEGISVOPAK": {
       "sector": "Oil Gas & Consumable Fuels",
       "in_top7": false
     },
-    "INDHOTEL": {
-      "sector": "Consumer Services",
+    "PHOENIXLTD": {
+      "sector": "Realty",
       "in_top7": false
     },
     "STARHEALTH": {
@@ -1095,88 +778,8 @@
       "sector": "Textiles & Apparel",
       "in_top7": false
     },
-    "PWL": {
-      "sector": "Consumer Services",
-      "in_top7": false
-    },
-    "360ONE": {
-      "sector": "Financial Services",
-      "in_top7": false
-    },
-    "KPRMILL": {
-      "sector": "Textiles & Apparel",
-      "in_top7": false
-    },
-    "CLEANMAX": {
-      "sector": "Power",
-      "in_top7": false
-    },
-    "ITCHOTELS": {
-      "sector": "Consumer Services",
-      "in_top7": false
-    },
-    "PERSISTENT": {
-      "sector": "IT & Software",
-      "in_top7": false
-    },
-    "POONAWALLA": {
-      "sector": "Financial Services",
-      "in_top7": false
-    },
-    "RBLBANK": {
-      "sector": "Financial Services",
-      "in_top7": false
-    },
-    "STYLAMIND": {
-      "sector": "Consumer Durables",
-      "in_top7": false
-    },
-    "INDUSINDBK": {
-      "sector": "Financial Services",
-      "in_top7": false
-    },
-    "CHALET": {
-      "sector": "Consumer Services",
-      "in_top7": false
-    },
-    "AXISBANK": {
-      "sector": "Financial Services",
-      "in_top7": false
-    },
-    "ABCAPITAL": {
-      "sector": "Financial Services",
-      "in_top7": false
-    },
-    "BAJFINANCE": {
-      "sector": "Financial Services",
-      "in_top7": false
-    },
-    "BAJAJHLDNG": {
-      "sector": "Financial Services",
-      "in_top7": false
-    },
-    "VMART": {
-      "sector": "Consumer Services",
-      "in_top7": false
-    },
-    "EIHOTEL": {
-      "sector": "Consumer Services",
-      "in_top7": false
-    },
-    "KFINTECH": {
-      "sector": "Financial Services",
-      "in_top7": false
-    },
-    "HDFCAMC": {
-      "sector": "Financial Services",
-      "in_top7": false
-    },
-    "TITAN": {
-      "sector": "Consumer Durables",
-      "in_top7": false
-    },
-    "IDFCFIRSTB": {
-      "sector": "Financial Services",
+    "UDS": {
+      "sector": "Industrials",
       "in_top7": false
     }
   }

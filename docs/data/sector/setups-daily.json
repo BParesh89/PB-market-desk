@@ -1,46 +1,63 @@
 {
   "asof": "2027-01-01",
-  "count": 124,
+  "count": 81,
   "groups": [
     {
       "sector": "Auto & Auto Parts",
-      "count": 16,
+      "count": 11,
       "in_top7": true,
       "rank": 1,
       "weekly_only": false,
       "symbols": [
-        "ATHERENERG",
         "SANSERA",
-        "SEDEMAC",
+        "ATHERENERG",
         "SONACOMS",
+        "SEDEMAC",
         "RKFORGE",
         "NRBBEARING",
         "DHOOTTRANS",
-        "MINDACORP",
         "ASAHIINDIA",
+        "MINDACORP",
         "SHARDAMOTR",
-        "EICHERMOT",
-        "UNOMINDA",
-        "SHRIPISTON",
-        "TVSMOTOR",
-        "SJS",
-        "M&M"
+        "EICHERMOT"
       ]
     },
     {
-      "sector": "Consumer",
-      "count": 2,
+      "sector": "Pharma & Healthcare",
+      "count": 24,
       "in_top7": true,
       "rank": 2,
       "weekly_only": false,
       "symbols": [
-        "ORIENTHOT",
-        "SANATHAN"
+        "SYMBIOTEC",
+        "RUBICON",
+        "SUDEEPPHRM",
+        "DIVISLAB",
+        "SAILIFE",
+        "PPLPHARMA",
+        "GLAND",
+        "GLENMARK",
+        "CORONA",
+        "AARTIPHARM",
+        "APLLTD",
+        "ALIVUS",
+        "ANTHEM",
+        "NEULANDLAB",
+        "INDGN",
+        "AARTIDRUGS",
+        "VIJAYA",
+        "AUROPHARMA",
+        "KOVAI",
+        "METROPOLIS",
+        "MEDANTA",
+        "MOLBIO",
+        "AGARWALEYE",
+        "ZYDUSLIFE"
       ]
     },
     {
       "sector": "Chemicals",
-      "count": 6,
+      "count": 4,
       "in_top7": true,
       "rank": 3,
       "weekly_only": false,
@@ -48,79 +65,19 @@
         "CHEMPLASTS",
         "FLUOROCHEM",
         "SHAILY",
-        "SOLARINDS",
-        "PRIVISCL",
-        "SUDARSCHEM"
-      ]
-    },
-    {
-      "sector": "Pharma & Healthcare",
-      "count": 36,
-      "in_top7": true,
-      "rank": 4,
-      "weekly_only": false,
-      "symbols": [
-        "RUBICON",
-        "SYMBIOTEC",
-        "SUDEEPPHRM",
-        "DIVISLAB",
-        "SAILIFE",
-        "PPLPHARMA",
-        "GLAND",
-        "CORONA",
-        "AARTIPHARM",
-        "GLENMARK",
-        "APLLTD",
-        "ALIVUS",
-        "ANTHEM",
-        "NEULANDLAB",
-        "INDGN",
-        "VIJAYA",
-        "AARTIDRUGS",
-        "AUROPHARMA",
-        "METROPOLIS",
-        "KOVAI",
-        "MOLBIO",
-        "MEDANTA",
-        "AGARWALEYE",
-        "ZYDUSLIFE",
-        "ASTERDM",
-        "MANKIND",
-        "APOLLOHOSP",
-        "SUNPHARMA",
-        "NEPHROPLUS",
-        "JUBLPHARMA",
-        "TORNTPHARM",
-        "MANIPALHOS",
-        "GLAXO",
-        "BIOCON",
-        "KIMS",
-        "MAXHEALTH"
-      ]
-    },
-    {
-      "sector": "Industrials",
-      "count": 4,
-      "in_top7": true,
-      "rank": 5,
-      "weekly_only": false,
-      "symbols": [
-        "NRL",
-        "MMFL",
-        "UDS",
-        "ISGEC"
+        "SOLARINDS"
       ]
     },
     {
       "sector": "Industrial Machinery",
-      "count": 14,
+      "count": 11,
       "in_top7": true,
-      "rank": 6,
+      "rank": 4,
       "weekly_only": false,
       "symbols": [
         "GREAVESCOT",
-        "QPOWER",
         "INOXINDIA",
+        "QPOWER",
         "CENTUM",
         "ASTRAMICRO",
         "INDOMIM",
@@ -128,55 +85,24 @@
         "BEML",
         "DYNAMATECH",
         "ACE",
-        "JYOTICNC",
-        "ABB",
-        "TIMETECHNO",
-        "SIEMENS"
+        "JYOTICNC"
       ]
     },
     {
       "sector": "FMCG",
-      "count": 2,
+      "count": 1,
       "in_top7": true,
-      "rank": 7,
+      "rank": 5,
       "weekly_only": false,
       "symbols": [
-        "HONASA",
-        "MARICO"
-      ]
-    },
-    {
-      "sector": "Financial Services",
-      "count": 18,
-      "in_top7": false,
-      "rank": null,
-      "weekly_only": false,
-      "symbols": [
-        "MOTILALOFS",
-        "ANGELONE",
-        "GROWW",
-        "ANANDRATHI",
-        "STARHEALTH",
-        "KOTAKBANK",
-        "360ONE",
-        "POONAWALLA",
-        "NUVAMA",
-        "RBLBANK",
-        "INDUSINDBK",
-        "ABCAPITAL",
-        "AXISBANK",
-        "BAJFINANCE",
-        "BAJAJHLDNG",
-        "HDFCAMC",
-        "KFINTECH",
-        "IDFCFIRSTB"
+        "HONASA"
       ]
     },
     {
       "sector": "Consumer Services",
-      "count": 11,
-      "in_top7": false,
-      "rank": null,
+      "count": 7,
+      "in_top7": true,
+      "rank": 6,
       "weekly_only": false,
       "symbols": [
         "THELEELA",
@@ -185,36 +111,68 @@
         "NYKAA",
         "LENSKART",
         "INDHOTEL",
-        "PWL",
-        "ITCHOTELS",
-        "CHALET",
-        "VMART",
-        "EIHOTEL"
+        "PWL"
+      ]
+    },
+    {
+      "sector": "IT & Software",
+      "count": 2,
+      "in_top7": true,
+      "rank": 7,
+      "weekly_only": false,
+      "symbols": [
+        "NINSYS",
+        "COFORGE"
+      ]
+    },
+    {
+      "sector": "Financial Services",
+      "count": 6,
+      "in_top7": false,
+      "rank": null,
+      "weekly_only": false,
+      "symbols": [
+        "MOTILALOFS",
+        "ANGELONE",
+        "ANANDRATHI",
+        "GROWW",
+        "KOTAKBANK",
+        "STARHEALTH"
+      ]
+    },
+    {
+      "sector": "Industrials",
+      "count": 3,
+      "in_top7": false,
+      "rank": null,
+      "weekly_only": false,
+      "symbols": [
+        "NRL",
+        "MMFL",
+        "UDS"
       ]
     },
     {
       "sector": "Textiles & Apparel",
-      "count": 4,
+      "count": 3,
       "in_top7": false,
       "rank": null,
       "weekly_only": false,
       "symbols": [
         "PGIL",
         "GOKEX",
-        "ARVIND",
-        "KPRMILL"
+        "ARVIND"
       ]
     },
     {
-      "sector": "IT & Software",
-      "count": 3,
+      "sector": "Consumer",
+      "count": 2,
       "in_top7": false,
       "rank": null,
       "weekly_only": false,
       "symbols": [
-        "NINSYS",
-        "COFORGE",
-        "PERSISTENT"
+        "ORIENTHOT",
+        "SANATHAN"
       ]
     },
     {
@@ -225,16 +183,6 @@
       "weekly_only": false,
       "symbols": [
         "KRISHANA"
-      ]
-    },
-    {
-      "sector": "Consumer Durables",
-      "count": 1,
-      "in_top7": false,
-      "rank": null,
-      "weekly_only": false,
-      "symbols": [
-        "TITAN"
       ]
     },
     {
@@ -299,41 +247,32 @@
     }
   ],
   "by_symbol": {
-    "NINSYS": {
-      "sector": "IT & Software",
-      "in_top7": false,
-      "weekly_only": false,
-      "name": "NINtec Systems Limited",
-      "status": "Active",
-      "setup": "Tight 3.1% 10-day base",
-      "r1m": 29.57
-    },
     "NRL": {
       "sector": "Industrials",
-      "in_top7": true,
+      "in_top7": false,
       "weekly_only": false,
       "name": "Nupur Recyclers Limited",
       "status": "Active",
       "setup": "Tight 4.6% 10-day base",
       "r1m": 19.15
     },
-    "ATHERENERG": {
-      "sector": "Auto & Auto Parts",
+    "NINSYS": {
+      "sector": "IT & Software",
       "in_top7": true,
       "weekly_only": false,
-      "name": "Ather Energy Limited",
+      "name": "NINtec Systems Limited",
       "status": "Active",
-      "setup": "Tight 5.1% 10-day base",
-      "r1m": 7.9
+      "setup": "Tight 3.1% 10-day base",
+      "r1m": 29.57
     },
-    "KRISHANA": {
-      "sector": "Agricultural Inputs",
-      "in_top7": false,
+    "SYMBIOTEC": {
+      "sector": "Pharma & Healthcare",
+      "in_top7": true,
       "weekly_only": false,
-      "name": "Krishana Phoschem Limited",
+      "name": "Symbiotec Pharmalab Limited",
       "status": "Active",
-      "setup": "Tight 5.3% 10-day base",
-      "r1m": 4.26
+      "setup": "Tight 7.5% 10-day base",
+      "r1m": 18.64
     },
     "RUBICON": {
       "sector": "Pharma & Healthcare",
@@ -353,15 +292,6 @@
       "setup": "Tight 5.4% 10-day base",
       "r1m": 7.99
     },
-    "SYMBIOTEC": {
-      "sector": "Pharma & Healthcare",
-      "in_top7": true,
-      "weekly_only": false,
-      "name": "Symbiotec Pharmalab Limited",
-      "status": "Active",
-      "setup": "Tight 7.5% 10-day base",
-      "r1m": 18.64
-    },
     "SUDEEPPHRM": {
       "sector": "Pharma & Healthcare",
       "in_top7": true,
@@ -371,14 +301,23 @@
       "setup": "Tight 7.0% 10-day base",
       "r1m": 18.32
     },
-    "GREAVESCOT": {
-      "sector": "Industrial Machinery",
+    "KRISHANA": {
+      "sector": "Agricultural Inputs",
+      "in_top7": false,
+      "weekly_only": false,
+      "name": "Krishana Phoschem Limited",
+      "status": "Active",
+      "setup": "Tight 5.3% 10-day base",
+      "r1m": 4.26
+    },
+    "ATHERENERG": {
+      "sector": "Auto & Auto Parts",
       "in_top7": true,
       "weekly_only": false,
-      "name": "Greaves Cotton Limited",
+      "name": "Ather Energy Limited",
       "status": "Active",
-      "setup": "Tight 7.0% 10-day base",
-      "r1m": 4.69
+      "setup": "Tight 5.1% 10-day base",
+      "r1m": 7.9
     },
     "DIVISLAB": {
       "sector": "Pharma & Healthcare",
@@ -389,14 +328,14 @@
       "setup": "Tight 5.3% 10-day base",
       "r1m": 5.2
     },
-    "PGIL": {
-      "sector": "Textiles & Apparel",
-      "in_top7": false,
+    "GREAVESCOT": {
+      "sector": "Industrial Machinery",
+      "in_top7": true,
       "weekly_only": false,
-      "name": "Pearl Global Industries Limited",
+      "name": "Greaves Cotton Limited",
       "status": "Active",
-      "setup": "Tight 6.5% 10-day base",
-      "r1m": 11.31
+      "setup": "Tight 7.0% 10-day base",
+      "r1m": 4.69
     },
     "UNIMECH": {
       "sector": "Defence & Aerospace",
@@ -416,14 +355,14 @@
       "setup": "Tight 6.5% 10-day base",
       "r1m": 12.75
     },
-    "SEDEMAC": {
-      "sector": "Auto & Auto Parts",
-      "in_top7": true,
+    "PGIL": {
+      "sector": "Textiles & Apparel",
+      "in_top7": false,
       "weekly_only": false,
-      "name": "SEDEMAC Mechatronics Limited",
+      "name": "Pearl Global Industries Limited",
       "status": "Active",
-      "setup": "Tight 7.1% 10-day base",
-      "r1m": 10.5
+      "setup": "Tight 6.5% 10-day base",
+      "r1m": 11.31
     },
     "HONASA": {
       "sector": "FMCG",
@@ -434,15 +373,6 @@
       "setup": "Tight 7.4% 10-day base",
       "r1m": 12.23
     },
-    "QPOWER": {
-      "sector": "Industrial Machinery",
-      "in_top7": true,
-      "weekly_only": false,
-      "name": "Quality Power Electrical Equipments Limited",
-      "status": "Active",
-      "setup": "Tight 5.4% 10-day base",
-      "r1m": 6.1
-    },
     "SONACOMS": {
       "sector": "Auto & Auto Parts",
       "in_top7": true,
@@ -451,6 +381,15 @@
       "status": "Active",
       "setup": "Tight 6.6% 10-day base",
       "r1m": 9.17
+    },
+    "SEDEMAC": {
+      "sector": "Auto & Auto Parts",
+      "in_top7": true,
+      "weekly_only": false,
+      "name": "SEDEMAC Mechatronics Limited",
+      "status": "Active",
+      "setup": "Tight 7.1% 10-day base",
+      "r1m": 10.5
     },
     "INOXINDIA": {
       "sector": "Industrial Machinery",
@@ -463,57 +402,21 @@
     },
     "THELEELA": {
       "sector": "Consumer Services",
-      "in_top7": false,
+      "in_top7": true,
       "weekly_only": false,
       "name": "Leela Palaces Hotels & Resorts Limited",
       "status": "Active",
       "setup": "Tight 6.0% 10-day base",
       "r1m": 9.76
     },
-    "PPLPHARMA": {
-      "sector": "Pharma & Healthcare",
+    "QPOWER": {
+      "sector": "Industrial Machinery",
       "in_top7": true,
       "weekly_only": false,
-      "name": "Piramal Pharma Limited",
+      "name": "Quality Power Electrical Equipments Limited",
       "status": "Active",
-      "setup": "Tight 6.0% 10-day base",
-      "r1m": 11.96
-    },
-    "MOTILALOFS": {
-      "sector": "Financial Services",
-      "in_top7": false,
-      "weekly_only": false,
-      "name": "Motilal Oswal Financial Services Limited",
-      "status": "Active",
-      "setup": "Tight 7.2% 10-day base",
-      "r1m": 14.05
-    },
-    "CHEMPLASTS": {
-      "sector": "Chemicals",
-      "in_top7": true,
-      "weekly_only": false,
-      "name": "Chemplast Sanmar Limited",
-      "status": "Active",
-      "setup": "Tight 5.5% 10-day base",
-      "r1m": 29.8
-    },
-    "RKFORGE": {
-      "sector": "Auto & Auto Parts",
-      "in_top7": true,
-      "weekly_only": false,
-      "name": "Ramkrishna Forgings Limited",
-      "status": "Active",
-      "setup": "Tight 6.5% 10-day base",
-      "r1m": 16.87
-    },
-    "URBANCO": {
-      "sector": "Consumer Services",
-      "in_top7": false,
-      "weekly_only": false,
-      "name": "Urban Company Limited",
-      "status": "Active",
-      "setup": "Tight 6.6% 10-day base",
-      "r1m": 14.89
+      "setup": "Tight 5.4% 10-day base",
+      "r1m": 6.1
     },
     "SAMBHV": {
       "sector": "Steel",
@@ -524,9 +427,63 @@
       "setup": "Tight 3.2% 10-day base",
       "r1m": 6.81
     },
+    "MOTILALOFS": {
+      "sector": "Financial Services",
+      "in_top7": false,
+      "weekly_only": false,
+      "name": "Motilal Oswal Financial Services Limited",
+      "status": "Active",
+      "setup": "Tight 7.2% 10-day base",
+      "r1m": 14.05
+    },
+    "RKFORGE": {
+      "sector": "Auto & Auto Parts",
+      "in_top7": true,
+      "weekly_only": false,
+      "name": "Ramkrishna Forgings Limited",
+      "status": "Active",
+      "setup": "Tight 6.5% 10-day base",
+      "r1m": 16.87
+    },
+    "CHEMPLASTS": {
+      "sector": "Chemicals",
+      "in_top7": true,
+      "weekly_only": false,
+      "name": "Chemplast Sanmar Limited",
+      "status": "Active",
+      "setup": "Tight 5.5% 10-day base",
+      "r1m": 29.8
+    },
+    "URBANCO": {
+      "sector": "Consumer Services",
+      "in_top7": true,
+      "weekly_only": false,
+      "name": "Urban Company Limited",
+      "status": "Active",
+      "setup": "Tight 6.6% 10-day base",
+      "r1m": 14.89
+    },
+    "PPLPHARMA": {
+      "sector": "Pharma & Healthcare",
+      "in_top7": true,
+      "weekly_only": false,
+      "name": "Piramal Pharma Limited",
+      "status": "Active",
+      "setup": "Tight 6.0% 10-day base",
+      "r1m": 11.96
+    },
+    "GLAND": {
+      "sector": "Pharma & Healthcare",
+      "in_top7": true,
+      "weekly_only": false,
+      "name": "Gland Pharma Limited",
+      "status": "Active",
+      "setup": "Tight 2.6% 10-day base",
+      "r1m": -1.88
+    },
     "ORIENTHOT": {
       "sector": "Consumer",
-      "in_top7": true,
+      "in_top7": false,
       "weekly_only": false,
       "name": "Oriental Hotels Limited",
       "status": "Active",
@@ -542,36 +499,9 @@
       "setup": "Tight 6.1% 10-day base",
       "r1m": -1.9
     },
-    "GLAND": {
-      "sector": "Pharma & Healthcare",
-      "in_top7": true,
-      "weekly_only": false,
-      "name": "Gland Pharma Limited",
-      "status": "Active",
-      "setup": "Tight 2.6% 10-day base",
-      "r1m": -1.88
-    },
-    "COFORGE": {
-      "sector": "IT & Software",
-      "in_top7": false,
-      "weekly_only": false,
-      "name": "Coforge Limited",
-      "status": "Active",
-      "setup": "Tight 6.6% 10-day base",
-      "r1m": 10.09
-    },
-    "CORONA": {
-      "sector": "Pharma & Healthcare",
-      "in_top7": true,
-      "weekly_only": false,
-      "name": "CORONA Remedies Limited",
-      "status": "Active",
-      "setup": "Tight 2.9% 10-day base",
-      "r1m": 20.61
-    },
     "MMFL": {
       "sector": "Industrials",
-      "in_top7": true,
+      "in_top7": false,
       "weekly_only": false,
       "name": "MM Forgings Limited",
       "status": "Active",
@@ -587,6 +517,24 @@
       "setup": "Tight 5.1% 10-day base",
       "r1m": 13.42
     },
+    "GLENMARK": {
+      "sector": "Pharma & Healthcare",
+      "in_top7": true,
+      "weekly_only": false,
+      "name": "Glenmark Pharmaceuticals Limited",
+      "status": "Active",
+      "setup": "Tight 4.9% 10-day base",
+      "r1m": 15.87
+    },
+    "CORONA": {
+      "sector": "Pharma & Healthcare",
+      "in_top7": true,
+      "weekly_only": false,
+      "name": "CORONA Remedies Limited",
+      "status": "Active",
+      "setup": "Tight 2.9% 10-day base",
+      "r1m": 20.61
+    },
     "AARTIPHARM": {
       "sector": "Pharma & Healthcare",
       "in_top7": true,
@@ -596,14 +544,14 @@
       "setup": "Tight 6.0% 10-day base",
       "r1m": 13.5
     },
-    "GLENMARK": {
-      "sector": "Pharma & Healthcare",
+    "COFORGE": {
+      "sector": "IT & Software",
       "in_top7": true,
       "weekly_only": false,
-      "name": "Glenmark Pharmaceuticals Limited",
+      "name": "Coforge Limited",
       "status": "Active",
-      "setup": "Tight 4.9% 10-day base",
-      "r1m": 15.87
+      "setup": "Tight 6.6% 10-day base",
+      "r1m": 10.09
     },
     "CENTUM": {
       "sector": "Industrial Machinery",
@@ -614,24 +562,6 @@
       "setup": "Tight 6.8% 10-day base",
       "r1m": 22.98
     },
-    "APLLTD": {
-      "sector": "Pharma & Healthcare",
-      "in_top7": true,
-      "weekly_only": false,
-      "name": "Alembic Pharmaceuticals Limited",
-      "status": "Active",
-      "setup": "Tight 6.6% 10-day base",
-      "r1m": 12.35
-    },
-    "ETERNAL": {
-      "sector": "Consumer Services",
-      "in_top7": false,
-      "weekly_only": false,
-      "name": "ETERNAL LIMITED",
-      "status": "Active",
-      "setup": "Tight 4.8% 10-day base",
-      "r1m": 11.87
-    },
     "FLUOROCHEM": {
       "sector": "Chemicals",
       "in_top7": true,
@@ -641,14 +571,14 @@
       "setup": "Tight 6.4% 10-day base",
       "r1m": 14.77
     },
-    "ASTRAMICRO": {
-      "sector": "Industrial Machinery",
+    "ETERNAL": {
+      "sector": "Consumer Services",
       "in_top7": true,
       "weekly_only": false,
-      "name": "Astra Microwave Products Limited",
+      "name": "ETERNAL LIMITED",
       "status": "Active",
-      "setup": "Tight 6.3% 10-day base",
-      "r1m": 8.53
+      "setup": "Tight 4.8% 10-day base",
+      "r1m": 11.87
     },
     "ANGELONE": {
       "sector": "Financial Services",
@@ -659,6 +589,33 @@
       "setup": "Tight 7.2% 10-day base",
       "r1m": 3.41
     },
+    "ASTRAMICRO": {
+      "sector": "Industrial Machinery",
+      "in_top7": true,
+      "weekly_only": false,
+      "name": "Astra Microwave Products Limited",
+      "status": "Active",
+      "setup": "Tight 6.3% 10-day base",
+      "r1m": 8.53
+    },
+    "APLLTD": {
+      "sector": "Pharma & Healthcare",
+      "in_top7": true,
+      "weekly_only": false,
+      "name": "Alembic Pharmaceuticals Limited",
+      "status": "Active",
+      "setup": "Tight 6.6% 10-day base",
+      "r1m": 12.35
+    },
+    "SANATHAN": {
+      "sector": "Consumer",
+      "in_top7": false,
+      "weekly_only": false,
+      "name": "Sanathan Textiles Limited",
+      "status": "Active",
+      "setup": "Tight 4.6% 10-day base",
+      "r1m": 13.07
+    },
     "INDOMIM": {
       "sector": "Industrial Machinery",
       "in_top7": true,
@@ -667,24 +624,6 @@
       "status": "Active",
       "setup": "Tight 6.7% 10-day base",
       "r1m": 17.72
-    },
-    "SANATHAN": {
-      "sector": "Consumer",
-      "in_top7": true,
-      "weekly_only": false,
-      "name": "Sanathan Textiles Limited",
-      "status": "Active",
-      "setup": "Tight 4.6% 10-day base",
-      "r1m": 13.07
-    },
-    "SHAILY": {
-      "sector": "Chemicals",
-      "in_top7": true,
-      "weekly_only": false,
-      "name": "Shaily Engineering Plastics Limited",
-      "status": "Active",
-      "setup": "Tight 3.7% 10-day base",
-      "r1m": 12.86
     },
     "DATAPATTNS": {
       "sector": "Industrial Machinery",
@@ -695,15 +634,6 @@
       "setup": "Tight 4.5% 10-day base",
       "r1m": 15.9
     },
-    "IGIL": {
-      "sector": "Services",
-      "in_top7": false,
-      "weekly_only": false,
-      "name": "International Gemological Institute Limited",
-      "status": "Active",
-      "setup": "Tight 6.4% 10-day base",
-      "r1m": -4.47
-    },
     "BEML": {
       "sector": "Industrial Machinery",
       "in_top7": true,
@@ -713,23 +643,23 @@
       "setup": "Tight 5.8% 10-day base",
       "r1m": 6.2
     },
-    "GROWW": {
-      "sector": "Financial Services",
-      "in_top7": false,
-      "weekly_only": false,
-      "name": "Billionbrains Garage Ventures Limited",
-      "status": "Active",
-      "setup": "Tight 7.4% 10-day base",
-      "r1m": 10.1
-    },
-    "DYNAMATECH": {
-      "sector": "Industrial Machinery",
+    "SHAILY": {
+      "sector": "Chemicals",
       "in_top7": true,
       "weekly_only": false,
-      "name": "Dynamatic Technologies Limited",
+      "name": "Shaily Engineering Plastics Limited",
       "status": "Active",
-      "setup": "Tight 5.2% 10-day base",
-      "r1m": 0.31
+      "setup": "Tight 3.7% 10-day base",
+      "r1m": 12.86
+    },
+    "IGIL": {
+      "sector": "Services",
+      "in_top7": false,
+      "weekly_only": false,
+      "name": "International Gemological Institute Limited",
+      "status": "Active",
+      "setup": "Tight 6.4% 10-day base",
+      "r1m": -4.47
     },
     "ANANDRATHI": {
       "sector": "Financial Services",
@@ -758,14 +688,23 @@
       "setup": "Tight 4.8% 10-day base",
       "r1m": 2.54
     },
-    "NEULANDLAB": {
-      "sector": "Pharma & Healthcare",
+    "GROWW": {
+      "sector": "Financial Services",
+      "in_top7": false,
+      "weekly_only": false,
+      "name": "Billionbrains Garage Ventures Limited",
+      "status": "Active",
+      "setup": "Tight 7.4% 10-day base",
+      "r1m": 10.1
+    },
+    "DYNAMATECH": {
+      "sector": "Industrial Machinery",
       "in_top7": true,
       "weekly_only": false,
-      "name": "Neuland Laboratories Limited",
+      "name": "Dynamatic Technologies Limited",
       "status": "Active",
-      "setup": "Tight 4.9% 10-day base",
-      "r1m": 8.29
+      "setup": "Tight 5.2% 10-day base",
+      "r1m": 0.31
     },
     "DHOOTTRANS": {
       "sector": "Auto & Auto Parts",
@@ -776,6 +715,24 @@
       "setup": "Tight 4.3% 10-day base",
       "r1m": 11.85
     },
+    "NEULANDLAB": {
+      "sector": "Pharma & Healthcare",
+      "in_top7": true,
+      "weekly_only": false,
+      "name": "Neuland Laboratories Limited",
+      "status": "Active",
+      "setup": "Tight 4.9% 10-day base",
+      "r1m": 8.29
+    },
+    "NYKAA": {
+      "sector": "Consumer Services",
+      "in_top7": true,
+      "weekly_only": false,
+      "name": "FSN E-Commerce Ventures Limited",
+      "status": "Active",
+      "setup": "Tight 3.7% 10-day base",
+      "r1m": 7.73
+    },
     "INDGN": {
       "sector": "Pharma & Healthcare",
       "in_top7": true,
@@ -785,14 +742,14 @@
       "setup": "Tight 3.2% 10-day base",
       "r1m": 6.57
     },
-    "NYKAA": {
-      "sector": "Consumer Services",
-      "in_top7": false,
+    "AARTIDRUGS": {
+      "sector": "Pharma & Healthcare",
+      "in_top7": true,
       "weekly_only": false,
-      "name": "FSN E-Commerce Ventures Limited",
+      "name": "Aarti Drugs Limited",
       "status": "Active",
-      "setup": "Tight 3.7% 10-day base",
-      "r1m": 7.73
+      "setup": "Tight 6.2% 10-day base",
+      "r1m": 4.67
     },
     "ACE": {
       "sector": "Industrial Machinery",
@@ -802,6 +759,15 @@
       "status": "Active",
       "setup": "Tight 4.7% 10-day base",
       "r1m": 0.01
+    },
+    "JYOTICNC": {
+      "sector": "Industrial Machinery",
+      "in_top7": true,
+      "weekly_only": false,
+      "name": "Jyoti CNC Automation Limited",
+      "status": "Active",
+      "setup": "Tight 5.6% 10-day base",
+      "r1m": 7.33
     },
     "VIJAYA": {
       "sector": "Pharma & Healthcare",
@@ -814,30 +780,12 @@
     },
     "LENSKART": {
       "sector": "Consumer Services",
-      "in_top7": false,
+      "in_top7": true,
       "weekly_only": false,
       "name": "Lenskart Solutions Limited",
       "status": "Active",
       "setup": "Tight 4.5% 10-day base",
       "r1m": 1.35
-    },
-    "JYOTICNC": {
-      "sector": "Industrial Machinery",
-      "in_top7": true,
-      "weekly_only": false,
-      "name": "Jyoti CNC Automation Limited",
-      "status": "Active",
-      "setup": "Tight 5.6% 10-day base",
-      "r1m": 7.33
-    },
-    "AARTIDRUGS": {
-      "sector": "Pharma & Healthcare",
-      "in_top7": true,
-      "weekly_only": false,
-      "name": "Aarti Drugs Limited",
-      "status": "Active",
-      "setup": "Tight 6.2% 10-day base",
-      "r1m": 4.67
     },
     "GOKEX": {
       "sector": "Textiles & Apparel",
@@ -857,24 +805,6 @@
       "setup": "Tight 4.2% 10-day base",
       "r1m": 3.91
     },
-    "AUROPHARMA": {
-      "sector": "Pharma & Healthcare",
-      "in_top7": true,
-      "weekly_only": false,
-      "name": "Aurobindo Pharma Limited",
-      "status": "Active",
-      "setup": "Tight 2.6% 10-day base",
-      "r1m": 4.55
-    },
-    "INDHOTEL": {
-      "sector": "Consumer Services",
-      "in_top7": false,
-      "weekly_only": false,
-      "name": "The Indian Hotels Company Limited",
-      "status": "Active",
-      "setup": "Tight 5.0% 10-day base",
-      "r1m": -1.09
-    },
     "SOLARINDS": {
       "sector": "Chemicals",
       "in_top7": true,
@@ -884,23 +814,41 @@
       "setup": "Tight 4.7% 10-day base",
       "r1m": 0.49
     },
-    "MINDACORP": {
-      "sector": "Auto & Auto Parts",
+    "INDHOTEL": {
+      "sector": "Consumer Services",
       "in_top7": true,
       "weekly_only": false,
-      "name": "Minda Corporation Limited",
+      "name": "The Indian Hotels Company Limited",
       "status": "Active",
-      "setup": "Tight 3.2% 10-day base",
-      "r1m": 10.05
+      "setup": "Tight 5.0% 10-day base",
+      "r1m": -1.09
     },
-    "METROPOLIS": {
+    "AUROPHARMA": {
       "sector": "Pharma & Healthcare",
       "in_top7": true,
       "weekly_only": false,
-      "name": "Metropolis Healthcare Limited",
+      "name": "Aurobindo Pharma Limited",
       "status": "Active",
-      "setup": "Tight 5.4% 10-day base",
-      "r1m": 7.46
+      "setup": "Tight 2.6% 10-day base",
+      "r1m": 4.55
+    },
+    "KOVAI": {
+      "sector": "Pharma & Healthcare",
+      "in_top7": true,
+      "weekly_only": false,
+      "name": "Kovai Medical Center & Hospital Limited",
+      "status": "Active",
+      "setup": "Tight 3.9% 10-day base",
+      "r1m": 11.17
+    },
+    "KOTAKBANK": {
+      "sector": "Financial Services",
+      "in_top7": false,
+      "weekly_only": false,
+      "name": "Kotak Mahindra Bank Limited",
+      "status": "Active",
+      "setup": "Tight 3.0% 10-day base",
+      "r1m": -0.05
     },
     "ASAHIINDIA": {
       "sector": "Auto & Auto Parts",
@@ -920,23 +868,23 @@
       "setup": "Tight 4.7% 10-day base",
       "r1m": 12.82
     },
-    "KOTAKBANK": {
-      "sector": "Financial Services",
-      "in_top7": false,
+    "MINDACORP": {
+      "sector": "Auto & Auto Parts",
+      "in_top7": true,
       "weekly_only": false,
-      "name": "Kotak Mahindra Bank Limited",
+      "name": "Minda Corporation Limited",
       "status": "Active",
-      "setup": "Tight 3.0% 10-day base",
-      "r1m": -0.05
+      "setup": "Tight 3.2% 10-day base",
+      "r1m": 10.05
     },
-    "KOVAI": {
+    "METROPOLIS": {
       "sector": "Pharma & Healthcare",
       "in_top7": true,
       "weekly_only": false,
-      "name": "Kovai Medical Center & Hospital Limited",
+      "name": "Metropolis Healthcare Limited",
       "status": "Active",
-      "setup": "Tight 3.9% 10-day base",
-      "r1m": 11.17
+      "setup": "Tight 5.4% 10-day base",
+      "r1m": 7.46
     },
     "LODHA": {
       "sector": "Realty",
@@ -947,6 +895,15 @@
       "setup": "Tight 7.5% 10-day base",
       "r1m": -0.27
     },
+    "MEDANTA": {
+      "sector": "Pharma & Healthcare",
+      "in_top7": true,
+      "weekly_only": false,
+      "name": "Global Health Limited",
+      "status": "Active",
+      "setup": "Tight 3.3% 10-day base",
+      "r1m": 9.62
+    },
     "MOLBIO": {
       "sector": "Pharma & Healthcare",
       "in_top7": true,
@@ -956,14 +913,14 @@
       "setup": "Tight 6.2% 10-day base",
       "r1m": 0.49
     },
-    "MEDANTA": {
+    "AGARWALEYE": {
       "sector": "Pharma & Healthcare",
       "in_top7": true,
       "weekly_only": false,
-      "name": "Global Health Limited",
+      "name": "Dr. Agarwal's Health Care Limited",
       "status": "Active",
-      "setup": "Tight 3.3% 10-day base",
-      "r1m": 9.62
+      "setup": "Tight 2.9% 10-day base",
+      "r1m": 7.14
     },
     "ARVIND": {
       "sector": "Textiles & Apparel",
@@ -983,18 +940,18 @@
       "setup": "Tight 5.8% 10-day base",
       "r1m": 1.08
     },
-    "AGARWALEYE": {
-      "sector": "Pharma & Healthcare",
+    "EICHERMOT": {
+      "sector": "Auto & Auto Parts",
       "in_top7": true,
       "weekly_only": false,
-      "name": "Dr. Agarwal's Health Care Limited",
+      "name": "Eicher Motors Limited",
       "status": "Active",
-      "setup": "Tight 2.9% 10-day base",
-      "r1m": 7.14
+      "setup": "Tight 5.8% 10-day base",
+      "r1m": 9.21
     },
     "PWL": {
       "sector": "Consumer Services",
-      "in_top7": false,
+      "in_top7": true,
       "weekly_only": false,
       "name": "Physicswallah Limited",
       "status": "Active",
@@ -1003,7 +960,7 @@
     },
     "UDS": {
       "sector": "Industrials",
-      "in_top7": true,
+      "in_top7": false,
       "weekly_only": false,
       "name": "Updater Services Limited",
       "status": "Active",
@@ -1018,402 +975,6 @@
       "status": "Active",
       "setup": "Tight 3.3% 10-day base",
       "r1m": 8.67
-    },
-    "EICHERMOT": {
-      "sector": "Auto & Auto Parts",
-      "in_top7": true,
-      "weekly_only": false,
-      "name": "Eicher Motors Limited",
-      "status": "Active",
-      "setup": "Tight 5.8% 10-day base",
-      "r1m": 9.21
-    },
-    "UNOMINDA": {
-      "sector": "Auto & Auto Parts",
-      "in_top7": true,
-      "weekly_only": false,
-      "name": "UNO Minda Limited",
-      "status": "Active",
-      "setup": "Tight 6.0% 10-day base",
-      "r1m": 2.42
-    },
-    "360ONE": {
-      "sector": "Financial Services",
-      "in_top7": false,
-      "weekly_only": false,
-      "name": "360 ONE WAM LIMITED",
-      "status": "Active",
-      "setup": "Tight 4.7% 10-day base",
-      "r1m": 6.43
-    },
-    "ITCHOTELS": {
-      "sector": "Consumer Services",
-      "in_top7": false,
-      "weekly_only": false,
-      "name": "ITC Hotels Limited",
-      "status": "Active",
-      "setup": "Tight 3.9% 10-day base",
-      "r1m": 3.35
-    },
-    "KPRMILL": {
-      "sector": "Textiles & Apparel",
-      "in_top7": false,
-      "weekly_only": false,
-      "name": "K.P.R. Mill Limited",
-      "status": "Active",
-      "setup": "Tight 3.1% 10-day base",
-      "r1m": 4.15
-    },
-    "PERSISTENT": {
-      "sector": "IT & Software",
-      "in_top7": false,
-      "weekly_only": false,
-      "name": "Persistent Systems Limited",
-      "status": "Active",
-      "setup": "Tight 6.3% 10-day base",
-      "r1m": 0.92
-    },
-    "ASTERDM": {
-      "sector": "Pharma & Healthcare",
-      "in_top7": true,
-      "weekly_only": false,
-      "name": "Aster DM Quality Care Limited",
-      "status": "Active",
-      "setup": "Tight 4.3% 10-day base",
-      "r1m": 13.9
-    },
-    "ABB": {
-      "sector": "Industrial Machinery",
-      "in_top7": true,
-      "weekly_only": false,
-      "name": "ABB India Limited",
-      "status": "Active",
-      "setup": "Tight 2.8% 10-day base",
-      "r1m": 0.74
-    },
-    "MANKIND": {
-      "sector": "Pharma & Healthcare",
-      "in_top7": true,
-      "weekly_only": false,
-      "name": "Mankind Pharma Limited",
-      "status": "Active",
-      "setup": "Tight 2.5% 10-day base",
-      "r1m": 4.11
-    },
-    "SHRIPISTON": {
-      "sector": "Auto & Auto Parts",
-      "in_top7": true,
-      "weekly_only": false,
-      "name": "SPR Auto Technologies Limited",
-      "status": "Active",
-      "setup": "Tight 5.9% 10-day base",
-      "r1m": 9.74
-    },
-    "MARICO": {
-      "sector": "FMCG",
-      "in_top7": true,
-      "weekly_only": false,
-      "name": "Marico Limited",
-      "status": "Active",
-      "setup": "Tight 4.8% 10-day base",
-      "r1m": 2.65
-    },
-    "POONAWALLA": {
-      "sector": "Financial Services",
-      "in_top7": false,
-      "weekly_only": false,
-      "name": "Poonawalla Fincorp Limited",
-      "status": "Active",
-      "setup": "Tight 4.5% 10-day base",
-      "r1m": 4.79
-    },
-    "TIMETECHNO": {
-      "sector": "Industrial Machinery",
-      "in_top7": true,
-      "weekly_only": false,
-      "name": "Time Technoplast Limited",
-      "status": "Active",
-      "setup": "Tight 7.2% 10-day base",
-      "r1m": -0.54
-    },
-    "PRIVISCL": {
-      "sector": "Chemicals",
-      "in_top7": true,
-      "weekly_only": false,
-      "name": "Privi Speciality Chemicals Limited",
-      "status": "Active",
-      "setup": "Tight 4.9% 10-day base",
-      "r1m": 9.55
-    },
-    "APOLLOHOSP": {
-      "sector": "Pharma & Healthcare",
-      "in_top7": true,
-      "weekly_only": false,
-      "name": "Apollo Hospitals Enterprise Limited",
-      "status": "Active",
-      "setup": "Tight 2.6% 10-day base",
-      "r1m": 5.71
-    },
-    "TVSMOTOR": {
-      "sector": "Auto & Auto Parts",
-      "in_top7": true,
-      "weekly_only": false,
-      "name": "TVS Motor Company Limited",
-      "status": "Active",
-      "setup": "Tight 3.6% 10-day base",
-      "r1m": -0.72
-    },
-    "NUVAMA": {
-      "sector": "Financial Services",
-      "in_top7": false,
-      "weekly_only": false,
-      "name": "Nuvama Wealth Management Limited",
-      "status": "Active",
-      "setup": "Tight 2.6% 10-day base",
-      "r1m": -3.17
-    },
-    "SUNPHARMA": {
-      "sector": "Pharma & Healthcare",
-      "in_top7": true,
-      "weekly_only": false,
-      "name": "Sun Pharmaceutical Industries Limited",
-      "status": "Active",
-      "setup": "Tight 3.5% 10-day base",
-      "r1m": 12.85
-    },
-    "RBLBANK": {
-      "sector": "Financial Services",
-      "in_top7": false,
-      "weekly_only": false,
-      "name": "RBL Bank Limited",
-      "status": "Active",
-      "setup": "Tight 3.2% 10-day base",
-      "r1m": 3.87
-    },
-    "SUDARSCHEM": {
-      "sector": "Chemicals",
-      "in_top7": true,
-      "weekly_only": false,
-      "name": "Sudarshan Chemical Industries Limited",
-      "status": "Active",
-      "setup": "Tight 4.8% 10-day base",
-      "r1m": 2.31
-    },
-    "SJS": {
-      "sector": "Auto & Auto Parts",
-      "in_top7": true,
-      "weekly_only": false,
-      "name": "S.J.S. Enterprises Limited",
-      "status": "Active",
-      "setup": "Tight 6.8% 10-day base",
-      "r1m": 11.56
-    },
-    "NEPHROPLUS": {
-      "sector": "Pharma & Healthcare",
-      "in_top7": true,
-      "weekly_only": false,
-      "name": "Nephrocare Health Services Limited",
-      "status": "Active",
-      "setup": "Tight 3.6% 10-day base",
-      "r1m": 0.88
-    },
-    "JUBLPHARMA": {
-      "sector": "Pharma & Healthcare",
-      "in_top7": true,
-      "weekly_only": false,
-      "name": "Jubilant Pharmova Limited",
-      "status": "Active",
-      "setup": "Tight 4.2% 10-day base",
-      "r1m": 21.8
-    },
-    "TORNTPHARM": {
-      "sector": "Pharma & Healthcare",
-      "in_top7": true,
-      "weekly_only": false,
-      "name": "Torrent Pharmaceuticals Limited",
-      "status": "Active",
-      "setup": "Tight 3.1% 10-day base",
-      "r1m": 1.08
-    },
-    "ISGEC": {
-      "sector": "Industrials",
-      "in_top7": true,
-      "weekly_only": false,
-      "name": "Isgec Heavy Engineering Limited",
-      "status": "Active",
-      "setup": "Tight 5.0% 10-day base",
-      "r1m": 4.14
-    },
-    "INDUSINDBK": {
-      "sector": "Financial Services",
-      "in_top7": false,
-      "weekly_only": false,
-      "name": "IndusInd Bank Limited",
-      "status": "Active",
-      "setup": "Tight 3.2% 10-day base",
-      "r1m": 7.43
-    },
-    "CHALET": {
-      "sector": "Consumer Services",
-      "in_top7": false,
-      "weekly_only": false,
-      "name": "Chalet Hotels Limited",
-      "status": "Active",
-      "setup": "Tight 3.8% 10-day base",
-      "r1m": 6.65
-    },
-    "ABCAPITAL": {
-      "sector": "Financial Services",
-      "in_top7": false,
-      "weekly_only": false,
-      "name": "Aditya Birla Capital Limited",
-      "status": "Active",
-      "setup": "Tight 4.1% 10-day base",
-      "r1m": -0.21
-    },
-    "AXISBANK": {
-      "sector": "Financial Services",
-      "in_top7": false,
-      "weekly_only": false,
-      "name": "Axis Bank Limited",
-      "status": "Active",
-      "setup": "Tight 2.2% 10-day base",
-      "r1m": 1.02
-    },
-    "BAJFINANCE": {
-      "sector": "Financial Services",
-      "in_top7": false,
-      "weekly_only": false,
-      "name": "Bajaj Finance Limited",
-      "status": "Active",
-      "setup": "Tight 4.3% 10-day base",
-      "r1m": 1.59
-    },
-    "MANIPALHOS": {
-      "sector": "Pharma & Healthcare",
-      "in_top7": true,
-      "weekly_only": false,
-      "name": "Manipal Health Enterprises Limited",
-      "status": "Active",
-      "setup": "Tight 3.8% 10-day base",
-      "r1m": 11.7
-    },
-    "GLAXO": {
-      "sector": "Pharma & Healthcare",
-      "in_top7": true,
-      "weekly_only": false,
-      "name": "GlaxoSmithKline Pharmaceuticals Limited",
-      "status": "Active",
-      "setup": "Tight 5.7% 10-day base",
-      "r1m": -0.28
-    },
-    "BAJAJHLDNG": {
-      "sector": "Financial Services",
-      "in_top7": false,
-      "weekly_only": false,
-      "name": "Bajaj Holdings & Investment Limited",
-      "status": "Active",
-      "setup": "Tight 3.9% 10-day base",
-      "r1m": -4.6
-    },
-    "VMART": {
-      "sector": "Consumer Services",
-      "in_top7": false,
-      "weekly_only": false,
-      "name": "V-Mart Retail Limited",
-      "status": "Active",
-      "setup": "Tight 6.1% 10-day base",
-      "r1m": -5.31
-    },
-    "M&M": {
-      "sector": "Auto & Auto Parts",
-      "in_top7": true,
-      "weekly_only": false,
-      "name": "Mahindra & Mahindra Limited",
-      "status": "Active",
-      "setup": "Tight 2.9% 10-day base",
-      "r1m": 1.14
-    },
-    "EIHOTEL": {
-      "sector": "Consumer Services",
-      "in_top7": false,
-      "weekly_only": false,
-      "name": "EIH Limited",
-      "status": "Active",
-      "setup": "Tight 5.5% 10-day base",
-      "r1m": -2.36
-    },
-    "BIOCON": {
-      "sector": "Pharma & Healthcare",
-      "in_top7": true,
-      "weekly_only": false,
-      "name": "Biocon Limited",
-      "status": "Active",
-      "setup": "Tight 6.9% 10-day base",
-      "r1m": 17.03
-    },
-    "SIEMENS": {
-      "sector": "Industrial Machinery",
-      "in_top7": true,
-      "weekly_only": false,
-      "name": "Siemens Limited",
-      "status": "Active",
-      "setup": "Tight 2.5% 10-day base",
-      "r1m": -0.26
-    },
-    "HDFCAMC": {
-      "sector": "Financial Services",
-      "in_top7": false,
-      "weekly_only": false,
-      "name": "HDFC Asset Management Company Limited",
-      "status": "Active",
-      "setup": "Tight 4.1% 10-day base",
-      "r1m": 2.72
-    },
-    "KFINTECH": {
-      "sector": "Financial Services",
-      "in_top7": false,
-      "weekly_only": false,
-      "name": "Kfin Technologies Limited",
-      "status": "Active",
-      "setup": "Tight 5.1% 10-day base",
-      "r1m": 4.5
-    },
-    "TITAN": {
-      "sector": "Consumer Durables",
-      "in_top7": false,
-      "weekly_only": false,
-      "name": "Titan Company Limited",
-      "status": "Active",
-      "setup": "Tight 3.8% 10-day base",
-      "r1m": 3.25
-    },
-    "KIMS": {
-      "sector": "Pharma & Healthcare",
-      "in_top7": true,
-      "weekly_only": false,
-      "name": "Krishna Institute of Medical Sciences Limited",
-      "status": "Active",
-      "setup": "Tight 5.8% 10-day base",
-      "r1m": 0.91
-    },
-    "IDFCFIRSTB": {
-      "sector": "Financial Services",
-      "in_top7": false,
-      "weekly_only": false,
-      "name": "IDFC First Bank Limited",
-      "status": "Active",
-      "setup": "Tight 3.5% 10-day base",
-      "r1m": -6.18
-    },
-    "MAXHEALTH": {
-      "sector": "Pharma & Healthcare",
-      "in_top7": true,
-      "weekly_only": false,
-      "name": "Max Healthcare Institute Limited",
-      "status": "Active",
-      "setup": "Tight 4.3% 10-day base",
-      "r1m": 4.96
     }
   }
 }
